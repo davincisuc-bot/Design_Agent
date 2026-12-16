@@ -8,7 +8,9 @@
  *   3. asks Gemini for candidate words for every waiting image,
  * and writes everything to the images tab so the phone card page only has to show it.
  *
- * Setup: Project Settings > Script properties > GEMINI_API_KEY, then run setup() once.
+ * Setup: Project Settings > Script properties > GEMINI_API_KEY (free project key) and,
+ * optionally, GEMINI_API_KEY_PAID (key from a project with billing, used only when the
+ * free key hits its quota). Then run setup() once.
  */
 const CFG = {
   FOLDER_ID: '1eT1akdN2xCFGcygxRdpQkhi31KKvtvO1', // Drive "images" folder
@@ -154,13 +156,20 @@ function suggestPending_(left) {
 }
 
 function gemini_(model, parts, generationConfig) {
-  const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { 'x-goog-api-key': key_() },
-    payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: generationConfig }) });
-  const body = JSON.parse(r.getContentText());
-  if (r.getResponseCode() !== 200) throw new Error(model + ' ' + r.getResponseCode() + ': ' + (body.error?.message || ''));
-  return body;
+  // Free key first; on a quota error (429) fall back to the paid key, if one is set.
+  const keys = [key_()].concat(PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY_PAID') || []);
+  let last;
+  for (const k of keys) {
+    const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-goog-api-key': k },
+      payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: generationConfig }) });
+    const body = JSON.parse(r.getContentText());
+    if (r.getResponseCode() === 200) return body;
+    last = new Error(model + ' ' + r.getResponseCode() + ': ' + (body.error && body.error.message || ''));
+    if (r.getResponseCode() !== 429) break;
+  }
+  throw last;
 }
 
 // ---------- helpers ----------
