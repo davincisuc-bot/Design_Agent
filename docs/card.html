@@ -121,7 +121,7 @@ async function write(p){
   await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`images!J${c.row}:K${c.row}`,values:[[bars(c.words),p.skip?"건너뜀":"완료"]]});
   if(p.own&&!words.includes(p.own)){words.push(p.own);await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"words!A1",values:[[p.own,"미분류","직접 입력"]]})}
 }
-async function flush(){if(!pending)return;const p=pending;pending=null;try{if(live)await write(p);saved.push(p);msg(live?`저장됨 · 오늘 ${saved.length}장`:"샘플 모드 · 저장되지 않습니다")}catch(e){pending=p;msg("저장 실패: "+(e&&e.message||e)+" · 다음 카드에서 다시 시도합니다")}draw()}
+async function flush(){if(!pending)return;const p=pending;pending=null;try{if(live)await write(p);saved.push(p);msg(live?`저장됨 · 오늘 ${saved.length}장`:"아직 Drive에 연결되지 않아 이 카드는 저장되지 않았습니다")}catch(e){pending=p;msg("저장 실패: "+(e&&e.message||e)+" · 다음 카드에서 다시 시도합니다")}draw()}
 function cards(){return live?queue:C.map((c,k)=>({id:"sample-"+k,field:c.field,src:c.src,words:c.w,svg:S[c.img],ready:Promise.resolve()}))}
 async function draw(){
   const L=cards();$('cnt').textContent=`${saved.length+(pending?1:0)+1} / ${DAY}`;$('pg').style.width=Math.min(100,(saved.length+(pending?1:0))/DAY*100)+'%';$('undo').disabled=!pending;
@@ -151,8 +151,8 @@ $('own').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n
 $('save').onclick=()=>flush();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 const tick=setInterval(()=>{const s=Math.max(0,1800-Math.floor((Date.now()-t0)/1000));$('tm').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(!s)clearInterval(tick)},1000);
-msg("샘플 모드 · Drive 연결을 기다리는 중");draw();
-(window.claude?claude.use("mcp"):Promise.resolve(null)).then(m=>{mcp=m;if(!m){msg("Drive에 연결할 수 없어 샘플 카드로 보여 줍니다");return}loadLive().catch(e=>msg("Drive 읽기 실패: "+(e&&e.message||e)))});
+msg("Drive 연결 중… 최대 1분 걸릴 수 있습니다. 연결되기 전 카드는 저장되지 않습니다");draw();
+(window.claude?claude.use("mcp"):Promise.resolve(null)).then(m=>{mcp=m;if(!m){msg("이 화면에서는 Drive 연결이 허용되지 않아 저장되지 않습니다. 휴대폰 브라우저나 Claude 앱에서 claude.ai에 로그인한 뒤 이 링크를 직접 열어 주세요");return}loadLive().catch(e=>msg("Drive 읽기 실패: "+(e&&e.message||e)))});
 }
 </script>
 </body>
