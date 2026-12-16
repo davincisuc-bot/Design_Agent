@@ -1,0 +1,1566 @@
+{
+  "version": "0.1.0",
+  "medium": "web_landing",
+  "attribute_source": "seed_estimate",
+  "note": "속성 값은 문헌 정의를 바탕으로 한 초기 추정치입니다. 레퍼런스가 쌓이면 측정값의 평균으로 교체합니다.",
+  "relation_types": {
+    "derived_from": "계보: 이 스타일에서 갈라져 나옴",
+    "influenced_by": "영향을 받음",
+    "reaction_to": "반동으로 등장",
+    "similar": "시각적으로 유사"
+  },
+  "styles": [
+    {
+      "id": "swiss-international",
+      "name_ko": "스위스 인터내셔널",
+      "name_en": "Swiss International Style",
+      "definition": "엄격한 칼럼 그리드, 산세리프, 비대칭 배치로 정보를 객관적으로 전달하는 1950년대 스위스 그래픽 전통을 웹에 옮긴 스타일.",
+      "tags": {
+        "era": "modern",
+        "region": "swiss",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "정돈된",
+          "객관적인",
+          "단호한"
+        ]
+      },
+      "typical_terms": [
+        "정갈한",
+        "그리드가 살아있는",
+        "타이포 중심"
+      ],
+      "attributes": {
+        "bg_lightness": 95,
+        "saturation": 30,
+        "color_temperature": 50,
+        "palette_breadth": 15,
+        "contrast": 90,
+        "serif_ratio": 0,
+        "headline_weight": 75,
+        "type_scale_contrast": 80,
+        "letter_spacing": 35,
+        "whitespace": 55,
+        "symmetry": 20,
+        "grid_rigidity": 95,
+        "info_density": 45,
+        "hero_dominance": 60,
+        "corner_roundness": 0,
+        "ornamentation": 5,
+        "geometric": 90,
+        "depth": 0,
+        "texture": 0,
+        "illustration_ratio": 20,
+        "motion_intensity": 10
+      },
+      "relations": [
+        {
+          "to": "bauhaus",
+          "type": "derived_from"
+        }
+      ]
+    },
+    {
+      "id": "minimalism",
+      "name_ko": "미니멀리즘",
+      "name_en": "Minimalism",
+      "definition": "요소를 최소한으로 줄이고 넓은 여백과 제한된 색으로 핵심 메시지만 남기는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "깔끔한",
+          "차분한",
+          "절제된"
+        ]
+      },
+      "typical_terms": [
+        "깔끔하게",
+        "심플하게",
+        "여백 있게"
+      ],
+      "attributes": {
+        "bg_lightness": 97,
+        "saturation": 10,
+        "color_temperature": 50,
+        "palette_breadth": 10,
+        "contrast": 70,
+        "serif_ratio": 20,
+        "headline_weight": 45,
+        "type_scale_contrast": 55,
+        "letter_spacing": 45,
+        "whitespace": 85,
+        "symmetry": 70,
+        "grid_rigidity": 80,
+        "info_density": 15,
+        "hero_dominance": 75,
+        "corner_roundness": 15,
+        "ornamentation": 0,
+        "geometric": 70,
+        "depth": 5,
+        "texture": 0,
+        "illustration_ratio": 30,
+        "motion_intensity": 15
+      },
+      "relations": [
+        {
+          "to": "swiss-international",
+          "type": "influenced_by"
+        }
+      ]
+    },
+    {
+      "id": "web-brutalism",
+      "name_ko": "웹 브루탈리즘",
+      "name_en": "Web Brutalism",
+      "definition": "기본 HTML 요소, 시스템 서체, 거친 배치를 그대로 드러내 세련된 웹 관습을 거부하는 스타일.",
+      "tags": {
+        "era": "web2",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "날것의",
+          "반항적인",
+          "직설적인"
+        ]
+      },
+      "typical_terms": [
+        "투박하게",
+        "날것 느낌",
+        "HTML 같은"
+      ],
+      "attributes": {
+        "bg_lightness": 90,
+        "saturation": 40,
+        "color_temperature": 50,
+        "palette_breadth": 30,
+        "contrast": 95,
+        "serif_ratio": 30,
+        "headline_weight": 80,
+        "type_scale_contrast": 60,
+        "letter_spacing": 40,
+        "whitespace": 25,
+        "symmetry": 20,
+        "grid_rigidity": 40,
+        "info_density": 70,
+        "hero_dominance": 40,
+        "corner_roundness": 0,
+        "ornamentation": 30,
+        "geometric": 50,
+        "depth": 0,
+        "texture": 10,
+        "illustration_ratio": 40,
+        "motion_intensity": 10
+      },
+      "relations": [
+        {
+          "to": "corporate-saas",
+          "type": "reaction_to"
+        }
+      ]
+    },
+    {
+      "id": "neo-brutalism",
+      "name_ko": "네오 브루탈리즘",
+      "name_en": "Neo-brutalism",
+      "definition": "두꺼운 검정 테두리, 그림자를 밀어낸 딱딱한 오프셋 그림자, 쨍한 원색 블록을 쓰는 브루탈리즘의 친근한 변형.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "경쾌한",
+          "대담한",
+          "유쾌한"
+        ]
+      },
+      "typical_terms": [
+        "힙하게",
+        "굵은 테두리",
+        "쨍한 색"
+      ],
+      "attributes": {
+        "bg_lightness": 85,
+        "saturation": 80,
+        "color_temperature": 55,
+        "palette_breadth": 70,
+        "contrast": 95,
+        "serif_ratio": 0,
+        "headline_weight": 85,
+        "type_scale_contrast": 65,
+        "letter_spacing": 40,
+        "whitespace": 40,
+        "symmetry": 40,
+        "grid_rigidity": 60,
+        "info_density": 50,
+        "hero_dominance": 55,
+        "corner_roundness": 30,
+        "ornamentation": 50,
+        "geometric": 75,
+        "depth": 40,
+        "texture": 0,
+        "illustration_ratio": 80,
+        "motion_intensity": 30
+      },
+      "relations": [
+        {
+          "to": "web-brutalism",
+          "type": "derived_from"
+        },
+        {
+          "to": "flat-design",
+          "type": "influenced_by"
+        }
+      ]
+    },
+    {
+      "id": "flat-design",
+      "name_ko": "플랫 디자인",
+      "name_en": "Flat Design",
+      "definition": "그림자·질감 없이 단색 면과 단순한 아이콘으로 구성하는 2010년대 초반 웹·앱 스타일.",
+      "tags": {
+        "era": "web2",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "명료한",
+          "친근한",
+          "가벼운"
+        ]
+      },
+      "typical_terms": [
+        "깔끔하게",
+        "단순하게",
+        "아이콘 위주"
+      ],
+      "attributes": {
+        "bg_lightness": 95,
+        "saturation": 70,
+        "color_temperature": 50,
+        "palette_breadth": 60,
+        "contrast": 65,
+        "serif_ratio": 0,
+        "headline_weight": 65,
+        "type_scale_contrast": 50,
+        "letter_spacing": 45,
+        "whitespace": 55,
+        "symmetry": 60,
+        "grid_rigidity": 75,
+        "info_density": 40,
+        "hero_dominance": 55,
+        "corner_roundness": 30,
+        "ornamentation": 25,
+        "geometric": 85,
+        "depth": 0,
+        "texture": 0,
+        "illustration_ratio": 90,
+        "motion_intensity": 20
+      },
+      "relations": [
+        {
+          "to": "skeuomorphism",
+          "type": "reaction_to"
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "name_ko": "머티리얼",
+      "name_en": "Material Design",
+      "definition": "종이 층위와 그림자 높이로 위계를 표현하는 체계적인 컴포넌트 기반 스타일.",
+      "tags": {
+        "era": "web2",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "체계적인",
+          "신뢰감 있는",
+          "실용적인"
+        ]
+      },
+      "typical_terms": [
+        "구글 느낌",
+        "카드형",
+        "정돈된"
+      ],
+      "attributes": {
+        "bg_lightness": 95,
+        "saturation": 55,
+        "color_temperature": 45,
+        "palette_breadth": 40,
+        "contrast": 70,
+        "serif_ratio": 0,
+        "headline_weight": 55,
+        "type_scale_contrast": 45,
+        "letter_spacing": 45,
+        "whitespace": 50,
+        "symmetry": 55,
+        "grid_rigidity": 85,
+        "info_density": 55,
+        "hero_dominance": 45,
+        "corner_roundness": 40,
+        "ornamentation": 10,
+        "geometric": 80,
+        "depth": 45,
+        "texture": 0,
+        "illustration_ratio": 60,
+        "motion_intensity": 40
+      },
+      "relations": [
+        {
+          "to": "flat-design",
+          "type": "derived_from"
+        }
+      ]
+    },
+    {
+      "id": "neumorphism",
+      "name_ko": "뉴모피즘",
+      "name_en": "Neumorphism",
+      "definition": "배경과 같은 색의 요소에 밝고 어두운 그림자를 함께 줘 표면이 튀어나오거나 눌린 듯 보이게 하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "부드러운",
+          "촉감 있는",
+          "은은한"
+        ]
+      },
+      "typical_terms": [
+        "말랑하게",
+        "소프트하게",
+        "볼록한"
+      ],
+      "attributes": {
+        "bg_lightness": 80,
+        "saturation": 15,
+        "color_temperature": 50,
+        "palette_breadth": 10,
+        "contrast": 25,
+        "serif_ratio": 0,
+        "headline_weight": 55,
+        "type_scale_contrast": 40,
+        "letter_spacing": 45,
+        "whitespace": 65,
+        "symmetry": 70,
+        "grid_rigidity": 70,
+        "info_density": 30,
+        "hero_dominance": 45,
+        "corner_roundness": 70,
+        "ornamentation": 5,
+        "geometric": 70,
+        "depth": 70,
+        "texture": 0,
+        "illustration_ratio": 40,
+        "motion_intensity": 15
+      },
+      "relations": [
+        {
+          "to": "skeuomorphism",
+          "type": "derived_from"
+        }
+      ]
+    },
+    {
+      "id": "glassmorphism",
+      "name_ko": "글래스모피즘",
+      "name_en": "Glassmorphism",
+      "definition": "반투명 패널과 배경 블러, 얇은 밝은 테두리로 겹쳐진 유리 층을 표현하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "투명한",
+          "세련된",
+          "미래적인"
+        ]
+      },
+      "typical_terms": [
+        "유리 느낌",
+        "블러",
+        "몽환적으로"
+      ],
+      "attributes": {
+        "bg_lightness": 30,
+        "saturation": 70,
+        "color_temperature": 40,
+        "palette_breadth": 50,
+        "contrast": 60,
+        "serif_ratio": 0,
+        "headline_weight": 60,
+        "type_scale_contrast": 50,
+        "letter_spacing": 45,
+        "whitespace": 60,
+        "symmetry": 70,
+        "grid_rigidity": 60,
+        "info_density": 30,
+        "hero_dominance": 60,
+        "corner_roundness": 65,
+        "ornamentation": 30,
+        "geometric": 55,
+        "depth": 85,
+        "texture": 15,
+        "illustration_ratio": 70,
+        "motion_intensity": 45
+      },
+      "relations": [
+        {
+          "to": "material",
+          "type": "influenced_by"
+        }
+      ]
+    },
+    {
+      "id": "bento-grid",
+      "name_ko": "벤토 그리드",
+      "name_en": "Bento Grid",
+      "definition": "크기가 다른 둥근 카드들을 하나의 격자에 빈틈없이 채워 기능을 한 화면에 나열하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "정돈된",
+          "풍성한",
+          "모던한"
+        ]
+      },
+      "typical_terms": [
+        "카드로 나눠서",
+        "기능 한눈에",
+        "도시락처럼"
+      ],
+      "attributes": {
+        "bg_lightness": 95,
+        "saturation": 35,
+        "color_temperature": 50,
+        "palette_breadth": 35,
+        "contrast": 75,
+        "serif_ratio": 0,
+        "headline_weight": 70,
+        "type_scale_contrast": 60,
+        "letter_spacing": 40,
+        "whitespace": 40,
+        "symmetry": 55,
+        "grid_rigidity": 95,
+        "info_density": 75,
+        "hero_dominance": 35,
+        "corner_roundness": 60,
+        "ornamentation": 15,
+        "geometric": 85,
+        "depth": 15,
+        "texture": 0,
+        "illustration_ratio": 60,
+        "motion_intensity": 35
+      },
+      "relations": [
+        {
+          "to": "swiss-international",
+          "type": "influenced_by"
+        },
+        {
+          "to": "corporate-saas",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "editorial",
+      "name_ko": "에디토리얼",
+      "name_en": "Editorial / Magazine",
+      "definition": "잡지 지면처럼 세리프 제목, 큰 크기 대비, 다단 칼럼으로 글을 읽히게 하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "지적인",
+          "우아한",
+          "읽히는"
+        ]
+      },
+      "typical_terms": [
+        "잡지 같은",
+        "신문 느낌",
+        "세리프로"
+      ],
+      "attributes": {
+        "bg_lightness": 95,
+        "saturation": 25,
+        "color_temperature": 55,
+        "palette_breadth": 25,
+        "contrast": 85,
+        "serif_ratio": 80,
+        "headline_weight": 60,
+        "type_scale_contrast": 85,
+        "letter_spacing": 45,
+        "whitespace": 55,
+        "symmetry": 35,
+        "grid_rigidity": 85,
+        "info_density": 50,
+        "hero_dominance": 65,
+        "corner_roundness": 0,
+        "ornamentation": 20,
+        "geometric": 50,
+        "depth": 0,
+        "texture": 10,
+        "illustration_ratio": 10,
+        "motion_intensity": 15
+      },
+      "relations": [
+        {
+          "to": "swiss-international",
+          "type": "influenced_by"
+        }
+      ]
+    },
+    {
+      "id": "corporate-saas",
+      "name_ko": "SaaS 코퍼레이트",
+      "name_en": "Corporate SaaS",
+      "definition": "중앙 정렬 히어로, 제품 스크린샷, 로고 띠, 기능 3단 카드로 구성하는 표준적인 B2B 서비스 랜딩 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "us",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "신뢰감 있는",
+          "전문적인",
+          "무난한"
+        ]
+      },
+      "typical_terms": [
+        "깔끔하고 신뢰감 있게",
+        "스타트업 느낌",
+        "B2B스럽게"
+      ],
+      "attributes": {
+        "bg_lightness": 97,
+        "saturation": 50,
+        "color_temperature": 35,
+        "palette_breadth": 40,
+        "contrast": 75,
+        "serif_ratio": 0,
+        "headline_weight": 65,
+        "type_scale_contrast": 55,
+        "letter_spacing": 45,
+        "whitespace": 55,
+        "symmetry": 75,
+        "grid_rigidity": 85,
+        "info_density": 60,
+        "hero_dominance": 55,
+        "corner_roundness": 45,
+        "ornamentation": 15,
+        "geometric": 70,
+        "depth": 25,
+        "texture": 0,
+        "illustration_ratio": 55,
+        "motion_intensity": 40
+      },
+      "relations": []
+    },
+    {
+      "id": "dark-tech",
+      "name_ko": "다크 테크",
+      "name_en": "Dark Tech",
+      "definition": "어두운 배경, 은은한 빛 번짐, 코드·터미널 이미지로 개발자 도구의 정밀함을 표현하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "전문적인",
+          "몰입되는",
+          "날카로운"
+        ]
+      },
+      "typical_terms": [
+        "개발자 감성",
+        "다크 모드",
+        "테크스럽게"
+      ],
+      "attributes": {
+        "bg_lightness": 8,
+        "saturation": 40,
+        "color_temperature": 30,
+        "palette_breadth": 30,
+        "contrast": 80,
+        "serif_ratio": 0,
+        "headline_weight": 65,
+        "type_scale_contrast": 60,
+        "letter_spacing": 40,
+        "whitespace": 55,
+        "symmetry": 70,
+        "grid_rigidity": 80,
+        "info_density": 55,
+        "hero_dominance": 55,
+        "corner_roundness": 40,
+        "ornamentation": 10,
+        "geometric": 75,
+        "depth": 30,
+        "texture": 10,
+        "illustration_ratio": 60,
+        "motion_intensity": 45
+      },
+      "relations": [
+        {
+          "to": "corporate-saas",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "aurora-gradient",
+      "name_ko": "오로라 그라디언트",
+      "name_en": "Aurora Gradient",
+      "definition": "어두운 배경 위로 번지는 메시 그라디언트와 빛 효과로 분위기를 만드는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "몽환적인",
+          "역동적인",
+          "미래적인"
+        ]
+      },
+      "typical_terms": [
+        "그라데이션",
+        "빛나는",
+        "AI 느낌"
+      ],
+      "attributes": {
+        "bg_lightness": 20,
+        "saturation": 85,
+        "color_temperature": 40,
+        "palette_breadth": 60,
+        "contrast": 70,
+        "serif_ratio": 0,
+        "headline_weight": 70,
+        "type_scale_contrast": 65,
+        "letter_spacing": 40,
+        "whitespace": 60,
+        "symmetry": 80,
+        "grid_rigidity": 60,
+        "info_density": 25,
+        "hero_dominance": 85,
+        "corner_roundness": 50,
+        "ornamentation": 40,
+        "geometric": 40,
+        "depth": 40,
+        "texture": 20,
+        "illustration_ratio": 85,
+        "motion_intensity": 60
+      },
+      "relations": [
+        {
+          "to": "glassmorphism",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "y2k",
+      "name_ko": "Y2K",
+      "name_en": "Y2K",
+      "definition": "크롬·홀로그램 질감, 버블 형태, 형광색으로 2000년 전후의 디지털 낙관주의를 재현하는 스타일.",
+      "tags": {
+        "era": "web1",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "발랄한",
+          "레트로 미래적인",
+          "반짝이는"
+        ]
+      },
+      "typical_terms": [
+        "2000년대 감성",
+        "크롬 느낌",
+        "키치하게"
+      ],
+      "attributes": {
+        "bg_lightness": 60,
+        "saturation": 90,
+        "color_temperature": 40,
+        "palette_breadth": 80,
+        "contrast": 75,
+        "serif_ratio": 20,
+        "headline_weight": 75,
+        "type_scale_contrast": 70,
+        "letter_spacing": 50,
+        "whitespace": 25,
+        "symmetry": 40,
+        "grid_rigidity": 25,
+        "info_density": 70,
+        "hero_dominance": 60,
+        "corner_roundness": 60,
+        "ornamentation": 85,
+        "geometric": 30,
+        "depth": 70,
+        "texture": 20,
+        "illustration_ratio": 80,
+        "motion_intensity": 60
+      },
+      "relations": [
+        {
+          "to": "maximalism",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "retro-pixel",
+      "name_ko": "레트로 픽셀",
+      "name_en": "Retro Pixel",
+      "definition": "픽셀 서체, 도트 그래픽, 제한된 팔레트로 초기 게임과 컴퓨터 화면을 재현하는 스타일.",
+      "tags": {
+        "era": "web1",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "향수 어린",
+          "장난스러운",
+          "게임 같은"
+        ]
+      },
+      "typical_terms": [
+        "8비트",
+        "도트 감성",
+        "오락실 느낌"
+      ],
+      "attributes": {
+        "bg_lightness": 40,
+        "saturation": 85,
+        "color_temperature": 50,
+        "palette_breadth": 70,
+        "contrast": 85,
+        "serif_ratio": 0,
+        "headline_weight": 80,
+        "type_scale_contrast": 50,
+        "letter_spacing": 55,
+        "whitespace": 30,
+        "symmetry": 50,
+        "grid_rigidity": 60,
+        "info_density": 60,
+        "hero_dominance": 50,
+        "corner_roundness": 0,
+        "ornamentation": 60,
+        "geometric": 80,
+        "depth": 10,
+        "texture": 20,
+        "illustration_ratio": 95,
+        "motion_intensity": 35
+      },
+      "relations": [
+        {
+          "to": "y2k",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "memphis",
+      "name_ko": "멤피스",
+      "name_en": "Memphis",
+      "definition": "지그재그·물결·원 같은 기하 도형과 충돌하는 원색 패턴을 흩뿌리는 1980년대 이탈리아 디자인 운동 기반 스타일.",
+      "tags": {
+        "era": "modern",
+        "region": "italy",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "유쾌한",
+          "대담한",
+          "팝한"
+        ]
+      },
+      "typical_terms": [
+        "톡톡 튀게",
+        "도형 많이",
+        "80년대 팝"
+      ],
+      "attributes": {
+        "bg_lightness": 90,
+        "saturation": 90,
+        "color_temperature": 55,
+        "palette_breadth": 90,
+        "contrast": 80,
+        "serif_ratio": 0,
+        "headline_weight": 85,
+        "type_scale_contrast": 70,
+        "letter_spacing": 40,
+        "whitespace": 35,
+        "symmetry": 30,
+        "grid_rigidity": 30,
+        "info_density": 55,
+        "hero_dominance": 55,
+        "corner_roundness": 50,
+        "ornamentation": 95,
+        "geometric": 85,
+        "depth": 10,
+        "texture": 10,
+        "illustration_ratio": 95,
+        "motion_intensity": 40
+      },
+      "relations": [
+        {
+          "to": "bauhaus",
+          "type": "reaction_to"
+        }
+      ]
+    },
+    {
+      "id": "art-deco",
+      "name_ko": "아르데코",
+      "name_en": "Art Deco",
+      "definition": "방사형·계단형 기하 장식, 금속성 색, 대칭 구도, 넓은 자간의 대문자로 1920–30년대의 화려함을 표현하는 스타일.",
+      "tags": {
+        "era": "classic",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "화려한",
+          "격조 있는",
+          "대칭적인"
+        ]
+      },
+      "typical_terms": [
+        "클래식하게",
+        "금박 느낌",
+        "개츠비 느낌"
+      ],
+      "attributes": {
+        "bg_lightness": 15,
+        "saturation": 40,
+        "color_temperature": 80,
+        "palette_breadth": 25,
+        "contrast": 80,
+        "serif_ratio": 70,
+        "headline_weight": 55,
+        "type_scale_contrast": 70,
+        "letter_spacing": 85,
+        "whitespace": 55,
+        "symmetry": 90,
+        "grid_rigidity": 75,
+        "info_density": 35,
+        "hero_dominance": 65,
+        "corner_roundness": 5,
+        "ornamentation": 80,
+        "geometric": 95,
+        "depth": 20,
+        "texture": 20,
+        "illustration_ratio": 60,
+        "motion_intensity": 15
+      },
+      "relations": []
+    },
+    {
+      "id": "bauhaus",
+      "name_ko": "바우하우스",
+      "name_en": "Bauhaus",
+      "definition": "원·삼각형·사각형과 빨강·파랑·노랑 원색을 구성적으로 배치하는 1920년대 독일 디자인 학교 전통.",
+      "tags": {
+        "era": "modern",
+        "region": "germany",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "기능적인",
+          "원초적인",
+          "구성적인"
+        ]
+      },
+      "typical_terms": [
+        "원색과 도형",
+        "기본 도형",
+        "구성주의"
+      ],
+      "attributes": {
+        "bg_lightness": 90,
+        "saturation": 85,
+        "color_temperature": 55,
+        "palette_breadth": 40,
+        "contrast": 85,
+        "serif_ratio": 0,
+        "headline_weight": 85,
+        "type_scale_contrast": 75,
+        "letter_spacing": 30,
+        "whitespace": 45,
+        "symmetry": 30,
+        "grid_rigidity": 70,
+        "info_density": 30,
+        "hero_dominance": 60,
+        "corner_roundness": 30,
+        "ornamentation": 60,
+        "geometric": 100,
+        "depth": 0,
+        "texture": 10,
+        "illustration_ratio": 85,
+        "motion_intensity": 20
+      },
+      "relations": []
+    },
+    {
+      "id": "scandinavian",
+      "name_ko": "북유럽",
+      "name_en": "Scandinavian",
+      "definition": "밝은 뉴트럴 톤, 나무·리넨 같은 자연 소재 사진, 여유로운 여백으로 편안함을 주는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "nordic",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "따뜻한",
+          "편안한",
+          "담백한"
+        ]
+      },
+      "typical_terms": [
+        "북유럽 감성",
+        "내추럴하게",
+        "포근하게"
+      ],
+      "attributes": {
+        "bg_lightness": 92,
+        "saturation": 20,
+        "color_temperature": 65,
+        "palette_breadth": 20,
+        "contrast": 50,
+        "serif_ratio": 30,
+        "headline_weight": 45,
+        "type_scale_contrast": 45,
+        "letter_spacing": 45,
+        "whitespace": 75,
+        "symmetry": 60,
+        "grid_rigidity": 75,
+        "info_density": 25,
+        "hero_dominance": 60,
+        "corner_roundness": 30,
+        "ornamentation": 10,
+        "geometric": 60,
+        "depth": 10,
+        "texture": 15,
+        "illustration_ratio": 30,
+        "motion_intensity": 15
+      },
+      "relations": [
+        {
+          "to": "japanese-minimal",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "japanese-minimal",
+      "name_ko": "일본 미니멀",
+      "name_en": "Japanese Minimal",
+      "definition": "극도로 넓은 여백, 가는 서체, 세로 리듬, 종이 질감으로 고요함을 만드는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "japan",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "고요한",
+          "섬세한",
+          "절제된"
+        ]
+      },
+      "typical_terms": [
+        "담백하게",
+        "정갈하게",
+        "젠 스타일"
+      ],
+      "attributes": {
+        "bg_lightness": 95,
+        "saturation": 10,
+        "color_temperature": 60,
+        "palette_breadth": 10,
+        "contrast": 55,
+        "serif_ratio": 55,
+        "headline_weight": 35,
+        "type_scale_contrast": 45,
+        "letter_spacing": 65,
+        "whitespace": 90,
+        "symmetry": 50,
+        "grid_rigidity": 70,
+        "info_density": 15,
+        "hero_dominance": 60,
+        "corner_roundness": 10,
+        "ornamentation": 5,
+        "geometric": 50,
+        "depth": 5,
+        "texture": 20,
+        "illustration_ratio": 20,
+        "motion_intensity": 10
+      },
+      "relations": [
+        {
+          "to": "minimalism",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "luxury",
+      "name_ko": "럭셔리",
+      "name_en": "Luxury / High-end",
+      "definition": "큰 사진, 얇은 세리프 제목, 넓은 자간, 거의 없는 색으로 비싸 보이는 절제를 연출하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "고급스러운",
+          "우아한",
+          "절제된"
+        ]
+      },
+      "typical_terms": [
+        "고급스럽게",
+        "명품 느낌",
+        "하이엔드"
+      ],
+      "attributes": {
+        "bg_lightness": 30,
+        "saturation": 10,
+        "color_temperature": 55,
+        "palette_breadth": 10,
+        "contrast": 75,
+        "serif_ratio": 90,
+        "headline_weight": 30,
+        "type_scale_contrast": 80,
+        "letter_spacing": 80,
+        "whitespace": 75,
+        "symmetry": 85,
+        "grid_rigidity": 80,
+        "info_density": 15,
+        "hero_dominance": 90,
+        "corner_roundness": 0,
+        "ornamentation": 15,
+        "geometric": 50,
+        "depth": 5,
+        "texture": 10,
+        "illustration_ratio": 5,
+        "motion_intensity": 30
+      },
+      "relations": [
+        {
+          "to": "editorial",
+          "type": "similar"
+        },
+        {
+          "to": "art-deco",
+          "type": "influenced_by"
+        }
+      ]
+    },
+    {
+      "id": "organic",
+      "name_ko": "오가닉",
+      "name_en": "Organic / Natural",
+      "definition": "흙·풀 계열 색, 불규칙한 곡선 도형, 종이 질감으로 자연스러움을 표현하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "자연스러운",
+          "따뜻한",
+          "친환경적인"
+        ]
+      },
+      "typical_terms": [
+        "자연 친화적으로",
+        "부드러운 곡선",
+        "흙 느낌"
+      ],
+      "attributes": {
+        "bg_lightness": 85,
+        "saturation": 35,
+        "color_temperature": 75,
+        "palette_breadth": 30,
+        "contrast": 50,
+        "serif_ratio": 55,
+        "headline_weight": 45,
+        "type_scale_contrast": 55,
+        "letter_spacing": 45,
+        "whitespace": 65,
+        "symmetry": 50,
+        "grid_rigidity": 45,
+        "info_density": 30,
+        "hero_dominance": 65,
+        "corner_roundness": 75,
+        "ornamentation": 40,
+        "geometric": 10,
+        "depth": 15,
+        "texture": 55,
+        "illustration_ratio": 40,
+        "motion_intensity": 25
+      },
+      "relations": [
+        {
+          "to": "scandinavian",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "playful-illustration",
+      "name_ko": "플레이풀 일러스트",
+      "name_en": "Playful Illustration",
+      "definition": "캐릭터와 손맛 있는 일러스트, 밝은 색, 둥근 형태로 친근함을 주는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "친근한",
+          "귀여운",
+          "밝은"
+        ]
+      },
+      "typical_terms": [
+        "귀엽게",
+        "캐릭터 넣어서",
+        "아기자기하게"
+      ],
+      "attributes": {
+        "bg_lightness": 95,
+        "saturation": 75,
+        "color_temperature": 65,
+        "palette_breadth": 70,
+        "contrast": 65,
+        "serif_ratio": 10,
+        "headline_weight": 80,
+        "type_scale_contrast": 65,
+        "letter_spacing": 40,
+        "whitespace": 50,
+        "symmetry": 65,
+        "grid_rigidity": 55,
+        "info_density": 40,
+        "hero_dominance": 65,
+        "corner_roundness": 70,
+        "ornamentation": 80,
+        "geometric": 30,
+        "depth": 15,
+        "texture": 15,
+        "illustration_ratio": 95,
+        "motion_intensity": 50
+      },
+      "relations": [
+        {
+          "to": "flat-design",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "clay-3d",
+      "name_ko": "3D 클레이",
+      "name_en": "3D Clay",
+      "definition": "점토처럼 둥글고 부드러운 3D 오브젝트와 파스텔 조명으로 촉감을 주는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "말랑한",
+          "귀여운",
+          "입체적인"
+        ]
+      },
+      "typical_terms": [
+        "3D로",
+        "말랑말랑하게",
+        "장난감 느낌"
+      ],
+      "attributes": {
+        "bg_lightness": 85,
+        "saturation": 65,
+        "color_temperature": 60,
+        "palette_breadth": 55,
+        "contrast": 50,
+        "serif_ratio": 0,
+        "headline_weight": 80,
+        "type_scale_contrast": 65,
+        "letter_spacing": 40,
+        "whitespace": 55,
+        "symmetry": 75,
+        "grid_rigidity": 60,
+        "info_density": 30,
+        "hero_dominance": 70,
+        "corner_roundness": 85,
+        "ornamentation": 50,
+        "geometric": 40,
+        "depth": 90,
+        "texture": 20,
+        "illustration_ratio": 95,
+        "motion_intensity": 55
+      },
+      "relations": [
+        {
+          "to": "playful-illustration",
+          "type": "derived_from"
+        }
+      ]
+    },
+    {
+      "id": "maximalism",
+      "name_ko": "맥시멀리즘",
+      "name_en": "Maximalism",
+      "definition": "색·패턴·서체·이미지를 겹겹이 쌓아 과잉 자체를 표현으로 쓰는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "과감한",
+          "풍성한",
+          "시끄러운"
+        ]
+      },
+      "typical_terms": [
+        "화려하게",
+        "꽉 채워서",
+        "임팩트 있게"
+      ],
+      "attributes": {
+        "bg_lightness": 60,
+        "saturation": 90,
+        "color_temperature": 60,
+        "palette_breadth": 95,
+        "contrast": 85,
+        "serif_ratio": 50,
+        "headline_weight": 90,
+        "type_scale_contrast": 85,
+        "letter_spacing": 40,
+        "whitespace": 10,
+        "symmetry": 25,
+        "grid_rigidity": 20,
+        "info_density": 90,
+        "hero_dominance": 60,
+        "corner_roundness": 30,
+        "ornamentation": 100,
+        "geometric": 40,
+        "depth": 40,
+        "texture": 50,
+        "illustration_ratio": 70,
+        "motion_intensity": 70
+      },
+      "relations": [
+        {
+          "to": "minimalism",
+          "type": "reaction_to"
+        }
+      ]
+    },
+    {
+      "id": "kinetic-typography",
+      "name_ko": "키네틱 타이포",
+      "name_en": "Kinetic Typography",
+      "definition": "화면을 채우는 거대한 글자가 스크롤과 함께 움직이며 그 자체로 이미지가 되는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "역동적인",
+          "강렬한",
+          "실험적인"
+        ]
+      },
+      "typical_terms": [
+        "글자가 움직이게",
+        "타이포로 승부",
+        "임팩트 있게"
+      ],
+      "attributes": {
+        "bg_lightness": 15,
+        "saturation": 30,
+        "color_temperature": 50,
+        "palette_breadth": 20,
+        "contrast": 95,
+        "serif_ratio": 20,
+        "headline_weight": 95,
+        "type_scale_contrast": 100,
+        "letter_spacing": 45,
+        "whitespace": 50,
+        "symmetry": 50,
+        "grid_rigidity": 40,
+        "info_density": 20,
+        "hero_dominance": 90,
+        "corner_roundness": 0,
+        "ornamentation": 20,
+        "geometric": 70,
+        "depth": 10,
+        "texture": 0,
+        "illustration_ratio": 30,
+        "motion_intensity": 100
+      },
+      "relations": [
+        {
+          "to": "swiss-international",
+          "type": "influenced_by"
+        }
+      ]
+    },
+    {
+      "id": "monochrome",
+      "name_ko": "모노크롬",
+      "name_en": "Monochrome",
+      "definition": "검정·흰색·회색만으로 형태와 타이포의 대비에 집중하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "시크한",
+          "단호한",
+          "모던한"
+        ]
+      },
+      "typical_terms": [
+        "흑백으로",
+        "시크하게",
+        "무채색"
+      ],
+      "attributes": {
+        "bg_lightness": 50,
+        "saturation": 0,
+        "color_temperature": 50,
+        "palette_breadth": 0,
+        "contrast": 95,
+        "serif_ratio": 40,
+        "headline_weight": 70,
+        "type_scale_contrast": 80,
+        "letter_spacing": 50,
+        "whitespace": 60,
+        "symmetry": 50,
+        "grid_rigidity": 80,
+        "info_density": 40,
+        "hero_dominance": 60,
+        "corner_roundness": 10,
+        "ornamentation": 10,
+        "geometric": 80,
+        "depth": 5,
+        "texture": 10,
+        "illustration_ratio": 30,
+        "motion_intensity": 20
+      },
+      "relations": [
+        {
+          "to": "minimalism",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "korean-newtro",
+      "name_ko": "뉴트로",
+      "name_en": "Korean Newtro",
+      "definition": "한국의 옛 간판·인쇄물 서체, 바랜 색, 종이 질감을 현대적으로 재조합하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "korea",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "정겨운",
+          "키치한",
+          "향수 어린"
+        ]
+      },
+      "typical_terms": [
+        "뉴트로",
+        "레트로 감성",
+        "옛날 간판 느낌"
+      ],
+      "attributes": {
+        "bg_lightness": 80,
+        "saturation": 60,
+        "color_temperature": 70,
+        "palette_breadth": 60,
+        "contrast": 70,
+        "serif_ratio": 50,
+        "headline_weight": 80,
+        "type_scale_contrast": 65,
+        "letter_spacing": 40,
+        "whitespace": 35,
+        "symmetry": 55,
+        "grid_rigidity": 50,
+        "info_density": 65,
+        "hero_dominance": 55,
+        "corner_roundness": 30,
+        "ornamentation": 75,
+        "geometric": 40,
+        "depth": 10,
+        "texture": 55,
+        "illustration_ratio": 75,
+        "motion_intensity": 25
+      },
+      "relations": [
+        {
+          "to": "y2k",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "cyberpunk",
+      "name_ko": "사이버펑크",
+      "name_en": "Cyberpunk",
+      "definition": "검은 배경 위 네온 핑크·청록, 글리치 효과, 각진 프레임으로 디스토피아적 미래를 표현하는 스타일.",
+      "tags": {
+        "era": "contemporary",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "강렬한",
+          "어두운",
+          "미래적인"
+        ]
+      },
+      "typical_terms": [
+        "네온",
+        "SF 느낌",
+        "게이밍"
+      ],
+      "attributes": {
+        "bg_lightness": 5,
+        "saturation": 95,
+        "color_temperature": 20,
+        "palette_breadth": 50,
+        "contrast": 90,
+        "serif_ratio": 0,
+        "headline_weight": 85,
+        "type_scale_contrast": 70,
+        "letter_spacing": 60,
+        "whitespace": 30,
+        "symmetry": 50,
+        "grid_rigidity": 50,
+        "info_density": 65,
+        "hero_dominance": 60,
+        "corner_roundness": 10,
+        "ornamentation": 70,
+        "geometric": 75,
+        "depth": 40,
+        "texture": 40,
+        "illustration_ratio": 80,
+        "motion_intensity": 75
+      },
+      "relations": [
+        {
+          "to": "dark-tech",
+          "type": "similar"
+        }
+      ]
+    },
+    {
+      "id": "skeuomorphism",
+      "name_ko": "스큐어모피즘",
+      "name_en": "Skeuomorphism",
+      "definition": "가죽·나무·금속 같은 실제 재질과 빛을 사실적으로 그려 화면 요소를 실물처럼 보이게 하는 스타일.",
+      "tags": {
+        "era": "web1",
+        "region": "global",
+        "medium": [
+          "web_landing"
+        ],
+        "mood": [
+          "사실적인",
+          "촉감 있는",
+          "친숙한"
+        ]
+      },
+      "typical_terms": [
+        "실물처럼",
+        "질감 살려서",
+        "가죽·나무 느낌"
+      ],
+      "attributes": {
+        "bg_lightness": 70,
+        "saturation": 45,
+        "color_temperature": 65,
+        "palette_breadth": 50,
+        "contrast": 60,
+        "serif_ratio": 40,
+        "headline_weight": 60,
+        "type_scale_contrast": 45,
+        "letter_spacing": 40,
+        "whitespace": 40,
+        "symmetry": 60,
+        "grid_rigidity": 60,
+        "info_density": 50,
+        "hero_dominance": 45,
+        "corner_roundness": 50,
+        "ornamentation": 60,
+        "geometric": 30,
+        "depth": 90,
+        "texture": 85,
+        "illustration_ratio": 40,
+        "motion_intensity": 20
+      },
+      "relations": []
+    }
+  ]
+}

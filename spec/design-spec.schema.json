@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design-agent/design-spec/0.1.0",
+  "title": "Design spec (web landing)",
+  "description": "번역기가 만들고 생성기가 받는 시안 명세. 생성기는 사람의 말을 직접 보지 않고 이 명세만 본다.",
+  "type": "object",
+  "required": ["version", "medium", "request", "attributes", "tokens", "sections", "rationale"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": "0.1.0"},
+    "medium": {"const": "web_landing"},
+    "request": {
+      "type": "object",
+      "required": ["text", "profile"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string", "description": "요청 원문"},
+        "profile": {"type": "string", "description": "번역에 쓴 언어 프로필 id. 공용 값만 썼으면 common"},
+        "terms": {"type": "array", "items": {"type": "string"}, "description": "요청에서 뽑은 핵심 단어"},
+        "styles": {"type": "array", "items": {"type": "string"}, "description": "가까운 스타일 id (styles.seed.json)"}
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "description": "data/attributes.json의 축 id → 0–100. 값이 정해지지 않은 축은 생략",
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["color", "type", "layout", "shape", "surface", "media"],
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": "object",
+          "required": ["background", "surface", "text", "muted", "primary", "accent"],
+          "additionalProperties": false,
+          "properties": {
+            "background": {"$ref": "#/$defs/hex"},
+            "surface": {"$ref": "#/$defs/hex"},
+            "text": {"$ref": "#/$defs/hex"},
+            "muted": {"$ref": "#/$defs/hex"},
+            "primary": {"$ref": "#/$defs/hex"},
+            "accent": {"$ref": "#/$defs/hex"}
+          }
+        },
+        "type": {
+          "type": "object",
+          "required": ["heading_family", "body_family", "heading_weight", "base_size_px", "scale_ratio", "heading_tracking_em"],
+          "additionalProperties": false,
+          "properties": {
+            "heading_family": {"type": "string"},
+            "body_family": {"type": "string"},
+            "heading_weight": {"type": "integer", "minimum": 100, "maximum": 900},
+            "base_size_px": {"type": "number", "minimum": 12, "maximum": 24},
+            "scale_ratio": {"type": "number", "minimum": 1, "maximum": 2, "description": "단계별 글자 크기 배율"},
+            "heading_tracking_em": {"type": "number", "minimum": -0.1, "maximum": 0.3}
+          }
+        },
+        "layout": {
+          "type": "object",
+          "required": ["max_width_px", "columns", "section_padding_px", "align", "hero"],
+          "additionalProperties": false,
+          "properties": {
+            "max_width_px": {"type": "integer", "minimum": 640, "maximum": 1920},
+            "columns": {"type": "integer", "minimum": 1, "maximum": 16},
+            "section_padding_px": {"type": "integer", "minimum": 16, "maximum": 320},
+            "align": {"enum": ["left", "center", "mixed"]},
+            "hero": {
+              "type": "object",
+              "required": ["kind", "viewport_ratio"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {"enum": ["none", "centered", "split", "full_bleed_image", "type_only"]},
+                "viewport_ratio": {"type": "number", "minimum": 0, "maximum": 1.5}
+              }
+            }
+          }
+        },
+        "shape": {
+          "type": "object",
+          "required": ["radius_px", "border_px"],
+          "additionalProperties": false,
+          "properties": {
+            "radius_px": {"type": "number", "minimum": 0, "maximum": 999},
+            "border_px": {"type": "number", "minimum": 0, "maximum": 8}
+          }
+        },
+        "surface": {
+          "type": "object",
+          "required": ["shadow", "grain"],
+          "additionalProperties": false,
+          "properties": {
+            "shadow": {"enum": ["none", "soft", "hard_offset", "inset_soft", "glass"]},
+            "grain": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "media": {
+          "type": "object",
+          "required": ["imagery", "motion"],
+          "additionalProperties": false,
+          "properties": {
+            "imagery": {"enum": ["none", "photo", "illustration", "3d", "product_ui", "mixed"]},
+            "motion": {"enum": ["none", "subtle", "scroll", "expressive"]}
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"enum": ["nav", "hero", "logos", "features", "bento", "product_shot", "testimonial", "stats", "pricing", "faq", "cta", "footer", "story", "gallery"]}
+    },
+    "rationale": {
+      "type": "array",
+      "description": "시안과 함께 보여 줄 해석 근거",
+      "items": {
+        "type": "object",
+        "required": ["term", "attribute", "value", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "term": {"type": "string"},
+          "attribute": {"type": "string"},
+          "value": {"type": "number", "minimum": 0, "maximum": 100},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0",
+  "medium": "web_landing",
+  "scale": "0-100",
+  "measure_types": {
+    "dom": "렌더된 페이지의 CSS·DOM에서 자동 계산",
+    "image": "스크린샷 이미지에서 자동 계산",
+    "human": "사람이 판정 (출퇴근 30분 검수 대상)"
+  },
+  "groups": [
+    {"id": "color", "name_ko": "색"},
+    {"id": "type", "name_ko": "타이포"},
+    {"id": "layout", "name_ko": "레이아웃"},
+    {"id": "form", "name_ko": "형태"},
+    {"id": "surface", "name_ko": "질감·깊이"},
+    {"id": "media", "name_ko": "이미지·모션"}
+  ],
+  "axes": [
+    {"id": "bg_lightness", "group": "color", "name_ko": "배경 명도", "zero": "검정에 가까운 어두운 배경", "hundred": "흰색에 가까운 밝은 배경", "measure": "dom", "method": "화면 면적 가중 평균 배경색의 L*(CIELAB)"},
+    {"id": "saturation", "group": "color", "name_ko": "채도", "zero": "무채색(흑백·회색)만 사용", "hundred": "원색에 가까운 강한 색이 넓게 사용", "measure": "image", "method": "스크린샷 픽셀의 면적 가중 평균 채도(HSL S)"},
+    {"id": "color_temperature", "group": "color", "name_ko": "색온도", "zero": "푸른 계열 위주의 차가운 인상", "hundred": "주황·베이지 계열 위주의 따뜻한 인상", "measure": "image", "method": "유채색 픽셀의 색상각 분포를 난색/한색 축에 투영"},
+    {"id": "palette_breadth", "group": "color", "name_ko": "색상 수", "zero": "한 가지 색조(모노크롬)", "hundred": "6가지 이상 색조가 섞인 다채로운 팔레트", "measure": "image", "method": "면적 1% 이상인 색상 군집 수를 0–100으로 정규화"},
+    {"id": "contrast", "group": "color", "name_ko": "대비", "zero": "톤이 비슷해 부드럽고 흐릿한 화면", "hundred": "흑백처럼 강한 명암 대비", "measure": "dom", "method": "본문·제목 글자와 배경의 WCAG 대비율 중앙값"},
+    {"id": "serif_ratio", "group": "type", "name_ko": "세리프 비중", "zero": "모든 글자가 산세리프", "hundred": "제목과 본문 모두 세리프", "measure": "dom", "method": "글자 수 가중 세리프 서체 비율(font-family 분류표 기준)"},
+    {"id": "headline_weight", "group": "type", "name_ko": "제목 굵기", "zero": "가는 제목(300 이하)", "hundred": "아주 굵은 제목(800 이상)", "measure": "dom", "method": "h1·h2의 font-weight를 100–900에서 0–100으로 환산"},
+    {"id": "type_scale_contrast", "group": "type", "name_ko": "글자 크기 대비", "zero": "제목과 본문 크기가 거의 같음", "hundred": "제목이 본문의 6배 이상", "measure": "dom", "method": "h1 크기 ÷ 본문 크기, 1배=0, 6배 이상=100"},
+    {"id": "letter_spacing", "group": "type", "name_ko": "자간", "zero": "제목 자간이 아주 좁음(-0.05em 이하)", "hundred": "자간이 넓게 벌어짐(0.15em 이상)", "measure": "dom", "method": "제목 letter-spacing(em)을 선형 환산"},
+    {"id": "whitespace", "group": "layout", "name_ko": "여백", "zero": "요소가 빽빽해 빈 곳이 거의 없음", "hundred": "화면 대부분이 비어 있음", "measure": "image", "method": "첫 화면에서 콘텐츠가 없는 영역의 비율"},
+    {"id": "symmetry", "group": "layout", "name_ko": "대칭성", "zero": "비대칭·자유 배치", "hundred": "중앙 정렬의 완전 대칭", "measure": "image", "method": "첫 화면 좌우 반전 유사도(SSIM)"},
+    {"id": "grid_rigidity", "group": "layout", "name_ko": "그리드 엄격도", "zero": "요소가 겹치고 기울어져 격자가 안 보임", "hundred": "모든 요소가 하나의 칼럼 격자에 정확히 정렬", "measure": "dom", "method": "주요 블록의 좌측 x좌표가 공유되는 정도"},
+    {"id": "info_density", "group": "layout", "name_ko": "정보 밀도", "zero": "첫 화면에 문장 하나와 버튼 하나", "hundred": "첫 화면에 기능·수치·로고가 가득", "measure": "dom", "method": "첫 화면 내 텍스트 블록·링크·이미지 수"},
+    {"id": "hero_dominance", "group": "layout", "name_ko": "히어로 비중", "zero": "히어로 없이 바로 내용 시작", "hundred": "첫 화면 전체가 하나의 큰 히어로", "measure": "dom", "method": "첫 섹션 높이 ÷ 뷰포트 높이"},
+    {"id": "corner_roundness", "group": "form", "name_ko": "모서리 곡률", "zero": "모든 모서리가 직각", "hundred": "알약·원형처럼 크게 둥금", "measure": "dom", "method": "버튼·카드 border-radius ÷ 요소 높이의 중앙값"},
+    {"id": "ornamentation", "group": "form", "name_ko": "장식성", "zero": "기능 외 장식이 전혀 없음", "hundred": "패턴·도형·스티커가 화면을 채움", "measure": "human", "method": "사람 판정 5단계를 0–100으로 환산"},
+    {"id": "geometric", "group": "form", "name_ko": "기하학성", "zero": "손그림·유기적 곡선 위주", "hundred": "원·사각형·직선의 정확한 기하 도형 위주", "measure": "human", "method": "사람 판정 5단계를 0–100으로 환산"},
+    {"id": "depth", "group": "surface", "name_ko": "입체감", "zero": "완전한 평면(그림자·그라디언트 없음)", "hundred": "강한 그림자·3D·유리 효과", "measure": "dom", "method": "box-shadow·filter·backdrop-filter·3D transform 사용 면적"},
+    {"id": "texture", "group": "surface", "name_ko": "질감", "zero": "매끈한 단색 면", "hundred": "그레인·종이·노이즈 질감이 뚜렷함", "measure": "image", "method": "평탄한 영역의 고주파 성분 에너지"},
+    {"id": "illustration_ratio", "group": "media", "name_ko": "일러스트 비중", "zero": "이미지가 전부 사진", "hundred": "이미지가 전부 일러스트·그래픽", "measure": "image", "method": "이미지 영역 분류 모델의 일러스트 확률 평균(이미지 없으면 null)"},
+    {"id": "motion_intensity", "group": "media", "name_ko": "모션 강도", "zero": "움직이는 요소 없음", "hundred": "스크롤·배경·글자가 계속 크게 움직임", "measure": "dom", "method": "3초간 프레임 차이 + animation/transition 선언 수"}
+  ]
+}
