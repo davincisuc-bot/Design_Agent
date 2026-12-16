@@ -9,20 +9,18 @@ import json, os, sys, time, urllib.parse, urllib.request
 
 UA = {"User-Agent": "design-agent-research/0.1"}
 QUERIES = [  # (field, source, query)
-    ("그래픽·포스터", "aic", "poster"),
-    ("그래픽·포스터", "met", "poster"),
-    ("타이포", "aic", "alphabet lettering"),
-    ("타이포", "met", "type specimen"),
-    ("로고", "aic", "trademark"),
-    ("로고", "met", "monogram design"),
-    ("제품", "met", "chair"),
-    ("제품", "aic", "lamp design"),
-    ("패키지", "met", "label box"),
-    ("패키지", "aic", "package design"),
-    ("공간·인테리어", "aic", "thorne miniature room"),
-    ("공간·인테리어", "met", "period room interior"),
-    ("건축", "aic", "architectural drawing"),
-    ("건축", "met", "building facade photograph"),
+    ("그래픽·포스터", "aic", "poster"), ("그래픽·포스터", "met", "poster"),
+    ("타이포", "aic", "alphabet lettering"), ("타이포", "met", "type specimen"),
+    ("로고", "aic", "trademark"), ("로고", "met", "monogram design"),
+    ("제품", "met", "chair"), ("제품", "aic", "lamp design"),
+    ("패키지", "met", "label box"), ("패키지", "aic", "package design"),
+    ("공간·인테리어", "aic", "thorne miniature room"), ("공간·인테리어", "met", "period room interior"),
+    ("건축", "aic", "architectural drawing"), ("건축", "met", "building facade photograph"),
+    ("명화", "aic", "oil painting"), ("명화", "met", "oil on canvas"), ("명화", "aic", "impressionism"),
+    ("사진", "aic", "photograph"), ("사진", "met", "gelatin silver print"),
+    ("패션", "met", "evening dress"), ("패션", "met", "fashion plate"), ("패션", "aic", "textile pattern"),
+    ("일러스트", "aic", "illustration"), ("일러스트", "met", "woodblock print"),
+    ("공예", "met", "ceramic vase"), ("공예", "aic", "glass vessel"),
 ]
 
 

@@ -17,8 +17,8 @@ const CFG = {
   MUSEUM_PER_NIGHT: 40,
   GENERATE_PER_NIGHT: 10,
   CLAUDE_SHARE: 0.15,          // share of images left for Claude to suggest words (to compare quality)
-  TEXT_MODEL: 'gemini-2.5-flash',
-  IMAGE_MODEL: 'gemini-2.5-flash-image',
+  TEXT_MODEL: 'gemini-3.5-flash',
+  IMAGE_MODEL: 'gemini-3.1-flash-image',
   RUN_HOURS: [1, 2, 3, 4, 5],  // Asia/Seoul
   MAX_MS: 5 * 60 * 1000,       // Apps Script stops a run at 6 minutes
 };
