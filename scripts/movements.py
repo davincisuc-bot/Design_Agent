@@ -40,7 +40,21 @@ SETS["3"]=[("바우하우스","그래픽·포스터","an original Bauhaus-moveme
 ("스위스 국제 타이포 양식","타이포","an original International Typographic Style composition: strict modular grid, large bold sans-serif letterforms as abstract shapes, flush-left blocks, black and red on white, no real words"),
 ("브루탈리즘 건축","건축","an original Brutalist-movement architecture photograph: massive raw board-marked concrete housing block with repeating deep window modules, dramatic overcast sky"),
 ("사이키델릭 포스터","일러스트","an original 1960s psychedelic-movement concert poster artwork: swirling melting organic shapes, vibrating complementary colors orange, purple and green, hand-drawn flowing lettering-like ornament without readable words")]
-PREFIX={"1":"한국 현대미술 경향","2":"한국 현대미술 경향","3":"해외 사조"}
+SETS["4"]=[("큐비즘","명화","an original Cubist-movement still life painting: a guitar, bottle and fruit bowl fractured into overlapping geometric facets seen from several viewpoints at once, muted ochre, grey and brown palette"),
+("절대주의","명화","an original Suprematist-movement painting: a few floating black, red and yellow rectangles and a thin diagonal bar on a pure white field, weightless and non-objective"),
+("미드센추리 모던","공간·인테리어","an original mid-century modern living room: teak sideboard, low walnut lounge chair with tapered legs, sunburst clock, mustard and olive textiles, large glass window to a garden"),
+("스칸디나비안 디자인","제품","an original Scandinavian design product photo: pale birch wooden chair, wool throw, simple ceramic lamp, soft daylight, white walls, functional and cozy"),
+("와비사비","공예","an original wabi-sabi still life: an irregular cracked tea bowl repaired with visible seams, rough clay, dried grass in a weathered vase, dim natural light, imperfect and quiet"),
+("포스트모더니즘 건축","건축","an original postmodern architecture photograph: a playful building facade with an oversized broken pediment, pastel pink and teal columns, classical motifs exaggerated like a stage set"),
+("해체주의 건축","건축","an original deconstructivist architecture photograph: fragmented tilted metal and glass volumes colliding at sharp angles, no right angles, dramatic sky"),
+("그런지 타이포","타이포","an original 1990s grunge typography poster artwork: distorted, layered, photocopied letter fragments, scratched textures, overlapping columns, dark and noisy, no readable words"),
+("Y2K 미학","그래픽·포스터","an original Y2K aesthetic graphic: glossy chrome blobs, iridescent bubbles, translucent plastic, baby blue and silver, futuristic optimism of 1999, no text or logos"),
+("베이퍼웨이브","일러스트","an original vaporwave aesthetic artwork: a pink and teal sunset grid floor, a marble bust silhouette, palm trees, glitch scanlines and an old computer window frame, nostalgic and dreamy, no text or logos"),
+("그래피티·스트리트 아트","일러스트","an original street art mural on a brick wall: wild-style abstract spray-paint shapes, drips, bold outlines and vivid colors, no readable words, not resembling any known artist"),
+("키네틱 아트","공간·인테리어","an original kinetic art installation: delicate balanced metal arms with colored discs suspended from a gallery ceiling, gently moving, shadows on a white wall"),
+("라이트 앤드 스페이스","공간·인테리어","an original Light and Space-movement installation: an empty room bathed in a soft gradient of colored light where corners disappear, perceptual and calm"),
+("아르테 포베라","공예","an original Arte Povera-movement installation: humble materials like burlap sacks, raw wood, coal, glass shards and a live plant arranged on a gallery floor, poetic and raw")]
+PREFIX={"1":"한국 현대미술 경향","2":"한국 현대미술 경향","3":"해외 사조","4":"해외 사조"}
 out=sys.argv[1]; key=sys.argv[2] if len(sys.argv)>2 else "1"; M=SETS[key]; man=[]
 for k,(mv,field,desc) in enumerate(M):
     p=("Create one original artwork image. "+desc+". It must be an original composition that does not copy or imitate any specific real artist or existing artwork. No text captions, no watermark.")
