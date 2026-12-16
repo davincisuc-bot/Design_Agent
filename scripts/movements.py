@@ -1,9 +1,10 @@
 """Generate original images for Korean contemporary art movements (movement-level, no artist imitation).
-Usage: GEMINI_API_KEY=... python3 scripts/movements.py OUT_DIR  (then gemini_batch.py OUT_DIR WORDS STYLES 0)"""
+Usage: GEMINI_API_KEY=... python3 scripts/movements.py OUT_DIR  [SET=1|2]  (then gemini_batch.py OUT_DIR WORDS STYLES 0)"""
 import json, os, sys, base64
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gemini_batch import gemini, IMAGE_MODEL
-M=[("단색화 경향","명화","a large abstract painting in the spirit of 1970s Korean Dansaekhwa: near-monochrome off-white and earth tones, layered hanji paper and oil, repetitive pressed or scraped marks, meditative surface texture, photographed flat in a gallery"),
+SETS={}
+SETS["1"]=[("단색화 경향","명화","a large abstract painting in the spirit of 1970s Korean Dansaekhwa: near-monochrome off-white and earth tones, layered hanji paper and oil, repetitive pressed or scraped marks, meditative surface texture, photographed flat in a gallery"),
 ("한국 실험미술 (1960–70년대)","공간·인테리어","a documentary-style photo of a late-1960s Korean experimental art installation: everyday objects (plastic tubes, newspapers, bricks) arranged on a bare concrete floor, raw and conceptual, black-and-white film grain"),
 ("민화의 현대적 재해석","일러스트","a contemporary painting reinterpreting Korean folk minhwa: a smiling tiger and magpie rendered in flat bold pop colors and clean outlines, playful modern composition, traditional mineral-pigment palette mixed with neon accents"),
 ("한국 미디어아트","공간·인테리어","an original contemporary media art installation in a dark gallery: dozens of small glowing screens and LED lines arranged like a constellation over a traditional Korean wooden frame, electronic light reflecting on the floor"),
@@ -13,14 +14,25 @@ M=[("단색화 경향","명화","a large abstract painting in the spirit of 1970
 ("옹기·흙의 현대 조각","공예","a contemporary sculpture installation using large Korean onggi earthenware jars stacked and cut open, combined with polished steel, earthy brown glaze against a clean white plinth, gallery photograph"),
 ("한글 타이포 아트","그래픽·포스터","an original conceptual artwork using Korean Hangul letters: oversized hand-carved Hangul consonants and vowels scattered and layered across a canvas, black ink and vermilion seal-red on cream, typographic rhythm"),
 ("K-컬처 신세대 회화","명화","a contemporary Korean pop painting by a young-generation style: glossy flat colors, Seoul convenience-store objects, smartphones and traditional celadon motifs collaged together, witty and saturated")]
-out=sys.argv[1]; man=[]
+
+SETS["2"]=[("민중미술 경향","명화","a contemporary painting in the spirit of 1980s Korean Minjung art: bold woodcut-like black outlines, crowds of workers and farmers, strong red and earth colors, expressive social-realist composition, printed texture"),
+("조각보·보자기 추상","공예","a contemporary textile artwork inspired by Korean jogakbo patchwork wrapping cloth: translucent ramie squares in soft pastel and indigo stitched into an irregular grid, backlit by window light"),
+("단청 패턴의 현대화","그래픽·포스터","a contemporary graphic artwork reinterpreting Korean dancheong temple paint patterns: repeating lotus and geometric bands in green, vermilion and cobalt, simplified into crisp flat vector shapes on a dark background"),
+("분청사기의 현대 도예","공예","a contemporary ceramic vessel inspired by buncheong ware: grey stoneware with loose white slip brushstrokes and scratched lines, asymmetrical hand-built form, studio photograph on a linen backdrop"),
+("한국 하이퍼리얼리즘","명화","a contemporary hyperrealist oil painting: a single glass of water and a crumpled hanji sheet on a plain table, extreme photographic detail, soft gallery light, quiet Korean sensibility"),
+("한국 개념미술","사진","a documentary photograph of a Korean conceptual art piece: a white room with a single chair, a line of chalk text-free marks on the floor and a folded bojagi cloth, minimal and idea-driven"),
+("한국 다큐멘터리 사진","사진","a black-and-white documentary street photograph of an old Seoul alley in the 1990s: hanok rooftops, laundry lines, a delivery bicycle, grainy film, humanist composition"),
+("공공미술·벽화 마을","공간·인테리어","a photograph of a hillside Korean mural village: colorful hand-painted walls with flowers and fish motifs along narrow stairs, sea in the distance, bright afternoon sun"),
+("웹툰·디지털 일러스트","일러스트","an original Korean webtoon-style digital illustration: a vertical-scroll panel of a young person on a rooftop in Seoul at dusk, clean line art, soft cel shading, cinematic pastel sky"),
+("한국 현대 공예 디자인","제품","a contemporary Korean craft design product photo: a set of brass bangjja tableware and lacquered najeon mother-of-pearl tray, minimal styling on a stone surface, refined modern product shot")]
+out=sys.argv[1]; key=sys.argv[2] if len(sys.argv)>2 else "1"; M=SETS[key]; man=[]
 for k,(mv,field,desc) in enumerate(M):
     p=("Create one original artwork image. "+desc+". It must be an original composition that does not copy or imitate any specific real artist or existing artwork. No text captions, no watermark.")
     try:
         res=gemini(IMAGE_MODEL,[{"text":p}],{"responseModalities":["TEXT","IMAGE"]})
         part=next(x for x in res["candidates"][0]["content"]["parts"] if "inlineData" in x)
         ext="png" if "png" in part["inlineData"].get("mimeType","") else "jpg"
-        f=f"v{k:02d}.{ext}"; open(os.path.join(out,f),"wb").write(base64.b64decode(part["inlineData"]["data"]))
+        f=f"v{key}{k:02d}.{ext}"; open(os.path.join(out,f),"wb").write(base64.b64decode(part["inlineData"]["data"]))
         man.append(dict(file=f,field=field,source_type="생성 이미지",title=f"한국 현대미술 경향 · {mv}",maker="Gemini (사조 기반 생성)",year="2026",license="AI 생성 (Gemini)",source_url=""))
         print("ok",mv,f)
     except Exception as e: print("FAIL",mv,e)
