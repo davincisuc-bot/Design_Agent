@@ -17,8 +17,9 @@ header{display:flex;align-items:center;gap:10px;font-size:14px}
 header b{font-size:15px}
 .prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 12px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .2s}
-.img{flex:1 1 auto;min-height:180px;max-height:48vh;border-radius:14px;overflow:hidden;position:relative;background:#eee}
-.img svg{width:100%;height:100%;display:block}
+main>*,#card>*{flex:none}
+.img{flex:1 1 auto !important;min-height:180px;max-height:48vh;border-radius:14px;overflow:hidden;position:relative;background:#eee}
+.img svg,.img img{width:100%;height:100%;display:block;object-fit:contain;background:#f3f3f3}
 .meta{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
 .meta span{background:rgba(0,0,0,.72);color:#fff;font-size:13px;padding:3px 9px;border-radius:99px}
 .q{margin:12px 0 8px;font-weight:600}
@@ -28,6 +29,11 @@ header b{font-size:15px}
 .chips button.y{background:var(--mint);border-color:var(--mint);color:#0b0b0b;font-weight:600}
 .chips button.n{background:var(--no);color:var(--mute);text-decoration:line-through;border-color:var(--no)}
 .chips button:focus-visible,.bar button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.load{display:grid;place-items:center;height:100%;padding:16px;text-align:center;color:#555;font-size:14px}
+.fields{flex:none;min-height:42px;display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.fields button{flex:none;font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fields button.y{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.link{font:inherit;font-size:13px;background:none;border:0;color:var(--ink);text-decoration:underline;padding:6px;min-height:32px}
 .own{display:flex;gap:8px;margin-top:10px}
 input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .bar{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;margin-top:12px}
@@ -35,7 +41,7 @@ input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-r
 .bar .go{background:var(--ink);color:var(--bg);font-weight:600}
 .bar button:disabled{opacity:.35}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
-.done{flex:1;display:none;flex-direction:column;justify-content:center;gap:12px}
+.x{flex:1;display:none;flex-direction:column;justify-content:center;gap:12px}
 .done h1{font-size:32px;line-height:1.1;margin:0}
 pre{font-size:13px;background:var(--no);padding:12px;border-radius:10px;overflow:auto;max-height:40vh;white-space:pre-wrap}
 </style>
@@ -46,18 +52,15 @@ pre{font-size:13px;background:var(--no);padding:12px;border-radius:10px;overflow
   <div class="prog"><i id="pg"></i></div>
   <section id="card" style="display:contents">
     <div class="img" id="img"></div>
-    <p class="q">이 이미지를 설명하는 단어 <small>한 번 탭 = 맞음 · 두 번 = 아님</small></p>
+    <div class="fields" id="fields"></div>
+    <p class="q" id="q">이 이미지를 설명하는 단어 <small>한 번 탭 = 맞음 · 두 번 = 아님</small></p>
     <div class="chips" id="chips"></div>
     <div class="own"><input id="own" placeholder="부족하면 직접 입력 (선택)" autocomplete="off"></div>
     <div class="bar"><button id="undo">되돌리기</button><button id="skip">건너뛰기</button><button id="next" class="go">다음</button></div>
-    <p class="note">샘플 이미지와 단어입니다. 실제 카드는 수집된 이미지와 자동 생성된 후보 단어로 채워집니다.</p>
+    <p class="note" id="empty" hidden>남은 카드가 없습니다. Drive의 images 폴더에 이미지를 저장한 뒤 다시 여세요.</p>
+    <p class="note"><span id="stat"></span> <button id="save" class="link">지금 저장</button></p>
   </section>
-  <section class="done" id="done">
-    <h1>오늘 몫을 다 골랐습니다</h1>
-    <p>아래 기록이 단어 ↔ 이미지 연결로 저장됩니다.</p>
-    <button id="copy" class="go" style="min-height:52px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:600">기록 복사</button>
-    <pre id="out"></pre>
-  </section>
+  
 </main>
 <script>
 {
@@ -77,34 +80,79 @@ const C=[
 {img:"building",field:"건축",src:"디자인 역사",w:["반복적인","질서 있는","모더니즘","단단한","격자형","무거운","기능적인","차가운","대칭적인","장식적인"]},
 {img:"web",field:"웹·UI",src:"생성 이미지",w:["미래적인","다크","몽환적인","그라데이션","테크스러운","세련된","AI 느낌","깔끔한","신뢰감 있는","화려한","차분한"]}
 ];
-const DAY=150,$=id=>document.getElementById(id);
-let i=0,log=[],st={},t0=Date.now();
-const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-function draw(){
-  if(i>=C.length){$('card').style.display='none';$('done').style.display='flex';$('out').textContent=JSON.stringify(log,null,1);return}
-  const c=C[i];
-  $('img').innerHTML=S[c.img]+`<div class="meta"><span>${c.field}</span><span>${c.src}</span></div>`;
-  $('chips').innerHTML=c.w.map((w,k)=>`<button data-k="${k}" class="${st[k]||''}" aria-pressed="${st[k]==='y'}">${esc(w)}</button>`).join('');
-  $('cnt').textContent=`${log.length+1} / ${DAY}`;
-  $('pg').style.width=(log.length/DAY*100)+'%';
-  $('undo').disabled=!log.length;
+
+const SHEET="1fQDuyoO_Alj4BxCIVGbNLJOWQeCVtY6Yfk0uRVlCGKs",FOLDER="1eT1akdN2xCFGcygxRdpQkhi31KKvtvO1";
+const FIELDS=["로고","그래픽·포스터","타이포","웹·UI","제품","패키지","공간·인테리어","건축"];
+const DAY=150,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let mcp=null,live=false,queue=[],words=[],i=0,st={},field="",pending=null,doneN=0,saved=[],t0=Date.now();
+const P=r=>{let p=r&&r.payload!==undefined?r.payload:r;if(typeof p==="string")try{p=JSON.parse(p)}catch(_){};if(p&&p.content&&typeof p.content==="object")p=p.content;return p};
+const call=async(srv,tool,input)=>P(await mcp.callTool(srv,tool,input));
+const msg=t=>$('stat').textContent=t;
+const bars=s=>"|"+s.join("|")+"|";
+function longest(o){let best="";(function w(v){if(typeof v==="string"){if(v.length>best.length)best=v}else if(v&&typeof v==="object")Object.values(v).forEach(w)})(o);return best}
+async function imgBlob(id){const p=await call("Google Drive","download_file_content",{fileId:id});let b=longest(p),mt=(p&&p.mimeType)||"image/jpeg";if(b.startsWith("data:")){mt=b.slice(5,b.indexOf(";"));b=b.slice(b.indexOf(",")+1)}const bin=atob(b),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);return new Blob([u],{type:mt})}
+async function small(blob){try{const im=await createImageBitmap(blob),r=Math.min(1,768/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))}catch(_){return blob}}
+async function suggest(card){
+  const sample=window.claude?await claude.use("sample"):null;
+  if(sample){try{const lim=await sample.limits();if(lim.images){
+    const v=await sample.json(`디자인 어휘 데이터를 모으는 중입니다. 첨부 이미지를 보고 아래 단어 목록에서 이 이미지를 설명할 가능성이 높은 단어 8개와, 경계를 시험할 만한(맞을 수도 아닐 수도 있는) 단어 3개를 고르세요. 목록에 꼭 필요한 단어가 없으면 새 한국어 단어를 최대 2개까지 섞어도 됩니다. 분야도 다음 중 하나로 고르세요: ${FIELDS.join(", ")}.\n단어 목록: ${words.join(", ")}\nJSON만 답하세요: {"field":"...","words":["...",...]}`,{images:[await small(card.blob)],modelTier:"quick"});
+    if(v&&Array.isArray(v.words))return{field:FIELDS.includes(v.field)?v.field:"",words:v.words.map(String).slice(0,12)}}}catch(e){if(e&&e.code==="rate_limited")msg("Claude 호출 한도에 걸려 기본 단어를 씁니다")}}
+  const pool=[...words].sort(()=>Math.random()-.5);return{field:"",words:pool.slice(0,10)};
 }
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st[k]=st[k]==='y'?'n':st[k]==='n'?'':'y';draw()});
-function save(skip){
-  const c=C[i],w=c.w;
-  log.push({image:c.img,field:c.field,source:c.src,skipped:!!skip,
-    yes:skip?[]:w.filter((_,k)=>st[k]==='y'),no:skip?[]:w.filter((_,k)=>st[k]==='n'),
-    shown_not_chosen:skip?[]:w.filter((_,k)=>!st[k]),own:skip?'':$('own').value.trim(),at:new Date().toLocaleString()});
-  i++;st={};$('own').value='';draw();
+async function prep(card){if(card.ready)return card.ready;card.ready=(async()=>{card.blob=await imgBlob(card.id);card.url=URL.createObjectURL(card.blob);if(!card.words.length){const s=await suggest(card);card.words=s.words;if(!card.field)card.field=s.field}})();return card.ready}
+async function loadLive(){
+  msg("Drive DB 읽는 중…");
+  const [im,wd]=await Promise.all([call("Google Sheets","get_values",{spreadsheetId:SHEET,range:"images!A2:L"}),call("Google Sheets","get_values",{spreadsheetId:SHEET,range:"words!A2:A"})]);
+  words=(wd.values||[]).map(r=>r[0]).filter(Boolean);
+  const rows=im.values||[];const known=new Set(rows.map(r=>r[0]));
+  const f=await call("Google Drive","search_files",{query:`parentId = '${FOLDER}' and mimeType contains 'image/' and trashed = false`,pageSize:100,excludeContentSnippets:true});
+  const files=(f.files||Object.values(f).find(Array.isArray)||[]).filter(x=>x&&x.id&&!known.has(x.id));
+  if(files.length){const now=new Date().toLocaleString();const add=files.map(x=>[x.id,"","트렌드",x.title||x.name||"","","","","","https://drive.google.com/file/d/"+x.id+"/view","","대기",now]);
+    await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"images!A1",values:add});rows.push(...add)}
+  queue=rows.map((r,k)=>({row:k+2,id:r[0],field:r[1]||"",src:r[2]||"",title:r[3]||"",words:(r[9]||"").split("|").map(x=>x.trim()).filter(Boolean),status:r[10]||""})).filter(c=>c.id&&c.status!=="완료"&&c.status!=="건너뜀");
+  live=true;i=0;
+  msg(queue.length?`Drive 연결됨 · 남은 카드 ${queue.length}장`:"Drive 연결됨 · images 폴더에 이미지를 넣으면 카드가 생깁니다");
+  draw();
 }
-$('next').onclick=()=>save(false);
-$('skip').onclick=()=>save(true);
-$('undo').onclick=()=>{if(!log.length)return;const l=log.pop();i--;const w=C[i].w;st={};w.forEach((x,k)=>{if(l.yes.includes(x))st[k]='y';if(l.no.includes(x))st[k]='n'});$('own').value=l.own;$('card').style.display='contents';$('done').style.display='none';draw()};
-$('own').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save(false)}});
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')save(false);if(e.key==='ArrowLeft')$('undo').click()});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='복사했습니다'}catch(_){$('copy').textContent='복사할 수 없습니다. 아래를 직접 선택하세요'}};
+async function write(p){
+  const c=p.card;
+  await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"picks!A1",values:[[p.at,c.id,bars(p.yes),bars(p.no),bars(p.shown),p.own,p.skip?"TRUE":"FALSE","나"]]});
+  await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`images!B${c.row}`,values:[[p.field||c.field]]});
+  await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`images!J${c.row}:K${c.row}`,values:[[bars(c.words),p.skip?"건너뜀":"완료"]]});
+  if(p.own&&!words.includes(p.own)){words.push(p.own);await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"words!A1",values:[[p.own,"미분류","직접 입력"]]})}
+}
+async function flush(){if(!pending)return;const p=pending;pending=null;try{if(live)await write(p);saved.push(p);msg(live?`저장됨 · 오늘 ${saved.length}장`:"샘플 모드 · 저장되지 않습니다")}catch(e){pending=p;msg("저장 실패: "+(e&&e.message||e)+" · 다음 카드에서 다시 시도합니다")}draw()}
+function cards(){return live?queue:C.map((c,k)=>({id:"sample-"+k,field:c.field,src:c.src,words:c.w,svg:S[c.img],ready:Promise.resolve()}))}
+async function draw(){
+  const L=cards();$('cnt').textContent=`${saved.length+(pending?1:0)+1} / ${DAY}`;$('pg').style.width=Math.min(100,(saved.length+(pending?1:0))/DAY*100)+'%';$('undo').disabled=!pending;
+  if(i>=L.length){$('img').innerHTML='';$('chips').innerHTML='';$('fields').innerHTML='';$('q').hidden=true;$('empty').hidden=false;$('next').disabled=$('skip').disabled=true;await flush();return}
+  $('q').hidden=false;$('empty').hidden=true;$('next').disabled=$('skip').disabled=false;
+  const c=L[i];if(!field)field=c.field||"";
+  $('img').innerHTML='<div class="load">이미지와 후보 단어 준비 중…</div>';$('chips').innerHTML='';
+  try{await prep(c)}catch(e){$('img').innerHTML='<div class="load">이미지를 불러오지 못했습니다. 건너뛰기를 누르세요.</div>';return}
+  if(L[i]!==c)return;
+  if(!field)field=c.field||"";
+  $('img').innerHTML=(c.svg||`<img alt="" src="${c.url}">`)+`<div class="meta"><span>${esc(c.src||"")}</span>${c.title?`<span>${esc(c.title)}</span>`:""}</div>`;
+  $('fields').innerHTML=FIELDS.map(f=>`<button data-f="${esc(f)}" class="${f===field?'y':''}">${esc(f)}</button>`).join('');
+  $('chips').innerHTML=c.words.map((w,k)=>`<button data-k="${k}" class="${st[k]||''}" aria-pressed="${st[k]==='y'}">${esc(w)}</button>`).join('');
+  if(live&&L[i+1])prep(L[i+1]).catch(()=>{});
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st[k]=st[k]==='y'?'n':st[k]==='n'?'':'y';b.className=st[k]||'';b.setAttribute('aria-pressed',st[k]==='y')});
+$('fields').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;field=b.dataset.f;[...$('fields').children].forEach(x=>x.className=x===b?'y':'')});
+async function next(skip){
+  const L=cards(),c=L[i];if(!c)return;const w=c.words;
+  await flush();
+  pending={card:c,field,skip,yes:skip?[]:w.filter((_,k)=>st[k]==='y'),no:skip?[]:w.filter((_,k)=>st[k]==='n'),shown:skip?[]:w.filter((_,k)=>!st[k]),own:skip?'':$('own').value.trim(),at:new Date().toLocaleString()};
+  i++;st={};field="";$('own').value='';draw();
+}
+$('next').onclick=()=>next(false);$('skip').onclick=()=>next(true);
+$('undo').onclick=()=>{if(!pending)return;const p=pending;pending=null;i--;st={};p.card.words.forEach((x,k)=>{if(p.yes.includes(x))st[k]='y';if(p.no.includes(x))st[k]='n'});field=p.field;$('own').value=p.own;draw()};
+$('own').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next(false)}});
+$('save').onclick=()=>flush();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 const tick=setInterval(()=>{const s=Math.max(0,1800-Math.floor((Date.now()-t0)/1000));$('tm').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(!s)clearInterval(tick)},1000);
-draw();
+msg("샘플 모드 · Drive 연결을 기다리는 중");draw();
+(window.claude?claude.use("mcp"):Promise.resolve(null)).then(m=>{mcp=m;if(!m){msg("Drive에 연결할 수 없어 샘플 카드로 보여 줍니다");return}loadLive().catch(e=>msg("Drive 읽기 실패: "+(e&&e.message||e)))});
 }
 </script>
 </body>
