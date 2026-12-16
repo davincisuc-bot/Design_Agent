@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 에이전트 기획안</title>
+<meta name="claude:search" content="A Korean product plan for an automatic design-draft generator that first builds a database of design styles and the words people use to describe them. It explains how a personal word-to-image profile and a client's profile are translated through a shared style space, and shows the full program architecture as a diagram, database tables, user flows and a phased roadmap. Looks like a black-and-white engineering brief with one mint field.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#aaa);--line:light-dark(#d9d9d9,#2e2e2e);--mint:#b8f5d0;--onmint:#0b0b0b;--field:light-dark(#b8f5d0,#0f2a1c);--fieldink:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:20px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--field);color:var(--fieldink);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.hero>div{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero .f{background:var(--field);color:var(--fieldink)}
+.lead{font-size:18px;margin-top:18px}
+.todo{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.todo li{border-top:1px solid var(--line);padding-top:10px}
+.todo b{display:block}
+.small{font-size:13px;color:var(--mute)}
+.f .small{color:inherit;opacity:.75}
+.axis{margin-top:16px}
+.axis h3{font-size:15px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.4em;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.bar{height:12px;border-radius:2px;background:currentColor}
+.r2 .bar{opacity:.45}.r3 .bar{background:none;border:1.5px solid currentColor}
+.word{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-size:clamp(28px,4vw,40px);font-weight:800}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;margin-top:16px;border:1.5px solid var(--ink)}
+.trio div{padding:18px}
+.trio div+div{border-left:1.5px solid var(--ink)}
+.trio .k{background:var(--field);color:var(--fieldink)}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.trio div+div{border-left:0;border-top:1.5px solid var(--ink)}}
+figure{margin:18px 0 0}
+figure .scroll svg{min-width:960px;width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+.card p{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font-size:13px;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:14px;counter-reset:s}
+.steps div{padding:14px 16px 14px 0;border-top:2px solid var(--ink);margin-right:12px}
+.steps b{display:block;margin-bottom:4px}
+.steps p{font-size:14px;margin:0}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.amb{display:grid;gap:4px;margin-top:10px}
+.amb .row{grid-template-columns:7em minmax(0,1fr) 2.6em}
+.amb .bar{background:var(--ink)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .card{border-color:var(--bg)}
+.dark .small{color:inherit;opacity:.7}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:400;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <p class="small">디자인 에이전트 · 기획안 v0.1 · 2026년 12월</p>
+    <h1>시안 자동 생성의 핵심은 생성이 아니라, 말과 이미지를 맞추는 사전이다</h1>
+    <p class="lead">같은 "고급스럽게"도 사람마다 다른 그림을 떠올립니다. 그래서 이 프로그램은 먼저 세상의 디자인 스타일과 그것을 설명해 온 말들을 하나의 지식베이스로 묶고, 그 위에 <b>나의 사전</b>과 <b>상대의 사전</b>을 얹어 말을 이미지로 번역한 다음에 시안을 만듭니다.</p>
+    <ul class="todo">
+      <li><b>1단계 — 디자인 언어 지식베이스부터</b>스타일 분류 체계, 시각 속성 축, 표현 어휘, 평가 데이터를 하나의 좌표계로 정리합니다.</li>
+      <li><b>2단계 — 개인 언어 프로필</b>이미지 고르기 테스트와 피드백으로 사람마다 단어가 가리키는 좌표의 차이를 기록합니다.</li>
+      <li><b>3단계 — 번역 후 생성</b>요청 문장을 속성 스펙으로 번역하고, 시안마다 "이 단어를 이렇게 해석했다"는 근거를 함께 보여 줍니다.</li>
+    </ul>
+  </div>
+  <div class="f">
+    <span class="word">"고급스럽게"</span>
+    <p>한 단어가 세 사람에게 가리키는 시각 속성 (0–100)</p>
+    <div id="lux"></div>
+    <p class="small" style="margin-top:14px">예시 값입니다. 실제 값은 지식베이스와 캘리브레이션에서 나옵니다.</p>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="섹션">
+  <a href="#concept">핵심 개념</a><a href="#arch">구조도</a><a href="#modules">모듈</a><a href="#taxonomy">스타일 분류</a><a href="#lexicon">어휘 체계</a><a href="#db">DB 설계</a><a href="#flows">사용 흐름</a><a href="#roadmap">로드맵</a><a href="#stack">기술 스택</a><a href="#risks">리스크·결정</a>
+</nav>
+
+<section class="band" id="concept"><div class="wrap">
+  <h2>세 개의 사전으로 말을 번역한다</h2>
+  <p>사람의 말을 바로 이미지로 바꾸지 않습니다. 말을 먼저 공용 좌표(스타일 + 시각 속성)로 옮기고, 거기서 다시 상대가 이해하는 말과 이미지로 꺼냅니다. 공용 좌표가 있어야 두 사람의 차이를 숫자로 볼 수 있습니다.</p>
+  <div class="trio">
+    <div><h3>나의 사전</h3><p>내가 "깔끔하게"라고 할 때 실제로 고르는 이미지들. 내가 만드는 시안의 기준이 됩니다.</p></div>
+    <div class="k"><h3>공용 디자인 언어</h3><p>기존 스타일, 문헌, 평가에서 모은 단어 ↔ 스타일 ↔ 시각 속성의 연결. 모든 번역이 거쳐 가는 기준점입니다.</p></div>
+    <div><h3>상대의 사전</h3><p>클라이언트가 "임팩트 있게"라고 할 때 실제로 원하는 것. 상대 요청 시안을 만들 때의 기준이 됩니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="arch" style="padding-top:0"><div class="wrap">
+  <h2>프로그램 구조도</h2>
+  <p>왼쪽에서 오른쪽으로 데이터가 쌓여 지식베이스가 되고, 아래의 언어 프로필이 번역을 사람별로 보정하며, 결과에 대한 선택과 수정이 다시 프로필과 어휘 가중치로 돌아갑니다.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1200 680" role="img" aria-label="수집, 정제, 지식베이스, 번역과 생성, 결과로 이어지는 구조. 개인 언어 프로필이 번역기를 보정하고 피드백이 프로필로 돌아간다.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+      </defs>
+      <g font-family="Noto Sans KR, sans-serif" fill="currentColor" font-size="13" font-weight="700" text-anchor="middle">
+        <text x="110" y="62">① 수집</text><text x="350" y="62">② 정제·분류</text><text x="630" y="62">③ 디자인 언어 지식베이스</text><text x="910" y="62">④ 번역·생성</text><text x="1112" y="62">⑤ 입출력</text>
+      </g>
+      <rect x="500" y="76" width="260" height="380" rx="10" fill="#b8f5d0"/>
+      <g id="boxes"></g>
+      <rect x="520" y="400" width="220" height="44" rx="6" fill="#0b0b0b"/>
+      <text x="630" y="419" text-anchor="middle" font-size="13" font-weight="700" fill="#b8f5d0" font-family="Noto Sans KR, sans-serif">공통 임베딩 공간</text>
+      <text x="630" y="436" text-anchor="middle" font-size="11" fill="#b8f5d0" font-family="Noto Sans KR, sans-serif">말과 이미지를 같은 좌표에</text>
+      <rect x="500" y="490" width="260" height="100" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="630" y="508" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="Noto Sans KR, sans-serif">개인 언어 프로필</text>
+      <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+        <path d="M200 121H248"/><path d="M200 201H248"/><path d="M200 281H248"/><path d="M200 361H248"/>
+        <path d="M450 121H518"/><path d="M450 201H518"/><path d="M450 281H518"/><path d="M450 361H518"/>
+        <path d="M760 190H808"/>
+        <path d="M910 152V168"/><path d="M910 232V248"/><path d="M910 312V328"/>
+        <path d="M1040 121H1012"/><path d="M1010 361H1038"/>
+        <path d="M630 456V488"/>
+        <path d="M450 541H498"/>
+        <path d="M760 540H785V220H808"/>
+        <path d="M1112 392V640H630V592"/>
+      </g>
+      <g font-family="Noto Sans KR, sans-serif" fill="currentColor" font-size="11">
+        <text x="784" y="183" text-anchor="middle">조회</text>
+        <text x="640" y="477">기준값</text>
+        <text x="474" y="533" text-anchor="middle">생성</text>
+        <text x="795" y="470">개인 보정</text>
+        <text x="795" y="485">(나 / 상대)</text>
+        <text x="870" y="632" text-anchor="middle">선택·수정 피드백 → 프로필과 어휘 가중치 갱신</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>지식베이스(민트)가 시스템의 중심입니다. 번역기는 지식베이스의 공용 의미를 조회하고, 개인 언어 프로필이 그 의미를 "나" 또는 "상대" 기준으로 보정합니다. 생성기는 말이 아니라 번역된 속성 스펙만 받습니다.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band dark" id="modules"><div class="wrap">
+  <h2>모듈별 역할</h2>
+  <div class="grid" id="mods"></div>
+</div></section>
+
+<section class="band" id="taxonomy"><div class="wrap">
+  <h2>스타일은 이름 하나가 아니라 여러 축 위의 한 점으로 분류한다</h2>
+  <p>"미니멀"과 "스위스 스타일"은 겹치고, "북유럽 감성"은 시대가 아니라 지역입니다. 하나의 트리로는 정리되지 않기 때문에 스타일을 네 개의 분류 축과 시각 속성 좌표로 동시에 기록합니다. 스타일 간 관계(계보, 영향, 반동, 유사)는 그래프로 저장합니다.</p>
+  <div class="grid" id="tax"></div>
+  <h3 style="margin-top:28px">시각 속성 축 — 모든 말과 이미지가 옮겨지는 좌표</h3>
+  <p>각 축은 0–100 값입니다. 이미지는 모델이 자동으로 측정하고, 단어는 연결된 이미지들의 분포로 값을 갖습니다.</p>
+  <div class="grid" id="attrs"></div>
+</div></section>
+
+<section class="band" id="lexicon" style="background:var(--field);color:var(--fieldink)"><div class="wrap">
+  <h2>어휘는 다섯 층으로 나누고, 단어마다 모호도를 잰다</h2>
+  <p>단어가 가리키는 이미지들이 좁게 모이면 명확한 단어, 넓게 퍼지면 모호한 단어입니다. 모호한 단어가 요청에 나오면 시스템은 바로 생성하지 않고 이미지 선택지로 되묻습니다.</p>
+  <div class="grid" id="lex" style="margin-bottom:24px"></div>
+  <h3>단어별 모호도 (이미지 분포의 퍼짐, 예시 값)</h3>
+  <div class="amb" id="amb"></div>
+</div></section>
+
+<section class="band" id="db"><div class="wrap">
+  <h2>데이터베이스 설계</h2>
+  <p>관계형 DB에 벡터 컬럼을 함께 둡니다. 핵심은 <code>term_mapping</code>입니다. 같은 단어가 공용 값 한 줄과 사람별 값 여러 줄을 가지며, 번역은 이 둘의 차이로 계산합니다.</p>
+  <table class="stack">
+    <thead><tr><th>테이블</th><th>담는 것</th><th>주요 필드</th></tr></thead>
+    <tbody id="tables"></tbody>
+  </table>
+</div></section>
+
+<section class="band dark" id="flows"><div class="wrap">
+  <h2>두 가지 사용 흐름</h2>
+  <div class="flows">
+    <div><h3>A. 내 시안 만들기</h3><div class="steps" id="flowA"></div></div>
+    <div><h3>B. 상대가 요청한 시안 만들기</h3><div class="steps" id="flowB"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+  <h2>로드맵 — 지식베이스가 먼저, 생성은 마지막</h2>
+  <p>생성 모델은 이미 많습니다. 차별점은 말과 이미지의 대응표이므로, 그것이 쓸 만해지기 전에는 생성 단계로 넘어가지 않습니다.</p>
+  <div class="steps" id="road"></div>
+</div></section>
+
+<section class="band" id="stack" style="padding-top:0"><div class="wrap">
+  <h2>기술 스택 제안</h2>
+  <table class="stack">
+    <thead><tr><th>영역</th><th>제안</th><th>이유</th></tr></thead>
+    <tbody id="tech"></tbody>
+  </table>
+</div></section>
+
+<section class="band dark" id="risks"><div class="wrap">
+  <h2>리스크와 지금 정해야 할 것</h2>
+  <div class="grid" id="rk"></div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s);
+const lux=[["여백",80,45,65],["채도",20,55,30],["대비",40,85,60],["장식성",15,70,40],["세리프",70,60,55]];
+document.getElementById('lux').innerHTML=lux.map(([a,me,you,avg])=>`<div class="axis"><h3>${a}</h3>${[["나",me,"r1"],["상대",you,"r2"],["공용",avg,"r3"]].map(([l,v,c])=>`<div class="row ${c}"><span>${l}</span><div><div class="bar" style="width:${v}%"></div></div><span>${v}</span></div>`).join('')}</div>`).join('');
+
+const B=(x,y,w,t,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${s?62:54}" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="${x+w/2}" y="${y+(s?26:24)}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" font-family="Noto Sans KR, sans-serif">${t}</text>${s?`<text x="${x+w/2}" y="${y+46}" text-anchor="middle" font-size="12" fill="currentColor" font-family="Noto Sans KR, sans-serif">${s}</text>`:''}`;
+const K=(y,t,s)=>`<rect x="520" y="${y}" width="220" height="54" rx="6" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.5"/><text x="630" y="${y+23}" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b" font-family="Noto Sans KR, sans-serif">${t}</text><text x="630" y="${y+42}" text-anchor="middle" font-size="12" fill="#0b0b0b" font-family="Noto Sans KR, sans-serif">${s}</text>`;
+const ys=[90,170,250,330];
+const c1=[["레퍼런스 이미지","아카이브 · 수상작"],["스타일 문헌","사조 · 정의 · 역사"],["디자인 평가·비평","심사평 · 리뷰 · 댓글"],["브리프·피드백","요청서 · 수정 요청"]];
+const c2=[["시각 속성 추출","색 · 서체 · 레이아웃"],["스타일 태깅","다중 축 분류"],["어휘 추출","형용사 · 비유 · 전문어"],["평가 신호 정리","호불호 · 점수 · 이유"]];
+const c3=[["시각 속성 DB","이미지별 속성 좌표"],["스타일 온톨로지","스타일 · 계보 그래프"],["표현 어휘 DB","단어 ↔ 스타일 ↔ 속성"],["평가 DB","평가 문장 · 점수"]];
+const c4=[["요청 해석기","문장 → 핵심 단어"],["언어 번역기","단어 → 속성 좌표"],["디자인 스펙","팔레트 · 서체 · 그리드"],["시안 생성기","레이아웃 + 이미지"]];
+let g='';
+ys.forEach((y,i)=>{g+=B(20,y,180,...c1[i])+B(250,y,200,...c2[i])+K(y+4,...c3[i])+B(810,y,200,...c4[i])});
+g+=B(1040,90,145,"입력","요청 문장 · 참고 이미지")+B(1040,330,145,"출력","시안 N개 + 해석 근거");
+g+=B(250,506,200,"캘리브레이션","이미지 고르기 · 단어 매칭");
+g+=`<rect x="512" y="518" width="114" height="60" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="569" y="543" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" font-family="Noto Sans KR, sans-serif">나의 사전</text><text x="569" y="563" text-anchor="middle" font-size="11" fill="currentColor" font-family="Noto Sans KR, sans-serif">공용 대비 편차</text>`;
+g+=`<rect x="634" y="518" width="114" height="60" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="691" y="543" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" font-family="Noto Sans KR, sans-serif">상대의 사전</text><text x="691" y="563" text-anchor="middle" font-size="11" fill="currentColor" font-family="Noto Sans KR, sans-serif">클라이언트별 편차</text>`;
+document.getElementById('boxes').innerHTML=g;
+
+const mods=[
+["① 수집기","공개 스타일 문헌, 레퍼런스 이미지의 링크와 메타데이터, 공모전 심사평·리뷰 같은 평가 글, 그리고 실제 업무의 브리프와 수정 요청을 모읍니다. 이미지 원본 대신 출처 링크와 추출한 속성 값을 저장해 저작권 부담을 줄입니다."],
+["② 정제·분류기","이미지에서 색(명도·채도·온도), 서체 계열, 여백 밀도, 그리드 엄격도, 질감을 측정합니다. 글에서는 형용사·비유·전문어를 뽑아 어느 이미지와 함께 쓰였는지 연결합니다. 애매한 건은 디자이너 검수 큐로 보냅니다."],
+["③ 지식베이스","스타일 온톨로지, 시각 속성 DB, 표현 어휘 DB, 평가 DB를 공통 임베딩 공간으로 묶습니다. \"이 단어는 어떤 속성 분포를 가리키는가\"와 \"이 이미지는 어떤 말로 불려 왔는가\"를 양방향으로 조회할 수 있습니다."],
+["④ 언어 프로필","캘리브레이션 테스트(같은 단어에 맞는 이미지 고르기, 두 시안 중 고르기)로 사람마다 단어의 좌표가 공용 값에서 얼마나 벗어나는지 기록합니다. 프로필은 시안 선택·수정이 쌓일수록 정교해집니다."],
+["⑤ 번역·생성 엔진","요청 문장을 단어로 쪼개고, 단어를 해당 사람 기준 속성 좌표로 번역한 뒤, 팔레트·서체·그리드·이미지 톤 같은 디자인 토큰 스펙으로 바꿉니다. 생성기는 이 스펙만 보고 레이아웃 템플릿과 이미지 생성을 조합해 시안을 만듭니다."],
+["⑥ 설명·피드백","시안마다 \"'고급스럽게'를 여백 80, 채도 20으로 해석했습니다\"처럼 근거를 보여 줍니다. 사용자가 고르거나 고친 내용은 프로필과 어휘 가중치를 갱신합니다. 말과 이미지의 차이가 대화 중에 바로 드러나는 것이 핵심 경험입니다."]];
+document.getElementById('mods').innerHTML=mods.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const tax=[["시대·사조",["아르누보","아르데코","바우하우스","스위스 인터내셔널","멤피스","포스트모던","플랫","머티리얼","뉴모피즘","글래스모피즘","브루탈리즘","Y2K"]],
+["지역·문화",["북유럽","일본 미니멀","와비사비","한국 레트로","독일 기능주의","미국 팝"]],
+["매체·분야",["편집·포스터","브랜딩·로고","웹·앱 UI","패키지","모션","공간 사인"]],
+["감성·무드",["고급스러운","따뜻한","미래적인","친근한","절제된","강렬한","빈티지"]]];
+document.getElementById('tax').innerHTML=tax.map(([t,a])=>`<div class="card"><h3>${t}</h3><div class="chips">${a.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const attrs=[["색","명도 · 채도 · 색온도 · 색상 수 · 대비"],["타이포","세리프 비중 · 굵기 · 자간 · 크기 대비"],["레이아웃","여백 밀도 · 대칭성 · 그리드 엄격도 · 정보 밀도"],["형태","곡선/직선 · 장식성 · 기하학성"],["질감·깊이","평면/입체 · 그림자 · 노이즈 · 광택"],["이미지","사진/일러스트 · 크롭 강도 · 톤"]];
+document.getElementById('attrs').innerHTML=attrs.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const lex=[["스타일명","미니멀리즘, 바우하우스, 브루탈리즘","좁음 — 정의가 문헌에 있음"],["전문 용어","그리드, 위계, 커닝, 네거티브 스페이스","좁음 — 디자이너끼리 통함"],["감성 형용사","세련된, 따뜻한, 고급스러운","넓음 — 사람마다 다름"],["비유·레퍼런스","\"애플 같은\", \"잡지 표지 느낌\"","중간 — 레퍼런스 이미지로 고정 가능"],["모호어","깔끔하게, 임팩트 있게, 요즘 느낌","매우 넓음 — 반드시 되묻기"]];
+document.getElementById('lex').innerHTML=lex.map(([t,e,d])=>`<div class="card" style="border-color:currentColor"><h3>${t}</h3><p>${e}</p><p class="small">${d}</p></div>`).join('');
+const amb=[["바우하우스",18],["네거티브 스페이스",22],["따뜻한",48],["고급스러운",64],["깔끔하게",78],["임팩트 있게",86]];
+document.getElementById('amb').innerHTML=amb.map(([w,v])=>`<div class="row"><span>${w}</span><div><div class="bar" style="width:${v}%"></div></div><span>${v}</span></div>`).join('');
+
+const tables=[["style","스타일 하나","id, 이름(한/영), 별칭, 정의, 시대·지역·매체·무드 태그, 대표 속성 벡터"],["style_relation","스타일 간 관계","from, to, 종류(계보/영향/반동/유사), 근거 출처"],["reference","레퍼런스 이미지","출처 URL, 라이선스, 스타일 태그, 속성 벡터, 이미지 임베딩"],["attribute","시각 속성 축 정의","축 이름, 측정 방법, 0과 100의 시각 예시"],["term","단어 하나","표기, 동의어, 어휘 층, 언어, 모호도, 텍스트 임베딩"],["term_mapping","단어 → 속성 분포","term, 범위(공용/사용자 id), 속성별 평균·분산, 표본 수, 갱신일"],["critique","평가·비평 문장","원문, 대상 reference, 평가 단어, 긍·부정, 점수"],["profile","사람 한 명","역할(나/클라이언트), 캘리브레이션 결과, 선호 스타일"],["project","의뢰 하나","브리프 원문, 해석된 단어, 대상 프로필, 매체"],["draft","시안 하나","project, 디자인 스펙(토큰), 해석 근거, 렌더 결과"],["feedback","선택·수정 기록","draft, 행동(선택/거절/수정), 코멘트, 바뀐 속성"]];
+document.getElementById('tables').innerHTML=tables.map(([a,b,c])=>`<tr><td><code>${a}</code></td><td>${b}</td><td>${c}</td></tr>`).join('');
+
+const fA=[["말로 의도 적기","\"차분하지만 고급스럽게\""],["내 사전으로 번역","단어를 내 기준 속성 좌표로"],["스펙 확인·조정","팔레트·서체·여백을 슬라이더로"],["시안 3–5개 생성","각 시안에 해석 근거 표시"],["고르고 고치기","선택이 내 사전을 갱신"]];
+const fB=[["브리프·대화 입력","상대의 문장과 참고 이미지"],["모호어 되묻기","\"이 중 어느 쪽이 '깔끔'인가요?\""],["상대 사전으로 번역","나와 다른 해석 차이를 표시"],["시안 + 설명 공유","상대의 말로 근거를 설명"],["피드백 반영","상대 사전과 어휘 가중치 갱신"]];
+const st=a=>a.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
+document.getElementById('flowA').innerHTML=st(fA);document.getElementById('flowB').innerHTML=st(fB);
+
+const road=[["Phase 0 · 스타일 사전","스타일 약 80개, 속성 축 20개 정의, 스타일당 레퍼런스 50장 태깅. 디자이너 검수로 정답 세트 만들기."],["Phase 1 · 어휘 DB","평가·비평 글에서 한국어·영어 표현 어휘 약 2,000개 수집, 단어별 속성 분포와 모호도 계산."],["Phase 2 · 번역기","문장 → 단어 → 속성 좌표 번역과 역방향(이미지 → 말) 검색. 생성 없이 레퍼런스 추천만으로 검증."],["Phase 3 · 언어 프로필","캘리브레이션 테스트, 나/상대 사전, 차이 시각화."],["Phase 4 · 시안 생성","디자인 토큰 스펙 → 템플릿 레이아웃 + 이미지 생성, 해석 근거 표시, 피드백 루프."]];
+document.getElementById('road').innerHTML=st(road);
+
+const tech=[["데이터 저장","PostgreSQL + pgvector","관계(스타일 그래프, 매핑)와 벡터 검색을 한 DB에서"],["멀티모달 임베딩","CLIP 계열 이미지·텍스트 공통 임베딩","말과 이미지를 같은 공간에 놓는 기반"],["속성 측정","색 추출, 서체 분류, 레이아웃 분석 모델","임베딩만으로는 설명 가능한 숫자가 안 나옴"],["언어 해석","LLM(Claude) 기반 브리프 파서","문장을 단어·의도·제약으로 구조화하고 근거 문장 생성"],["시안 렌더","HTML/SVG 템플릿 + 디자인 토큰, 이미지 생성 모델","수정 가능한 결과물, Figma 내보내기 용이"],["앱","Next.js 웹앱 + 검수용 관리자 화면","캘리브레이션, 시안 비교, 라벨링을 한곳에서"]];
+document.getElementById('tech').innerHTML=tech.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const rk=[["저작권","레퍼런스 이미지는 원본 저장 대신 링크·속성 값·임베딩만 보관하고, 라이선스 필드를 필수로 둡니다."],["평가 데이터 편향","수상작·인기작 위주로 모으면 \"좋은 디자인\"이 한 방향으로 쏠립니다. 출처별 가중치와 지역·매체 균형이 필요합니다."],["한국어 감성어","\"깔끔\", \"힙하게\", \"감성적\" 같은 말은 영어 자료로 학습한 모델이 잘 못 잡습니다. 한국어 어휘는 직접 수집·검수해야 합니다."],["콜드 스타트","새 클라이언트는 사전이 비어 있습니다. 공용 값으로 시작하되, 첫 대화에서 이미지 고르기 3–5문항으로 빠르게 보정합니다."],["결정 1 · 첫 매체","포스터, 웹 랜딩, 브랜딩 중 하나로 시작해야 속성 축과 템플릿 범위를 좁힐 수 있습니다."],["결정 2 · 상대 사전 확보 방식","클라이언트가 직접 테스트를 하게 할지, 대화와 피드백 기록에서만 추론할지 정해야 합니다."]];
+document.getElementById('rk').innerHTML=rk.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
