@@ -25,6 +25,22 @@ SETS["2"]=[("민중미술 경향","명화","a contemporary painting in the spiri
 ("공공미술·벽화 마을","공간·인테리어","a photograph of a hillside Korean mural village: colorful hand-painted walls with flowers and fish motifs along narrow stairs, sea in the distance, bright afternoon sun"),
 ("웹툰·디지털 일러스트","일러스트","an original Korean webtoon-style digital illustration: a vertical-scroll panel of a young person on a rooftop in Seoul at dusk, clean line art, soft cel shading, cinematic pastel sky"),
 ("한국 현대 공예 디자인","제품","a contemporary Korean craft design product photo: a set of brass bangjja tableware and lacquered najeon mother-of-pearl tray, minimal styling on a stone surface, refined modern product shot")]
+
+SETS["3"]=[("바우하우스","그래픽·포스터","an original Bauhaus-movement poster composition: primary red, yellow and blue circles, squares and triangles, black bars, strict asymmetric grid, sans-serif feel without readable text, off-white paper"),
+("데 스테일","명화","an original abstract painting in the De Stijl movement: black horizontal and vertical lines dividing a white field into rectangles, a few blocks of pure red, yellow and blue"),
+("러시아 구성주의","그래픽·포스터","an original Russian Constructivist-movement poster composition: diagonal red and black wedges, photomontage of a factory and a megaphone, dynamic angles, aged paper, no readable text"),
+("다다 콜라주","일러스트","an original Dada-movement collage: torn newspaper fragments, mismatched vintage photographs, random stamps and mechanical diagrams glued chaotically, absurd and playful, no readable words"),
+("초현실주의","명화","an original Surrealist-movement oil painting: a vast empty desert plain at dusk, a floating stone door, a giant pocket watch half-buried, long dreamlike shadows, impossible calm"),
+("아르데코","공간·인테리어","an original Art Deco-movement interior: a 1920s hotel lobby with black marble, gold sunburst and chevron patterns, geometric brass lamps, symmetrical luxurious layout"),
+("추상표현주의","명화","an original Abstract Expressionist-movement painting: huge energetic drips and splatters of black, white and ochre paint over raw canvas, gestural all-over composition"),
+("팝아트","그래픽·포스터","an original Pop Art-movement artwork: a supermarket soup-can-like generic product repeated in a grid with Ben-Day halftone dots, flat saturated red, yellow and cyan, comic-book outlines, no brand names"),
+("옵아트","그래픽·포스터","an original Op Art-movement painting: black and white wavy stripes and shrinking checkerboard that create a bulging optical illusion, crisp hard edges"),
+("미니멀리즘","공간·인테리어","an original Minimalist-movement installation photo: identical rectangular steel boxes evenly spaced on a white gallery wall and polished concrete floor, industrial materials, silence"),
+("멤피스 디자인","제품","an original Memphis Design-movement furniture product photo: a playful sideboard with terrazzo laminate, squiggle patterns, pastel pink, mint and black-and-white confetti print, geometric legs"),
+("스위스 국제 타이포 양식","타이포","an original International Typographic Style composition: strict modular grid, large bold sans-serif letterforms as abstract shapes, flush-left blocks, black and red on white, no real words"),
+("브루탈리즘 건축","건축","an original Brutalist-movement architecture photograph: massive raw board-marked concrete housing block with repeating deep window modules, dramatic overcast sky"),
+("사이키델릭 포스터","일러스트","an original 1960s psychedelic-movement concert poster artwork: swirling melting organic shapes, vibrating complementary colors orange, purple and green, hand-drawn flowing lettering-like ornament without readable words")]
+PREFIX={"1":"한국 현대미술 경향","2":"한국 현대미술 경향","3":"해외 사조"}
 out=sys.argv[1]; key=sys.argv[2] if len(sys.argv)>2 else "1"; M=SETS[key]; man=[]
 for k,(mv,field,desc) in enumerate(M):
     p=("Create one original artwork image. "+desc+". It must be an original composition that does not copy or imitate any specific real artist or existing artwork. No text captions, no watermark.")
@@ -33,7 +49,7 @@ for k,(mv,field,desc) in enumerate(M):
         part=next(x for x in res["candidates"][0]["content"]["parts"] if "inlineData" in x)
         ext="png" if "png" in part["inlineData"].get("mimeType","") else "jpg"
         f=f"v{key}{k:02d}.{ext}"; open(os.path.join(out,f),"wb").write(base64.b64decode(part["inlineData"]["data"]))
-        man.append(dict(file=f,field=field,source_type="생성 이미지",title=f"한국 현대미술 경향 · {mv}",maker="Gemini (사조 기반 생성)",year="2026",license="AI 생성 (Gemini)",source_url=""))
+        man.append(dict(file=f,field=field,source_type="생성 이미지",title=f"{PREFIX[key]} · {mv}",maker="Gemini (사조 기반 생성)",year="2026",license="AI 생성 (Gemini)",source_url=""))
         print("ok",mv,f)
     except Exception as e: print("FAIL",mv,e)
 json.dump(man,open(os.path.join(out,"manifest.json"),"w"),ensure_ascii=False,indent=1)
