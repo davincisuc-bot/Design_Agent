@@ -82,7 +82,7 @@ const C=[
 ];
 
 const SHEET="1fQDuyoO_Alj4BxCIVGbNLJOWQeCVtY6Yfk0uRVlCGKs",FOLDER="1eT1akdN2xCFGcygxRdpQkhi31KKvtvO1";
-const FIELDS=["로고","그래픽·포스터","타이포","웹·UI","제품","패키지","공간·인테리어","건축"];
+const FIELDS=["로고","그래픽·포스터","타이포","웹·UI","제품","패키지","공간·인테리어","건축","명화","사진","패션","일러스트","공예"];
 const DAY=150,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let mcp=null,live=false,queue=[],words=[],i=0,st={},field="",pending=null,doneN=0,saved=[],t0=Date.now();
 const P=r=>{let p=r&&r.payload!==undefined?r.payload:r;if(typeof p==="string")try{p=JSON.parse(p)}catch(_){};if(p&&p.content&&typeof p.content==="object")p=p.content;return p};
@@ -99,24 +99,24 @@ async function suggest(card){
     if(v&&Array.isArray(v.words))return{field:FIELDS.includes(v.field)?v.field:"",words:v.words.map(String).slice(0,12)}}}catch(e){if(e&&e.code==="rate_limited")msg("Claude 호출 한도에 걸려 기본 단어를 씁니다")}}
   const pool=[...words].sort(()=>Math.random()-.5);return{field:"",words:pool.slice(0,10)};
 }
-async function prep(card){if(card.ready)return card.ready;card.ready=(async()=>{card.blob=await imgBlob(card.id);card.url=URL.createObjectURL(card.blob);if(!card.words.length){const s=await suggest(card);card.words=s.words;if(!card.field)card.field=s.field}})();return card.ready}
+async function prep(card){if(card.ready)return card.ready;card.ready=(async()=>{card.blob=await imgBlob(card.id);card.url=URL.createObjectURL(card.blob);if(!card.words.length){const s=await suggest(card);card.words=s.words;card.ws="claude";if(!card.field)card.field=s.field}})();return card.ready}
 async function loadLive(){
   msg("Drive DB 읽는 중…");
-  const [im,wd]=await Promise.all([call("Google Sheets","get_values",{spreadsheetId:SHEET,range:"images!A2:L"}),call("Google Sheets","get_values",{spreadsheetId:SHEET,range:"words!A2:A"})]);
+  const [im,wd]=await Promise.all([call("Google Sheets","get_values",{spreadsheetId:SHEET,range:"images!A2:M"}),call("Google Sheets","get_values",{spreadsheetId:SHEET,range:"words!A2:A"})]);
   words=(wd.values||[]).map(r=>r[0]).filter(Boolean);
   const rows=im.values||[];const known=new Set(rows.map(r=>r[0]));
   const f=await call("Google Drive","search_files",{query:`parentId = '${FOLDER}' and mimeType contains 'image/' and trashed = false`,pageSize:100,excludeContentSnippets:true});
   const files=(f.files||Object.values(f).find(Array.isArray)||[]).filter(x=>x&&x.id&&!known.has(x.id));
   if(files.length){const now=new Date().toLocaleString();const add=files.map(x=>[x.id,"","트렌드",x.title||x.name||"","","","","","https://drive.google.com/file/d/"+x.id+"/view","","대기",now]);
     await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"images!A1",values:add});rows.push(...add)}
-  queue=rows.map((r,k)=>({row:k+2,id:r[0],field:r[1]||"",src:r[2]||"",title:r[3]||"",words:(r[9]||"").split("|").map(x=>x.trim()).filter(Boolean),status:r[10]||""})).filter(c=>c.id&&c.status!=="완료"&&c.status!=="건너뜀");
+  queue=rows.map((r,k)=>({row:k+2,id:r[0],field:r[1]||"",src:r[2]||"",title:r[3]||"",words:(r[9]||"").split("|").map(x=>x.trim()).filter(Boolean),status:r[10]||"",ws:r[12]||""})).filter(c=>c.id&&c.status!=="완료"&&c.status!=="건너뜀"&&!(c.ws==="gemini"&&!c.words.length));
   live=true;i=0;
   msg(queue.length?`Drive 연결됨 · 남은 카드 ${queue.length}장`:"Drive 연결됨 · images 폴더에 이미지를 넣으면 카드가 생깁니다");
   draw();
 }
 async function write(p){
   const c=p.card;
-  await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"picks!A1",values:[[p.at,c.id,bars(p.yes),bars(p.no),bars(p.shown),p.own,p.skip?"TRUE":"FALSE","나"]]});
+  await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"picks!A1",values:[[p.at,c.id,bars(p.yes),bars(p.no),bars(p.shown),p.own,p.skip?"TRUE":"FALSE","나",c.ws||""]]});
   await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`images!B${c.row}`,values:[[p.field||c.field]]});
   await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`images!J${c.row}:K${c.row}`,values:[[bars(c.words),p.skip?"건너뜀":"완료"]]});
   if(p.own&&!words.includes(p.own)){words.push(p.own);await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"words!A1",values:[[p.own,"미분류","직접 입력"]]})}
