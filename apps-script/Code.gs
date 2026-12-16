@@ -46,7 +46,7 @@ const FIELDS = Object.keys(FIELD_EN);
 // ---------- entry points ----------
 
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   ss.getSheetByName('images').getRange('M1').setValue('word_source');
   ss.getSheetByName('picks').getRange('I1').setValue('word_source');
   const f = ss.getSheetByName('fields');
@@ -190,7 +190,10 @@ function key_() {
   if (!k) throw new Error('Script property GEMINI_API_KEY is missing');
   return k;
 }
-function sheet_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
+const DB_ID = '1fQDuyoO_Alj4BxCIVGbNLJOWQeCVtY6Yfk0uRVlCGKs';
+// Works whether the script is bound to the DB sheet or standalone at script.google.com.
+function ss_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(DB_ID); }
+function sheet_(n) { return ss_().getSheetByName(n); }
 function json_(u) { return JSON.parse(UrlFetchApp.fetch(u, { muteHttpExceptions: true }).getContentText()); }
 function qs_(o) { return Object.keys(o).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(o[k])).join('&'); }
 function pick_(a) { return a[Math.floor(Math.random() * a.length)]; }
