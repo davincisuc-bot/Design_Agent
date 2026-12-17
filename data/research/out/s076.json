@@ -1,0 +1,156 @@
+{
+ "name_ko": "현대 벽돌 건축",
+ "name_en": "Contemporary Brick Buildings",
+ "type": "재료·기법",
+ "period": "1980년대–현재",
+ "start_year": 1985,
+ "end_year": 2024,
+ "origin": "세계",
+ "region": "세계",
+ "fields": [
+  "건축 디자인",
+  "공공 건축",
+  "주거 건축",
+  "환경/지속가능 디자인"
+ ],
+ "key_people": [
+  "Peter Zumthor",
+  "Herzog & de Meuron",
+  "Tadao Ando",
+  "Álvaro Siza",
+  "Daniel Libeskind",
+  "Philip Jodidio"
+ ],
+ "key_works": [
+  {
+   "title": "Tate Modern Switch House (Blavatnik Building)",
+   "maker": "Herzog & de Meuron",
+   "year": "2016"
+  },
+  {
+   "title": "Kolumba Art Museum",
+   "maker": "Peter Zumthor",
+   "year": "2007"
+  },
+  {
+   "title": "Dutch Holocaust Memorial of Names",
+   "maker": "Daniel Libeskind",
+   "year": "2021"
+  },
+  {
+   "title": "Punta della Dogana Renovation",
+   "maker": "Tadao Ando",
+   "year": "2009"
+  },
+  {
+   "title": "Theatre and Auditorium of Llinars del Vallès",
+   "maker": "Álvaro Siza",
+   "year": "2015"
+  }
+ ],
+ "movement_40": [
+  "브루탈리즘",
+  "미니멀리즘",
+  "포스트모더니즘",
+  "해체주의",
+  "에코·지속가능 디자인"
+ ],
+ "summary": "인류에서 가장 오래된 유기적 건축 재료인 벽돌을 현대적 조형 언어와 디지털 최신 조적 기법으로 재해석한 건축 디자인 흐름이다. 콘크리트와 유리의 매끄러운 기하학에 대비되는 흙 고유의 따스함과 질감, 입체적인 투공 벽돌(스크린 조적) 패턴을 통해 시간과 빛에 따라 변화하는 그늘과 촉각적 경험을 강조한다.",
+ "visual_traits": {
+  "form": [
+   "입체적 파라메트릭 패턴",
+   "격자형 투공 스크린",
+   "유기적 조적 곡면",
+   "기하학적 기둥 구조"
+  ],
+  "line": [
+   "정교한 반복 수평선",
+   "입체적 음영 선률",
+   "기하학적 조적 라인",
+   "단절 없는 패턴선"
+  ],
+  "composition": [
+   "단위 모듈의 반복 확장",
+   "투공과 차폐의 명암 대비",
+   "매시브한 중량감의 조적",
+   "맥락적 수평 배치"
+  ],
+  "texture": [
+   " 거친 거품 벽돌 질감",
+   "매끄러운 화덕 소성 질감",
+   "촉각적 점토 입자",
+   "풍화된 빈티지 표면"
+  ],
+  "material_technique": [
+   "전통 소성 점토 벽돌",
+   "로봇/파라메트릭 건식 조적",
+   "투공 조적 기법",
+   "친환경 리사이클 벽돌"
+  ],
+  "light": [
+   "벽돌 틈새의 투공 여광",
+   "극적인 3차원 명암 대비",
+   "시간대별 조적 음영 변화",
+   "따스한 내추럴 톤 반사광"
+  ]
+ },
+ "mood_words": [
+  "촉각적인",
+  "원초적인",
+  "정교한",
+  "풍부한",
+  "지속가능한",
+  "따스한"
+ ],
+ "colors": [
+  {
+   "name": "테라코타 레드",
+   "hex": "#B2533E",
+   "role": "주조색"
+  },
+  {
+   "name": "클레이 브라운",
+   "hex": "#8C4A32",
+   "role": "보조색"
+  },
+  {
+   "name": "샌드 베이지",
+   "hex": "#D2B48C",
+   "role": "배경색"
+  },
+  {
+   "name": "차콜 그레이",
+   "hex": "#36454F",
+   "role": "보조색"
+  },
+  {
+   "name": "다크 브릭 블랙",
+   "hex": "#2B2B2B",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "매끄럽고 차가운 산업용 모더니즘 소재(글래스·스틸·콘크리트)의 도배에 대한 반작용으로, 지역적 역사와 인류적 친밀감을 품은 재료에 대한 요구가 증대하며 떠올랐다. 동시에 탄소 배출 저감과 가공·재활용이 용이한 지속가능한 친환경 건축 자재로서 현대 건축가들의 큰 조명을 받았다.",
+ "tech_context": "로봇 조적(Robotic bricklaying) 기술과 3D 컴퓨테이셔널 파라메트릭 디자인의 결합으로 개별 벽돌의 수치적 회전과 배치를 미세 조율한 복잡한 입면 패턴 조성이 가능해졌다. 또한 현대적 건식 조적 시스템 및 단열·음향 성능이 개량된 특수 점토 블록 기술이 바탕이 되었다.",
+ "preceded_by": [
+  "역사적 조적 건축",
+  "브루탈리즘",
+  "미드센추리 모던"
+ ],
+ "followed_by": [
+  "디지털 파라메트릭 조적 건축",
+  "생태 중심 미래 건축"
+ ],
+ "design_lessons": [
+  "가장 작은 픽셀/단위체(벽돌)의 정교한 반복과 변형을 통해 거대한 아키텍처 조형미를 완성하는 접근 방식",
+  "물질 자체의 거칠고 독특한 촉감과 자연광의 상호작용을 이용한 공간적 깊이감 표현",
+  "전통적 흙 소재와 최신 컴퓨테이셔널 파라메트릭 설계 간의 성공적인 융합 사례"
+ ],
+ "confidence": "high",
+ "_id": "s076",
+ "_query": "Contemporary Brick Buildings",
+ "_kind": "topic",
+ "_sources": [
+  "TASCHEN: Contemporary Brick Buildings"
+ ],
+ "_web": []
+}

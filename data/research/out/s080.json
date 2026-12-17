@@ -1,0 +1,148 @@
+{
+ "name_ko": "밀라노의 현관·입구 공간 디자인",
+ "name_en": "Entryways of Milan (Ingressi di Milano)",
+ "type": "주제",
+ "period": "1920–1970",
+ "start_year": 1920,
+ "end_year": 1970,
+ "origin": "이탈리아 밀라노",
+ "region": "서양",
+ "fields": [
+  "공간 디자인",
+  "실내 건축",
+  "건축 디자인",
+  "가구·조명 디자인"
+ ],
+ "key_people": [
+  "지오 폰티 (Gio Ponti)",
+  "피에로 포르탈루피 (Piero Portaluppi)",
+  "조반니 무치오 (Giovanni Muzio)",
+  "루이지 카차 도미니오니 (Luigi Caccia Dominioni)",
+  "알도 안드레아니 (Aldo Andreani)",
+  "피에르 지울리오 마지스트레티 (Pier Giulio Magistretti)"
+ ],
+ "key_works": [
+  {
+   "title": "Palazzo Sola-Busca Ingressi",
+   "maker": "Aldo Andreani",
+   "year": "1924–1930"
+  },
+  {
+   "title": "Villa Necchi Campiglio Ingressi",
+   "maker": "Piero Portaluppi",
+   "year": "1932–1935"
+  },
+  {
+   "title": "Palazzo Ina Ingressi",
+   "maker": "Piero Bottoni",
+   "year": "1953–1957"
+  },
+  {
+   "title": "Via Gabriele Rossetti 19 Ingressi",
+   "maker": "Gio Ponti, Antonio Fornaroli, Alberto Rosselli",
+   "year": "1952–1956"
+  }
+ ],
+ "movement_40": [
+  "아르데코",
+  "국제주의 양식(모던 무브먼트)",
+  "미드센추리 모던(컨템퍼러리 스타일)",
+  "이탈리아 디자인(벨 디자인)"
+ ],
+ "summary": "밀라노의 인그레시(Ingressi di Milano)는 엄격하고 절제된 건물 파사드 뒤에 은밀하게 펼쳐지는 극적이고 화려한 전실 공간 디자인이다. 이탈리아 모더니즘과 전통 석재 공예 기술이 조화를 이루며, 다채로운 천연 대리석 모자이크, 황동 세공, 반사 유리, 조각적 조명이 융합된 밀라노 특유의 미학적 정체성을 드러낸다.",
+ "visual_traits": {
+  "form": [
+   "기하학적 상감 기공",
+   "연속적인 아치형 볼트",
+   "조각적 기둥 및 계단",
+   "입체적 3차원 면 분할"
+  ],
+  "line": [
+   "격자형 석재 패턴 라인",
+   "유선형 금속 난간 곡선",
+   "수직 모듈형 벽면 라인",
+   "선형 매립 조명선"
+  ],
+  "composition": [
+   "공공과 사적 영역의 전환 연출",
+   "대칭적 구도와 비대칭 포인트 대비",
+   "시선을 입구 깊숙이 유도하는 배치"
+  ],
+  "texture": [
+   "연마된 대리석의 매끈함",
+   "테라조 바닥의 골재 질감",
+   "단조 황동 및 청동 세공 질감",
+   "입체 유리와 세라믹 타일 질감"
+  ],
+  "material_technique": [
+   "카라라 및 보티치노 대리석 상감",
+   "현장 치장용 테라조(Terrazzo) 공법",
+   "황동 및 철재 맞춤 단조 세공",
+   "FontanaArte 스타일의 유리가공 기술"
+  ],
+  "light": [
+   "천장 몰딩 내부 은폐 조명",
+   "맞춤 제작형 기하학 샹들리에",
+   "중정 및 천창을 통한 자연광 유입",
+   "음영을 극대화하는 국소 조명"
+  ]
+ },
+ "mood_words": [
+  "절제된 화려함",
+  "극적인 전환",
+  "품격있는 조용한",
+  "감각적인 기하학",
+  "은밀한 연출",
+  "고급스러운 세공"
+ ],
+ "colors": [
+  {
+   "name": "카라라 크림 화이트",
+   "hex": "#F4F1EA",
+   "role": "배경색"
+  },
+  {
+   "name": "말라카이트 딥 그린",
+   "hex": "#2D5A46",
+   "role": "주조색"
+  },
+  {
+   "name": "밀라노 테라코타",
+   "hex": "#A85338",
+   "role": "보조색"
+  },
+  {
+   "name": "세공 황동 골드",
+   "hex": "#C5A059",
+   "role": "강조색"
+  },
+  {
+   "name": "네로 아솔루토 블랙",
+   "hex": "#1F2124",
+   "role": "보조색"
+  }
+ ],
+ "social_context": "20세기 초중반 밀라노의 부르주아 계층은 거리를 향한 과시적 파사드 대신 건물 내부의 진입 공간에 예산을 집중 투자하여 자신들의 부와 예술적 안목을 은밀하게 표현하고자 했다.",
+ "tech_context": "이탈리아의 풍부한 천연 석재 채굴 기술, 정교한 테라조 캐스팅 및 단조 금속 공예, 폰타나아르테(FontanaArte) 등으로 대표되는 Glassware 산업의 발전이 맞춤형 실내 건축 통합 디자인을 가능하게 했다.",
+ "preceded_by": [
+  "아르누보",
+  "이탈리아 아르데코·노베첸토 운동"
+ ],
+ "followed_by": [
+  "안티 디자인·래디컬 디자인",
+  "이탈리아 현대 포스트모던 공간 디자인"
+ ],
+ "design_lessons": [
+  "공간과 공간을 연결하는 '전환 영역'을 단순 통로가 아닌 강렬한 감성적 경험의 무대로 연출하기",
+  "외관의 절제와 내부의 화려함이 이루는 시각적 시퀀스 및 반전 효과 활용하기",
+  "석재, 금속, 조명 등 서로 다른 물질의 정교한 조합으로 압도적인 품격 완성하기"
+ ],
+ "confidence": "high",
+ "_id": "s080",
+ "_query": "Entryways of Milan",
+ "_kind": "topic",
+ "_sources": [
+  "TASCHEN: Entryways of Milan"
+ ],
+ "_web": []
+}

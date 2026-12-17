@@ -1,0 +1,155 @@
+{
+ "name_ko": "캘리포니아 크레이지: 미국 팝 건축",
+ "name_en": "California Crazy: American Pop Architecture",
+ "type": "사조",
+ "period": "1920s–1950s",
+ "start_year": 1920,
+ "end_year": 1955,
+ "origin": "미국 캘리포니아 (로스앤젤레스 일대)",
+ "region": "서양",
+ "fields": [
+  "건축 디자인",
+  "상업 디자인",
+  "환경 디자인",
+  "옥외 광고 디자인"
+ ],
+ "key_people": [
+  "짐 하이만 (Jim Heimann)",
+  "데이비드 게브하드 (David Gebhard)",
+  "로버트 V. 더라 (Robert V. Derrah)",
+  "웨인 맥앨리스터 (Wayne McAllister)",
+  "프랭크 영 (Frank Young)",
+  "러셀 웬델 (Russ Wendell)"
+ ],
+ "key_works": [
+  {
+   "title": "브라운 더비 (The Brown Derby)",
+   "maker": "아서 C. 알렌 (Arthur C. Allen)",
+   "year": "1926"
+  },
+  {
+   "title": "테일 오더 펍 (Tail o' the Pup)",
+   "maker": "프랭크 영 (Frank Young)",
+   "year": "1946"
+  },
+  {
+   "title": "아이들 아워 (Idle Hour Barrel)",
+   "maker": "조지 맥키 (George McKeever)",
+   "year": "1936"
+  },
+  {
+   "title": "랜디스 도넛 (Randy's Donuts / Big Donut Drive-In)",
+   "maker": "러셀 웬델 (Russ Wendell)",
+   "year": "1953"
+  },
+  {
+   "title": "코카콜라 로스앤젤레스 공장 (Coca-Cola Building)",
+   "maker": "로버트 V. 더라 (Robert V. Derrah)",
+   "year": "1936"
+  }
+ ],
+ "movement_40": [
+  "아르데코",
+  "유선형",
+  "팝",
+  "레트로·복고"
+ ],
+ "summary": "자동차 중심 사회로 전환되던 20세기 초중반 미국 캘리포니아에서 고속으로 이동하는 운전자의 시선을 사로잡기 위해 건물의 외형 자체를 판매 상품이나 구상적 오브제(모자, 도넛, 핫도그, 동식물 등)로 모방한 프로그램적·모방적(Mimetic) 건축 스타일이다. 전통 건축의 격식을 탈피하고 상업 옥외 광고와 공간 구조의 경계를 허묾으로써 팝아트적 해학과 대중 친화적 디자인 비전을 제시했다.",
+ "visual_traits": {
+  "form": [
+   "구상적 모방 형태",
+   "거대화된 생활 소품",
+   "키치한 3차원 조형",
+   "비전통적 파사드"
+  ],
+  "line": [
+   "직관적 윤곽선",
+   "유선형 곡선",
+   "강렬한 외곽 라인",
+   "단순화된 형태선"
+  ],
+  "composition": [
+   "건물 전체의 간판화",
+   "시선 집중형 중앙 배치",
+   "과장된 입체 구도",
+   "독립적 도로변 파사드"
+  ],
+  "texture": [
+   "매끄러운 회반죽 질감",
+   "광택 페인팅 표면",
+   "목재 판자 질감",
+   "성형 합판 느낌"
+  ],
+  "material_technique": [
+   "스투코 회반죽 마감",
+   "목재 프레임 뼈대",
+   "철망 와이어 구조",
+   "네온관 야간 조명"
+  ],
+  "light": [
+   "직사광선 하 고대비",
+   "강렬한 태양광 인상",
+   "야간 네온사인 조명",
+   "원색 반사광"
+  ]
+ },
+ "mood_words": [
+  "위트있는",
+  "키치한",
+  "활기찬",
+  "파격적인",
+  "대중적인",
+  "장난스러운"
+ ],
+ "colors": [
+  {
+   "name": "버밀리언 레드",
+   "hex": "#E34234",
+   "role": "주조색"
+  },
+  {
+   "name": "선명한 옐로우",
+   "hex": "#F4C430",
+   "role": "강조색"
+  },
+  {
+   "name": "크림 화이트",
+   "hex": "#FFFDD0",
+   "role": "배경색"
+  },
+  {
+   "name": "웜 브라운",
+   "hex": "#8B5A2B",
+   "role": "보조색"
+  },
+  {
+   "name": "스카이 블루",
+   "hex": "#87CEEB",
+   "role": "보조색"
+  }
+ ],
+ "social_context": "1920년대 이후 미국 캘리포니아를 중심으로 폭발한 자동차 보급과 고속도로 확장은 보행자 위주에서 운전자 위주의 상업 생태계로의 전환을 가져왔다. 정통 건축계의 아카데미즘을 탈피하여, 차량 탑승자가 순간적인 직관성만으로 브랜드와 제품을 인식하도록 자극하는 독자적인 대중 소비문화가 반영되었다.",
+ "tech_context": "목재 프레임과 철망(Lath) 위에 스투코(Stucco, 회반죽)를 덧발라 입체적인 거대 조형물을 자유롭게 빚어내는 가벼운 건축 기법이 주를 이뤘다. 여기에 자동차 도료급의 원색 페인트와 야간 시인성을 높이는 네온 조명 기술이 결합되어 길거리 상업 스펙터클을 완성했다.",
+ "preceded_by": [
+  "아르데코",
+  "유선형"
+ ],
+ "followed_by": [
+  "구기 건축(Googie Architecture)",
+  "팝아트",
+  "포스트모더니즘"
+ ],
+ "design_lessons": [
+  "구조물 형태 자체를 직관적인 브랜드 메시지와 상징물로 전환하는 커뮤니케이션 기법",
+  "사용자의 이동 속도와 관찰 환경을 디자인 요소로 정밀하게 고려한 시인성 확보 전략",
+  "위트와 해학적 모방 요소를 디자인에 접목하여 브랜드 경험과 상업적 기억성을 극대화하는 방식"
+ ],
+ "confidence": "high",
+ "_id": "s067",
+ "_query": "California Crazy. American Pop Architecture",
+ "_kind": "topic",
+ "_sources": [
+  "TASCHEN: California Crazy. American Pop Architecture"
+ ],
+ "_web": []
+}
