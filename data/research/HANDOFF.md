@@ -1,5 +1,8 @@
 # 남은 리서치 89건 — 로컬 세션 인수인계
 
+> **완료 (2026-12-18).** 89건 모두 Gemini 웹으로 조사해 `data/research/out/`에 저장했고, 연결망 DB와 엑셀도 다시 만들었습니다. 237건 중 남은 것은 없습니다. 아래는 기록용입니다.
+> 신뢰도 낮음·보통 14건은 나중에 사람이 확인하면 좋습니다. 40개 사조(s153–s192)는 아직 Claude 작성본입니다.
+
 이 파일은 Claude 데스크톱 앱의 **로컬 세션**이 이어받아 작업하기 위한 안내입니다.
 
 ## 규칙 (사용자 요청)
@@ -15,8 +18,9 @@
 python3 scripts/build_network.py data/research/out data/research/lex_out.json data/research/words_plus.json exports/design_agent_study.xlsx data/network
 python3 scripts/export_for_gemini.py data/research/out data/research/lex_out.json exports/design_agent_study.xlsx data/network
 python3 scripts/study/make_study.py
+python3 scripts/study/recalc.py exports/design_agent_study.xlsx   # 수식 값 채우기
 ```
-그다음 엑셀 수식 재계산(LibreOffice) 후 `claude/design-agent-plan` 브랜치에 커밋·푸시. 작업 일지(`scripts/study/make_study.py` 의 log)에 한 줄 추가.
+그다음 `claude/design-agent-plan` 브랜치에 커밋·푸시. 작업 일지(`scripts/study/make_study.py` 의 log)에 한 줄 추가.
 
 ## 남은 목록 (89건)
 

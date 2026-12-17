@@ -4,5 +4,5 @@
 - 브랜치: `claude/design-agent-plan` 에 커밋·푸시. PR은 요청할 때만.
 - **검색·리서치는 Gemini로 한다. Gemini API 키·유료 크레딧은 쓰지 않는다.** 데스크톱 앱 사이드 패널 내장 브라우저에서 사용자가 로그인한 Gemini 웹을 쓴다. 로그인은 사용자가 직접 한다.
 - API 키·비밀번호를 파일이나 커밋에 넣지 않는다.
-- 진행 중인 작업: `data/research/HANDOFF.md` (남은 리서치 89건).
+- 리서치 237건 완료(2026-12-18). 기록: `data/research/HANDOFF.md`.
 - 연결망 DB 구조: `data/network/README.md`.

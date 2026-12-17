@@ -1,0 +1,164 @@
+{
+ "name_ko": "허블 우주 망원경 천체 이미지 (팽창하는 우주)",
+ "name_en": "Expanding Universe. The Hubble Space Telescope",
+ "type": "주제",
+ "period": "1990–현재",
+ "start_year": 1990,
+ "end_year": 0,
+ "origin": "미국·유럽 (지구 저궤도)",
+ "region": "세계",
+ "fields": [
+  "천체사진",
+  "과학시각화",
+  "데이터이미지",
+  "디지털색채처리",
+  "우주탐사"
+ ],
+ "key_people": [
+  "에드윈 허블",
+  "라이먼 스피처",
+  "졸탄 레베이",
+  "제프 헤스터",
+  "폴 스코웬",
+  "찰스 F. 볼든 주니어",
+  "존 메이스 그런스펠드"
+ ],
+ "key_works": [
+  {
+   "title": "Pillars of Creation – Eagle Nebula (창조의 기둥 – 독수리 성운)",
+   "maker": "NASA·ESA·제프 헤스터·폴 스코웬",
+   "year": "1995 / 2014"
+  },
+  {
+   "title": "Hubble Deep Field (허블 딥 필드)",
+   "maker": "NASA·우주망원경과학연구소(STScI)",
+   "year": "1995"
+  },
+  {
+   "title": "Sombrero Galaxy – M104 (솜브레로 은하)",
+   "maker": "NASA·허블 헤리티지 팀",
+   "year": "2003"
+  },
+  {
+   "title": "Hubble Ultra-Deep Field (허블 울트라 딥 필드)",
+   "maker": "NASA·ESA",
+   "year": "2004"
+  },
+  {
+   "title": "Mystic Mountain – Carina Nebula (신비의 산 – 용골자리 성운)",
+   "maker": "NASA·ESA·허블 20주년 팀",
+   "year": "2010"
+  },
+  {
+   "title": "Westerlund 2 (웨스터룬드 2 성단 – 25주년 기념 이미지)",
+   "maker": "NASA·ESA",
+   "year": "2015"
+  }
+ ],
+ "movement_40": [],
+ "summary": "1990년 지구 대기를 벗어난 궤도에 발사되어 30년 이상 인류에게 성운, 은하, 블랙홀, 초기 우주의 장관을 선사해 온 허블 우주 망원경의 과학 시각화 아카이브다. 단색 흑백으로 수신되는 자외선·가시광선·적외선 분광 데이터에 화학 원소별 대표 색채(허블 팔레트)를 정교하게 매핑해 천문학 데이터와 낭만주의 풍경화의 숭고미를 결합했다. 수 광년 규모의 성간 구름과 소용돌이 은하가 빚어내는 초현실적 색채·광휘는 현대 SF 시각효과, 그래픽 디자인, 제너러티브 아트의 원형적 영감원이다.",
+ "visual_traits": {
+  "form": [
+   "우뚝 솟은 성간 가스 기둥",
+   "대칭 나선팔의 회전 은하",
+   "폭발하듯 흩어지는 초신성 잔해",
+   "무수히 점점이 박힌 원시 은하"
+  ],
+  "line": [
+   "소용돌이치는 나선 은하 곡선",
+   "성운 외곽의 몽환적 연기 윤곽",
+   "별빛이 만드는 십자 회절 광선",
+   "우주 먼지 띠의 유동적 흐름선"
+  ],
+  "composition": [
+   "광활한 칠흑 속 중심 천체 배치",
+   "대각선으로 치솟는 웅장한 구도",
+   "심우주를 가득 채운 점묘 분산",
+   "정사각형·대형 펼침 파노라마"
+  ],
+  "texture": [
+   "반투명하게 겹치는 성운 안개",
+   "미세하게 빛나는 별빛 입자",
+   "불타듯 일렁이는 플라즈마 결",
+   "깊고 매끄러운 진공 암흑 바탕"
+  ],
+  "material_technique": [
+   "협대역 필터 단색 분광 촬영",
+   "원소별 허블 팔레트 색채 합성",
+   "다중 노출 모자이크 이미지 스티칭",
+   "가시광·적외선·자외선 데이터 융합"
+  ],
+  "light": [
+   "어둠 속에서 자체 발광하는 성운",
+   "신생 별의 강렬한 역광 실루엣",
+   "형광처럼 빛나는 이온화 가스광",
+   "무한 깊이의 심우주 암흑 대비"
+  ]
+ },
+ "mood_words": [
+  "숭고한",
+  "경이로운",
+  "신비로운",
+  "초현실적인",
+  "광활한",
+  "영원한"
+ ],
+ "colors": [
+  {
+   "name": "딥 스페이스 블랙",
+   "hex": "#07090F",
+   "role": "배경색"
+  },
+  {
+   "name": "네뷸라 시안 블루",
+   "hex": "#2B9EB3",
+   "role": "주조색"
+  },
+  {
+   "name": "코스믹 골드 앰버",
+   "hex": "#D98A32",
+   "role": "강조색"
+  },
+  {
+   "name": "하이드로젠 에메랄드",
+   "hex": "#4A9E6B",
+   "role": "보조색"
+  },
+  {
+   "name": "설퍼 크림슨 레드",
+   "hex": "#B5383E",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "냉전 말기 NASA와 ESA의 국제 협력으로 발사되어 초기 주경 결함 수리 미션이라는 극적 반전을 거쳐 대중의 전폭적 지지를 얻었으며, 인류가 우주 속에서 자신의 위치를 바라보는 철학적·문화적 상상력을 완전히 재편했다.",
+ "tech_context": "지구 대기의 왜곡이 없는 궤도에서 광시야 카메라(WFPC2, WFC3)로 획득한 흑백 원시 데이터를 졸탄 레베이 등 STScI 시각화 전문가들이 황(적)·수소(녹)·산소(청)의 협대역 색채 매핑과 노이즈 제거를 거쳐 과학적 진실성과 심미성을 동시에 갖춘 이미지로 합성한다.",
+ "preceded_by": [
+  "19세기 천체 사진과 유리 건판 관측",
+  "아폴로 계획 지구·달 우주 사진",
+  "보이저 호 외행성 탐사 이미지"
+ ],
+ "followed_by": [
+  "제임스 웹 우주 망원경(JWST) 적외선 이미지",
+  "이벤트 호라이즌 블랙홀 시각화",
+  "현대 데이터 시각화 및 우주 SF 시각효과"
+ ],
+ "design_lessons": [
+  "인간의 눈에 보이지 않는 비가시광선 데이터에 명확한 색채 규칙(허블 팔레트)을 부여해 난해한 과학 정보를 누구나 직관적으로 경탄하는 시각 언어로 번역하는 데이터 시각화 원리.",
+  "압도적인 칠흑의 배경(네거티브 스페이스) 위에 반투명한 발광 색채 레이어를 중첩해 화면의 깊이감과 신비로운 스케일을 극대화하는 컬러·광원 설계.",
+  "정밀한 과학적 사실성과 낭만주의 풍경화의 극적 구도·대비 감각을 결합할 때 지식과 감동이 동시에 전달되는 시대의 아이콘이 탄생한다."
+ ],
+ "confidence": "high",
+ "_id": "s132",
+ "_query": "Expanding Universe. The Hubble Space Telescope",
+ "_kind": "topic",
+ "_sources": [
+  "TASCHEN: Expanding Universe. The Hubble Space Telescope"
+ ],
+ "_web": [
+  "https://www.taschen.com/en/books/photography/48004/expanding-universe-the-hubble-space-telescope/",
+  "https://esahubble.org/images/archive/bestof/",
+  "https://science.nasa.gov/gallery/hubbles-nebulae/",
+  "https://en.wikipedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg"
+ ],
+ "_author": "gemini-web"
+}

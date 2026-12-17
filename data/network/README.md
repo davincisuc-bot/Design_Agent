@@ -24,4 +24,4 @@
 python3 scripts/build_network.py data/research/out data/research/lex_out.json data/research/words_plus.json exports/design_agent_study.xlsx data/network
 python3 scripts/export_for_gemini.py data/research/out data/research/lex_out.json exports/design_agent_study.xlsx data/network
 ```
-남은 리서치 이어서 하기: Gemini 키를 `GEMINI_API_KEY`에 넣고 `data/research` 폴더에서 `python3 ../../scripts/research/run.py`를 실행하면(같은 폴더에 gm.py가 필요해요), 이미 있는 파일은 건너뜁니다.
+리서치 237건은 모두 채워졌습니다(2026-12-18). 마지막 89건은 Gemini 웹으로 조사했고(`_author: gemini-web`), 참고한 웹페이지 주소가 `_web`에 있습니다.
