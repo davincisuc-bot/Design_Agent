@@ -1,2155 +1,2650 @@
 [
-{
-"name": "Bauhaus",
-"kind": "topic",
-"hint": "바우하우스",
-"sources": [
-"TASCHEN: Bauhaus"
-],
-"id": "s001"
-},
-{
-"name": "Pop Art",
-"kind": "topic",
-"hint": "팝",
-"sources": [
-"TASCHEN: Pop Art"
-],
-"id": "s002"
-},
-{
-"name": "Cubism",
-"kind": "topic",
-"hint": "입체주의",
-"sources": [
-"TASCHEN: Cubism"
-],
-"id": "s003"
-},
-{
-"name": "Expressionism",
-"kind": "topic",
-"hint": "표현주의",
-"sources": [
-"TASCHEN: Expressionism"
-],
-"id": "s004"
-},
-{
-"name": "Abstract Expressionism",
-"kind": "topic",
-"hint": "추상표현주의 (40 틀 밖)",
-"sources": [
-"TASCHEN: Abstract Expressionism"
-],
-"id": "s005"
-},
-{
-"name": "Abstract Art",
-"kind": "topic",
-"hint": "추상미술 전반",
-"sources": [
-"TASCHEN: Abstract Art"
-],
-"id": "s006"
-},
-{
-"name": "Impressionism",
-"kind": "topic",
-"hint": "인상주의 (40 틀 이전)",
-"sources": [
-"TASCHEN: Impressionism"
-],
-"id": "s007"
-},
-{
-"name": "Japanese Woodblock Prints",
-"kind": "topic",
-"hint": "일본 목판화 (동양)",
-"sources": [
-"TASCHEN: Japanese Woodblock Prints"
-],
-"id": "s008"
-},
-{
-"name": "1920s Paris",
-"kind": "topic",
-"hint": "아르데코·초현실주의",
-"sources": [
-"TASCHEN: 1920s Paris"
-],
-"id": "s009"
-},
-{
-"name": "1920s Berlin",
-"kind": "topic",
-"hint": "표현주의·다다·바우하우스",
-"sources": [
-"TASCHEN: 1920s Berlin"
-],
-"id": "s010"
-},
-{
-"name": "Case Study Houses",
-"kind": "topic",
-"hint": "미드센추리 모던",
-"sources": [
-"TASCHEN: Case Study Houses"
-],
-"id": "s011"
-},
-{
-"name": "Graphic Design. 1890–Today",
-"kind": "topic",
-"hint": "그래픽 디자인 통사",
-"sources": [
-"TASCHEN: Graphic Design. 1890–Today"
-],
-"id": "s012"
-},
-{
-"name": "Charles & Ray Eames",
-"kind": "person",
-"hint": "미드센추리 모던",
-"sources": [
-"TASCHEN: Eames"
-],
-"id": "s013"
-},
-{
-"name": "Marcel Breuer",
-"kind": "person",
-"hint": "바우하우스",
-"sources": [
-"TASCHEN: Breuer"
-],
-"id": "s014"
-},
-{
-"name": "Charles Rennie Mackintosh",
-"kind": "person",
-"hint": "글래스고 파",
-"sources": [
-"TASCHEN: Mackintosh"
-],
-"id": "s015"
-},
-{
-"name": "Gaudí",
-"kind": "person",
-"hint": "아르누보 (모데르니스모)",
-"sources": [
-"TASCHEN: Gaudí",
-"TASCHEN: Gaudí. The Complete Works"
-],
-"id": "s016"
-},
-{
-"name": "Frank Lloyd Wright",
-"kind": "person",
-"hint": "유기적 디자인 | 유기적 디자인",
-"sources": [
-"TASCHEN: F.L. Wright",
-"TASCHEN: Frank Lloyd Wright"
-],
-"id": "s017"
-},
-{
-"name": "Le Corbusier",
-"kind": "person",
-"hint": "국제주의 양식",
-"sources": [
-"TASCHEN: Le Corbusier"
-],
-"id": "s018"
-},
-{
-"name": "Mies van der Rohe",
-"kind": "person",
-"hint": "국제주의 양식",
-"sources": [
-"TASCHEN: Mies van der Rohe"
-],
-"id": "s019"
-},
-{
-"name": "Louis I. Kahn",
-"kind": "person",
-"hint": "브루탈리즘·모더니즘",
-"sources": [
-"TASCHEN: Louis I. Kahn"
-],
-"id": "s020"
-},
-{
-"name": "Zaha Hadid",
-"kind": "person",
-"hint": "해체주의",
-"sources": [
-"TASCHEN: Zaha Hadid"
-],
-"id": "s021"
-},
-{
-"name": "Calatrava",
-"kind": "person",
-"hint": "디지털·블롭 (구조 표현)",
-"sources": [
-"TASCHEN: Calatrava"
-],
-"id": "s022"
-},
-{
-"name": "Renzo Piano",
-"kind": "person",
-"hint": "하이테크",
-"sources": [
-"TASCHEN: Piano",
-"TASCHEN: Piano. Complete Works 1966–Today"
-],
-"id": "s023"
-},
-{
-"name": "Tadao Ando",
-"kind": "person",
-"hint": "미니멀리즘",
-"sources": [
-"TASCHEN: Ando"
-],
-"id": "s024"
-},
-{
-"name": "Shigeru Ban",
-"kind": "person",
-"hint": "에코·지속가능",
-"sources": [
-"TASCHEN: Shigeru Ban",
-"TASCHEN: Shigeru Ban. Complete Works 1985–Today"
-],
-"id": "s025"
-},
-{
-"name": "바실리 칸딘스키",
-"kind": "person",
-"hint": "표현주의·추상 | Wassily Kandinsky 추상표현·청기사파",
-"sources": [
-"TASCHEN: Kandinsky",
-"우리 DB 작가"
-],
-"id": "s026"
-},
-{
-"name": "Klee",
-"kind": "person",
-"hint": "바우하우스·표현주의",
-"sources": [
-"TASCHEN: Klee"
-],
-"id": "s027"
-},
-{
-"name": "Malevich",
-"kind": "person",
-"hint": "구성주의 (절대주의)",
-"sources": [
-"TASCHEN: Malevich"
-],
-"id": "s028"
-},
-{
-"name": "앙리 마티스",
-"kind": "person",
-"hint": "야수파 | Henri Matisse 야수파",
-"sources": [
-"TASCHEN: Matisse",
-"우리 DB 작가"
-],
-"id": "s029"
-},
-{
-"name": "폴 고갱",
-"kind": "person",
-"hint": "후기인상주의 | Paul Gauguin 종합주의·후기인상주의",
-"sources": [
-"TASCHEN: Gauguin",
-"우리 DB 작가"
-],
-"id": "s030"
-},
-{
-"name": "에드가 드가",
-"kind": "person",
-"hint": "인상주의 | Edgar Degas 인상주의",
-"sources": [
-"TASCHEN: Degas",
-"우리 DB 작가"
-],
-"id": "s031"
-},
-{
-"name": "Manet",
-"kind": "person",
-"hint": "인상주의",
-"sources": [
-"TASCHEN: Manet"
-],
-"id": "s032"
-},
-{
-"name": "Cézanne",
-"kind": "person",
-"hint": "후기인상주의 → 입체주의",
-"sources": [
-"TASCHEN: Cézanne"
-],
-"id": "s033"
-},
-{
-"name": "Hiroshige",
-"kind": "person",
-"hint": "일본 목판화 (동양)",
-"sources": [
-"TASCHEN: Hiroshige",
-"TASCHEN: Hiroshige. One Hundred Famous Views of Edo"
-],
-"id": "s034"
-},
-{
-"name": "가쓰시카 호쿠사이",
-"kind": "person",
-"hint": "일본 목판화 (동양) | Katsushika Hokusai 우키요에",
-"sources": [
-"TASCHEN: Hokusai",
-"TASCHEN: Hokusai. Thirty-six Views of Mount Fuji",
-"우리 DB 작가"
-],
-"id": "s035"
-},
-{
-"name": "피터르 브뤼헐",
-"kind": "person",
-"hint": "르네상스 | Pieter Bruegel the Elder 북유럽 르네상스",
-"sources": [
-"TASCHEN: Bruegel",
-"우리 DB 작가"
-],
-"id": "s036"
-},
-{
-"name": "Bosch",
-"kind": "person",
-"hint": "르네상스 | 르네상스",
-"sources": [
-"TASCHEN: Bosch",
-"TASCHEN: Hieronymus Bosch. The Complete Works"
-],
-"id": "s037"
-},
-{
-"name": "Leonardo",
-"kind": "person",
-"hint": "르네상스",
-"sources": [
-"TASCHEN: Leonardo"
-],
-"id": "s038"
-},
-{
-"name": "Michelangelo",
-"kind": "person",
-"hint": "르네상스",
-"sources": [
-"TASCHEN: Michelangelo",
-"TASCHEN: Michelangelo. The Complete Works"
-],
-"id": "s039"
-},
-{
-"name": "Caravaggio",
-"kind": "person",
-"hint": "바로크",
-"sources": [
-"TASCHEN: Caravaggio"
-],
-"id": "s040"
-},
-{
-"name": "Goya",
-"kind": "person",
-"hint": "낭만주의",
-"sources": [
-"TASCHEN: Goya",
-"TASCHEN: Goya. The Complete Prints"
-],
-"id": "s041"
-},
-{
-"name": "Friedrich",
-"kind": "person",
-"hint": "낭만주의",
-"sources": [
-"TASCHEN: Friedrich"
-],
-"id": "s042"
-},
-{
-"name": "Ensor",
-"kind": "person",
-"hint": "표현주의",
-"sources": [
-"TASCHEN: Ensor"
-],
-"id": "s043"
-},
-{
-"name": "Magritte",
-"kind": "person",
-"hint": "초현실주의",
-"sources": [
-"TASCHEN: Magritte"
-],
-"id": "s044"
-},
-{
-"name": "Dalí",
-"kind": "person",
-"hint": "초현실주의",
-"sources": [
-"TASCHEN: Dalí"
-],
-"id": "s045"
-},
-{
-"name": "Miró",
-"kind": "person",
-"hint": "초현실주의",
-"sources": [
-"TASCHEN: Miró"
-],
-"id": "s046"
-},
-{
-"name": "Duchamp",
-"kind": "person",
-"hint": "다다",
-"sources": [
-"TASCHEN: Duchamp"
-],
-"id": "s047"
-},
-{
-"name": "Lichtenstein",
-"kind": "person",
-"hint": "팝",
-"sources": [
-"TASCHEN: Lichtenstein"
-],
-"id": "s048"
-},
-{
-"name": "Haring",
-"kind": "person",
-"hint": "팝·그래피티",
-"sources": [
-"TASCHEN: Haring"
-],
-"id": "s049"
-},
-{
-"name": "Basquiat",
-"kind": "person",
-"hint": "신표현주의·그래피티",
-"sources": [
-"TASCHEN: Basquiat"
-],
-"id": "s050"
-},
-{
-"name": "Hopper",
-"kind": "person",
-"hint": "미국 사실주의",
-"sources": [
-"TASCHEN: Hopper"
-],
-"id": "s051"
-},
-{
-"name": "O'Keeffe",
-"kind": "person",
-"hint": "미국 모더니즘",
-"sources": [
-"TASCHEN: O'Keeffe"
-],
-"id": "s052"
-},
-{
-"name": "Frida Kahlo",
-"kind": "person",
-"hint": "초현실주의 계열",
-"sources": [
-"TASCHEN: Frida Kahlo",
-"TASCHEN: Frida Kahlo. The Complete Paintings"
-],
-"id": "s053"
-},
-{
-"name": "Hilma af Klint",
-"kind": "person",
-"hint": "추상 선구",
-"sources": [
-"TASCHEN: Hilma af Klint"
-],
-"id": "s054"
-},
-{
-"name": "Niki de Saint Phalle",
-"kind": "person",
-"hint": "누보 레알리슴",
-"sources": [
-"TASCHEN: Niki de Saint Phalle"
-],
-"id": "s055"
-},
-{
-"name": "Bacon",
-"kind": "person",
-"hint": "구상 회화",
-"sources": [
-"TASCHEN: Bacon"
-],
-"id": "s056"
-},
-{
-"name": "Lucian Freud",
-"kind": "person",
-"hint": "구상 회화",
-"sources": [
-"TASCHEN: Lucian Freud"
-],
-"id": "s057"
-},
-{
-"name": "Botero",
-"kind": "person",
-"hint": "라틴아메리카 구상",
-"sources": [
-"TASCHEN: Botero"
-],
-"id": "s058"
-},
-{
-"name": "Hundertwasser",
-"kind": "person",
-"hint": "유기적 디자인 (건축)",
-"sources": [
-"TASCHEN: Hundertwasser"
-],
-"id": "s059"
-},
-{
-"name": "JR",
-"kind": "person",
-"hint": "그래피티·스트리트 아트",
-"sources": [
-"TASCHEN: JR"
-],
-"id": "s060"
-},
-{
-"name": "Frank Frazetta",
-"kind": "person",
-"hint": "판타지 일러스트",
-"sources": [
-"TASCHEN: Frank Frazetta"
-],
-"id": "s061"
-},
-{
-"name": "Scandinavian Design",
-"kind": "topic",
-"hint": "스칸디나비아 디자인",
-"sources": [
-"TASCHEN: Scandinavian Design"
-],
-"id": "s062"
-},
-{
-"name": "Gio Ponti",
-"kind": "person",
-"hint": "이탈리아 디자인",
-"sources": [
-"TASCHEN: Gio Ponti"
-],
-"id": "s063"
-},
-{
-"name": "Neutra",
-"kind": "person",
-"hint": "미드센추리 모던",
-"sources": [
-"TASCHEN: Neutra"
-],
-"id": "s064"
-},
-{
-"name": "Julius Shulman",
-"kind": "person",
-"hint": "미드센추리 모던",
-"sources": [
-"TASCHEN: Julius Shulman. Modernism Rediscovered"
-],
-"id": "s065"
-},
-{
-"name": "Arts & Architecture 1950–1954 / 1955–1959",
-"kind": "topic",
-"hint": "미드센추리 모던",
-"sources": [
-"TASCHEN: Arts & Architecture 1950–1954 / 1955–1959"
-],
-"id": "s066"
-},
-{
-"name": "California Crazy. American Pop Architecture",
-"kind": "topic",
-"hint": "팝",
-"sources": [
-"TASCHEN: California Crazy. American Pop Architecture"
-],
-"id": "s067"
-},
-{
-"name": "Norman Foster",
-"kind": "person",
-"hint": "하이테크",
-"sources": [
-"TASCHEN: Norman Foster. Works / Networks"
-],
-"id": "s068"
-},
-{
-"name": "Ando",
-"kind": "person",
-"hint": "미니멀리즘",
-"sources": [
-"TASCHEN: Tadao Ando. Sketches, Drawings, and Architecture"
-],
-"id": "s069"
-},
-{
-"name": "Francis Kéré",
-"kind": "person",
-"hint": "에코·지속가능",
-"sources": [
-"TASCHEN: Francis Kéré. Building Stories"
-],
-"id": "s070"
-},
-{
-"name": "Julia Watson. Lo—TEK",
-"kind": "topic",
-"hint": "에코·지속가능 (토착 기술)",
-"sources": [
-"TASCHEN: Julia Watson. Lo—TEK"
-],
-"id": "s071"
-},
-{
-"name": "Jean Pistre. Tracing the Roots of Architecture",
-"kind": "topic",
-"hint": "전통 건축 (세계)",
-"sources": [
-"TASCHEN: Jean Pistre. Tracing the Roots of Architecture"
-],
-"id": "s072"
-},
-{
-"name": "Fujimoto",
-"kind": "person",
-"hint": "현대 건축",
-"sources": [
-"TASCHEN: Fujimoto. Complete Works 1994–Today"
-],
-"id": "s073"
-},
-{
-"name": "Prefab Houses",
-"kind": "topic",
-"hint": "산업화 주택",
-"sources": [
-"TASCHEN: Prefab Houses"
-],
-"id": "s074"
-},
-{
-"name": "Homes For Our Time",
-"kind": "topic",
-"hint": "현대 주택",
-"sources": [
-"TASCHEN: Homes For Our Time"
-],
-"id": "s075"
-},
-{
-"name": "Contemporary Brick Buildings",
-"kind": "topic",
-"hint": "재료 (벽돌)",
-"sources": [
-"TASCHEN: Contemporary Brick Buildings"
-],
-"id": "s076"
-},
-{
-"name": "Marc Newson",
-"kind": "person",
-"hint": "디지털·블롭 디자인",
-"sources": [
-"TASCHEN: Marc Newson. Works 84-24"
-],
-"id": "s077"
-},
-{
-"name": "Frédéric Chaubin. Stone Age",
-"kind": "topic",
-"hint": "브루탈리즘 (소련 건축)",
-"sources": [
-"TASCHEN: Frédéric Chaubin. Stone Age"
-],
-"id": "s078"
-},
-{
-"name": "Das DDR-Handbuch. The East German Handbook",
-"kind": "topic",
-"hint": "동독 생활 디자인",
-"sources": [
-"TASCHEN: Das DDR-Handbuch. The East German Handbook"
-],
-"id": "s079"
-},
-{
-"name": "Entryways of Milan",
-"kind": "topic",
-"hint": "이탈리아 디자인 (공간)",
-"sources": [
-"TASCHEN: Entryways of Milan"
-],
-"id": "s080"
-},
-{
-"name": "Living in Japan",
-"kind": "topic",
-"hint": "동양 (일본 공간)",
-"sources": [
-"TASCHEN: Living in Japan"
-],
-"id": "s081"
-},
-{
-"name": "The History of Graphic Design Vol. 1",
-"kind": "topic",
-"hint": "그래픽 디자인 통사",
-"sources": [
-"TASCHEN: The History of Graphic Design Vol. 1 (1890–1959) / Vol. 2 (1960–Today)"
-],
-"id": "s082"
-},
-{
-"name": "Logo Modernism",
-"kind": "topic",
-"hint": "스위스 국제 타이포·로고",
-"sources": [
-"TASCHEN: Logo Modernism"
-],
-"id": "s083"
-},
-{
-"name": "Logo Beginnings",
-"kind": "topic",
-"hint": "로고의 기원",
-"sources": [
-"TASCHEN: Logo Beginnings"
-],
-"id": "s084"
-},
-{
-"name": "Logo Design",
-"kind": "topic",
-"hint": "로고",
-"sources": [
-"TASCHEN: Logo Design"
-],
-"id": "s085"
-},
-{
-"name": "The Elements of Brand Design",
-"kind": "topic",
-"hint": "브랜드 디자인",
-"sources": [
-"TASCHEN: The Elements of Brand Design"
-],
-"id": "s086"
-},
-{
-"name": "Information Graphics",
-"kind": "topic",
-"hint": "인포그래픽",
-"sources": [
-"TASCHEN: Information Graphics"
-],
-"id": "s087"
-},
-{
-"name": "The Package Design Book",
-"kind": "topic",
-"hint": "패키지",
-"sources": [
-"TASCHEN: The Package Design Book"
-],
-"id": "s088"
-},
-{
-"name": "History of Press Graphics 1819–1921",
-"kind": "topic",
-"hint": "신문·잡지 그래픽",
-"sources": [
-"TASCHEN: History of Press Graphics 1819–1921"
-],
-"id": "s089"
-},
-{
-"name": "Yang Liu",
-"kind": "person",
-"hint": "픽토그램·비교 그래픽",
-"sources": [
-"TASCHEN: Yang Liu. East meets West / Man meets Woman / Today meets Yesterday"
-],
-"id": "s090"
-},
-{
-"name": "Decorative Art 50s / 60s / 70s",
-"kind": "topic",
-"hint": "미드센추리·스페이스 에이지·안티 디자인",
-"sources": [
-"TASCHEN: Decorative Art 50s / 60s / 70s"
-],
-"id": "s091"
-},
-{
-"name": "domus 1928–1939 ~ 1960s",
-"kind": "topic",
-"hint": "이탈리아 디자인",
-"sources": [
-"TASCHEN: domus 1928–1939 ~ 1960s"
-],
-"id": "s092"
-},
-{
-"name": "The World of Ornament",
-"kind": "topic",
-"hint": "장식 문양 (미술공예운동·아르누보의 원천)",
-"sources": [
-"TASCHEN: The World of Ornament"
-],
-"id": "s093"
-},
-{
-"name": "Redouté. The Book of Flowers",
-"kind": "topic",
-"hint": "식물 도판",
-"sources": [
-"TASCHEN: Redouté. The Book of Flowers"
-],
-"id": "s094"
-},
-{
-"name": "Joan Blaeu. Atlas Maior of 1665",
-"kind": "topic",
-"hint": "지도 그래픽",
-"sources": [
-"TASCHEN: Joan Blaeu. Atlas Maior of 1665"
-],
-"id": "s095"
-},
-{
-"name": "The Book of Miracles",
-"kind": "topic",
-"hint": "르네상스 삽화",
-"sources": [
-"TASCHEN: The Book of Miracles"
-],
-"id": "s096"
-},
-{
-"name": "Kay Nielsen",
-"kind": "person",
-"hint": "아르누보·아르데코 일러스트",
-"sources": [
-"TASCHEN: Kay Nielsen. East of the Sun and West of the Moon"
-],
-"id": "s097"
-},
-{
-"name": "The Eiffel Tower",
-"kind": "topic",
-"hint": "철 구조 (19세기)",
-"sources": [
-"TASCHEN: The Eiffel Tower"
-],
-"id": "s098"
-},
-{
-"name": "Merian",
-"kind": "person",
-"hint": "자연 과학 도판",
-"sources": [
-"TASCHEN: Merian"
-],
-"id": "s099"
-},
-{
-"name": "The Art and Science of Ernst Haeckel",
-"kind": "topic",
-"hint": "자연 형태 (아르누보의 원천)",
-"sources": [
-"TASCHEN: The Art and Science of Ernst Haeckel"
-],
-"id": "s100"
-},
-{
-"name": "The Book of Colour Concepts",
-"kind": "topic",
-"hint": "색채 이론",
-"sources": [
-"TASCHEN: The Book of Colour Concepts"
-],
-"id": "s101"
-},
-{
-"name": "Anna Atkins",
-"kind": "person",
-"hint": "초기 사진",
-"sources": [
-"TASCHEN: Anna Atkins. Cyanotypes",
-"TASCHEN: Anna Atkins. Cyanotypes"
-],
-"id": "s102"
-},
-{
-"name": "Jan Christiaan Sepp. The Book of Marble",
-"kind": "topic",
-"hint": "재료·패턴 (대리석)",
-"sources": [
-"TASCHEN: Jan Christiaan Sepp. The Book of Marble"
-],
-"id": "s103"
-},
-{
-"name": "The Book of Printed Fabrics",
-"kind": "topic",
-"hint": "텍스타일 패턴",
-"sources": [
-"TASCHEN: The Book of Printed Fabrics"
-],
-"id": "s104"
-},
-{
-"name": "Basilius Besler. The Garden at Eichstätt",
-"kind": "topic",
-"hint": "식물 도판",
-"sources": [
-"TASCHEN: Basilius Besler. The Garden at Eichstätt"
-],
-"id": "s105"
-},
-{
-"name": "빈센트 반 고흐",
-"kind": "person",
-"hint": "후기인상주의 | Vincent van Gogh 후기인상주의",
-"sources": [
-"TASCHEN: Van Gogh. The Complete Paintings",
-"우리 DB 작가"
-],
-"id": "s106"
-},
-{
-"name": "렘브란트",
-"kind": "person",
-"hint": "바로크 | Rembrandt van Rijn 바로크",
-"sources": [
-"TASCHEN: Rembrandt. The Complete Paintings",
-"우리 DB 작가"
-],
-"id": "s107"
-},
-{
-"name": "Albrecht Dürer",
-"kind": "person",
-"hint": "르네상스 판화",
-"sources": [
-"TASCHEN: Albrecht Dürer. The Complete Paintings"
-],
-"id": "s108"
-},
-{
-"name": "Andy Warhol",
-"kind": "person",
-"hint": "팝",
-"sources": [
-"TASCHEN: Andy Warhol. Love, Sex, and Desire"
-],
-"id": "s109"
-},
-{
-"name": "David Hockney",
-"kind": "person",
-"hint": "팝·디지털 드로잉",
-"sources": [
-"TASCHEN: David Hockney. 220 for 2020 / My Window",
-"TASCHEN: David Hockney. A Bigger Book"
-],
-"id": "s110"
-},
-{
-"name": "What Great Paintings Say",
-"kind": "topic",
-"hint": "명화 읽기",
-"sources": [
-"TASCHEN: What Great Paintings Say"
-],
-"id": "s111"
-},
-{
-"name": "Art for All. Impressionists / Art History",
-"kind": "topic",
-"hint": "인상주의·미술사",
-"sources": [
-"TASCHEN: Art for All. Impressionists / Art History"
-],
-"id": "s112"
-},
-{
-"name": "Georg Baselitz",
-"kind": "person",
-"hint": "신표현주의",
-"sources": [
-"TASCHEN: Georg Baselitz"
-],
-"id": "s113"
-},
-{
-"name": "HR Giger",
-"kind": "person",
-"hint": "판타지·SF",
-"sources": [
-"TASCHEN: HR Giger"
-],
-"id": "s114"
-},
-{
-"name": "Murals of Tibet",
-"kind": "topic",
-"hint": "티베트 벽화 (동양)",
-"sources": [
-"TASCHEN: Murals of Tibet"
-],
-"id": "s115"
-},
-{
-"name": "Christo and Jeanne-Claude",
-"kind": "person",
-"hint": "대지·설치 미술",
-"sources": [
-"TASCHEN: Christo and Jeanne-Claude. L'Arc de Triomphe, Wrapped / The Gates"
-],
-"id": "s116"
-},
-{
-"name": "Ai Weiwei",
-"kind": "person",
-"hint": "현대 미술 (동양)",
-"sources": [
-"TASCHEN: Ai Weiwei. The Silk Scarf"
-],
-"id": "s117"
-},
-{
-"name": "Neo Rauch",
-"kind": "person",
-"hint": "현대 회화",
-"sources": [
-"TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
-],
-"id": "s118"
-},
-{
-"name": "Albert Oehlen",
-"kind": "person",
-"hint": "현대 회화",
-"sources": [
-"TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
-],
-"id": "s119"
-},
-{
-"name": "Glenn Brown",
-"kind": "person",
-"hint": "현대 회화",
-"sources": [
-"TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
-],
-"id": "s120"
-},
-{
-"name": "Beatriz Milhazes",
-"kind": "person",
-"hint": "현대 회화",
-"sources": [
-"TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
-],
-"id": "s121"
-},
-{
-"name": "On NFTs",
-"kind": "topic",
-"hint": "디지털 아트",
-"sources": [
-"TASCHEN: On NFTs"
-],
-"id": "s122"
-},
-{
-"name": "Muybridge",
-"kind": "person",
-"hint": "초기 사진 (움직임)",
-"sources": [
-"TASCHEN: Muybridge. The Human and Animal Locomotion Photographs"
-],
-"id": "s123"
-},
-{
-"name": "America 1900 / The Alps 1900. A Portrait in Color",
-"kind": "topic",
-"hint": "포토크롬 (초기 컬러)",
-"sources": [
-"TASCHEN: America 1900 / The Alps 1900. A Portrait in Color"
-],
-"id": "s124"
-},
-{
-"name": "Edward S. Curtis",
-"kind": "person",
-"hint": "다큐멘터리 사진",
-"sources": [
-"TASCHEN: Edward S. Curtis. The North American Indian"
-],
-"id": "s125"
-},
-{
-"name": "Helmut Newton",
-"kind": "person",
-"hint": "패션 사진",
-"sources": [
-"TASCHEN: Helmut Newton"
-],
-"id": "s126"
-},
-{
-"name": "Peter Lindbergh",
-"kind": "person",
-"hint": "패션 사진",
-"sources": [
-"TASCHEN: Peter Lindbergh. On Fashion Photography"
-],
-"id": "s127"
-},
-{
-"name": "Annie Leibovitz",
-"kind": "person",
-"hint": "인물 사진",
-"sources": [
-"TASCHEN: Annie Leibovitz"
-],
-"id": "s128"
-},
-{
-"name": "Sebastião Salgado",
-"kind": "person",
-"hint": "다큐멘터리 사진",
-"sources": [
-"TASCHEN: Sebastião Salgado. Amazônia"
-],
-"id": "s129"
-},
-{
-"name": "National Geographic. Around the World in 125 Years",
-"kind": "topic",
-"hint": "다큐멘터리 사진",
-"sources": [
-"TASCHEN: National Geographic. Around the World in 125 Years"
-],
-"id": "s130"
-},
-{
-"name": "Massimo Listri",
-"kind": "person",
-"hint": "공간 사진",
-"sources": [
-"TASCHEN: Massimo Listri. The World's Most Beautiful Libraries"
-],
-"id": "s131"
-},
-{
-"name": "Expanding Universe. The Hubble Space Telescope",
-"kind": "topic",
-"hint": "과학 이미지",
-"sources": [
-"TASCHEN: Expanding Universe. The Hubble Space Telescope"
-],
-"id": "s132"
-},
-{
-"name": "Portrait of a City",
-"kind": "topic",
-"hint": "도시 사진",
-"sources": [
-"TASCHEN: Portrait of a City (Paris·London·New York·Berlin·Rome 등)"
-],
-"id": "s133"
-},
-{
-"name": "Film Posters of the Russian Avant-Garde",
-"kind": "topic",
-"hint": "구성주의",
-"sources": [
-"TASCHEN: Film Posters of the Russian Avant-Garde"
-],
-"id": "s134"
-},
-{
-"name": "100 Movies of the 1920s ~ 2010s",
-"kind": "topic",
-"hint": "영화사 (시대별 미장센)",
-"sources": [
-"TASCHEN: 100 Movies of the 1920s ~ 2010s"
-],
-"id": "s135"
-},
-{
-"name": "The Making of Stanley Kubrick's '2001: A Space Odyssey'",
-"kind": "person",
-"hint": "스페이스 에이지",
-"sources": [
-"TASCHEN: The Making of Stanley Kubrick's '2001: A Space Odyssey'"
-],
-"id": "s136"
-},
-{
-"name": "The Walt Disney Film Archives. The Animated Movies 1921–1968",
-"kind": "topic",
-"hint": "애니메이션 일러스트",
-"sources": [
-"TASCHEN: The Walt Disney Film Archives. The Animated Movies 1921–1968"
-],
-"id": "s137"
-},
-{
-"name": "Film Noir",
-"kind": "topic",
-"hint": "영화 장르 미학",
-"sources": [
-"TASCHEN: Film Noir"
-],
-"id": "s138"
-},
-{
-"name": "The Star Wars Archives",
-"kind": "topic",
-"hint": "SF 프로덕션 디자인",
-"sources": [
-"TASCHEN: The Star Wars Archives"
-],
-"id": "s139"
-},
-{
-"name": "All-American Ads of the 70s / 80s / 90s / 2000s",
-"kind": "topic",
-"hint": "광고 그래픽 (팝·레트로)",
-"sources": [
-"TASCHEN: All-American Ads of the 70s / 80s / 90s / 2000s"
-],
-"id": "s140"
-},
-{
-"name": "The Art of Pin-up",
-"kind": "topic",
-"hint": "일러스트 (미드센추리)",
-"sources": [
-"TASCHEN: The Art of Pin-up"
-],
-"id": "s141"
-},
-{
-"name": "TATTOO. Henk Schiffmacher's Private Collection / 1000 Tattoos",
-"kind": "topic",
-"hint": "타투 그래픽",
-"sources": [
-"TASCHEN: TATTOO. Henk Schiffmacher's Private Collection / 1000 Tattoos"
-],
-"id": "s142"
-},
-{
-"name": "Jamie Hewlett",
-"kind": "person",
-"hint": "팝 일러스트",
-"sources": [
-"TASCHEN: Jamie Hewlett"
-],
-"id": "s143"
-},
-{
-"name": "Masterpieces of Fantasy Art",
-"kind": "topic",
-"hint": "판타지 일러스트",
-"sources": [
-"TASCHEN: Masterpieces of Fantasy Art"
-],
-"id": "s144"
-},
-{
-"name": "Issey Miyake",
-"kind": "person",
-"hint": "패션 (일본·소재 기술)",
-"sources": [
-"TASCHEN: Issey Miyake"
-],
-"id": "s145"
-},
-{
-"name": "Shoes A-Z. The Collection of The Museum at FIT",
-"kind": "topic",
-"hint": "패션 (신발)",
-"sources": [
-"TASCHEN: Shoes A-Z. The Collection of The Museum at FIT"
-],
-"id": "s146"
-},
-{
-"name": "Ultimate Collector Watches",
-"kind": "topic",
-"hint": "제품 (시계)",
-"sources": [
-"TASCHEN: Ultimate Collector Watches"
-],
-"id": "s147"
-},
-{
-"name": "Menu Design in America",
-"kind": "topic",
-"hint": "그래픽 (메뉴)",
-"sources": [
-"TASCHEN: Menu Design in America"
-],
-"id": "s148"
-},
-{
-"name": "Food & Drink Infographics",
-"kind": "topic",
-"hint": "인포그래픽",
-"sources": [
-"TASCHEN: Food & Drink Infographics"
-],
-"id": "s149"
-},
-{
-"name": "Living in Asia / Provence / Tuscany / Mexico / Morocco / Bali",
-"kind": "topic",
-"hint": "주거 공간 스타일",
-"sources": [
-"TASCHEN: Living in Asia / Provence / Tuscany / Mexico / Morocco / Bali"
-],
-"id": "s150"
-},
-{
-"name": "Interiors Now!",
-"kind": "topic",
-"hint": "현대 인테리어",
-"sources": [
-"TASCHEN: Interiors Now!"
-],
-"id": "s151"
-},
-{
-"name": "Great Escapes. The Hotel Book",
-"kind": "topic",
-"hint": "호텔 공간",
-"sources": [
-"TASCHEN: Great Escapes. The Hotel Book (여러 권)"
-],
-"id": "s152"
-},
-{
-"name": "미술공예운동",
-"kind": "movement",
-"hint": "1. 근대 디자인의 태동 (1850–1914) 1850–1914 영국; 대표: 윌리엄 모리스, 존 러스킨, C.R. 애슈비",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s153"
-},
-{
-"name": "탐미주의(미학운동)",
-"kind": "movement",
-"hint": "1. 근대 디자인의 태동 (1850–1914) 1870–1900 영국·미국; 대표: E.W. 고드윈, 휘슬러, 허터 브라더스",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s154"
-},
-{
-"name": "아르누보",
-"kind": "movement",
-"hint": "1. 근대 디자인의 태동 (1850–1914) 1890–1910 프랑스·벨기에; 대표: 빅토르 오르타, 엑토르 기마르, 알폰스 무하, 에밀 갈레",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s155"
-},
-{
-"name": "글래스고 파",
-"kind": "movement",
-"hint": "1. 근대 디자인의 태동 (1850–1914) 1890–1910 스코틀랜드; 대표: 찰스 레니 매킨토시, 맥도널드 자매",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s156"
-},
-{
-"name": "빈 분리파·빈 공방",
-"kind": "movement",
-"hint": "1. 근대 디자인의 태동 (1850–1914) 1897–1932 오스트리아; 대표: 요제프 호프만, 콜로만 모저, 구스타프 클림트, 오토 바그너",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s157"
-},
-{
-"name": "유겐트슈틸",
-"kind": "movement",
-"hint": "1. 근대 디자인의 태동 (1850–1914) 1896–1914 독일; 대표: 리하르트 리머슈미트, 앙리 반 데 벨데, 초기 페터 베렌스",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s158"
-},
-{
-"name": "독일공작연맹",
-"kind": "movement",
-"hint": "1. 근대 디자인의 태동 (1850–1914) 1907–1934 독일; 대표: 헤르만 무테지우스, 페터 베렌스(AEG)",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s159"
-},
-{
-"name": "입체주의",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1907–1920s 프랑스; 대표: 피카소, 브라크, 체코 큐비즘 건축가",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s160"
-},
-{
-"name": "표현주의",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1905–1925 독일; 대표: 청기사파, 다리파, 에리히 멘델존",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s161"
-},
-{
-"name": "미래주의",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1909–1944 이탈리아; 대표: 마리네티, 보초니, 데페로",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s162"
-},
-{
-"name": "다다",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1916–1924 스위스·독일; 대표: 한나 회흐, 쿠르트 슈비터스, 뒤샹",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s163"
-},
-{
-"name": "구성주의",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1917–1935 러시아; 대표: 로드첸코, 리시츠키, 타틀린, 말레비치(절대주의)",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s164"
-},
-{
-"name": "데 스테일",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1917–1931 네덜란드; 대표: 몬드리안, 리트벨트, 반 두스뷔르흐",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s165"
-},
-{
-"name": "바우하우스",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1919–1933 독일; 대표: 그로피우스, 미스, 브로이어, 모호이너지, 브란트",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s166"
-},
-{
-"name": "아르데코",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1920–1940 프랑스·미국; 대표: 카상드르, 륄만, 르네 랄리크",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s167"
-},
-{
-"name": "국제주의 양식(모던 무브먼트)",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1920s–1960s 유럽·미국; 대표: 르 코르뷔지에, 미스 반 데어 로에, 아일린 그레이",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s168"
-},
-{
-"name": "초현실주의",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1924–1940s 프랑스; 대표: 달리, 마그리트, 엘사 스키아파렐리",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s169"
-},
-{
-"name": "유선형",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1930–1950 미국; 대표: 레이먼드 로위, 노먼 벨 게디스, 헨리 드레이퍼스",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s170"
-},
-{
-"name": "유기적 디자인",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1930s–1960 핀란드·미국; 대표: 알바 알토, 에로 사리넨, 이사무 노구치",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s171"
-},
-{
-"name": "스칸디나비아 디자인",
-"kind": "movement",
-"hint": "2. 모더니즘과 아방가르드 (1900–1945) 1930s– 북유럽; 대표: 아르네 야콥센, 한스 베그너, 폴 헤닝센",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s172"
-},
-{
-"name": "미드센추리 모던(컨템퍼러리 스타일)",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1945–1965 미국·영국; 대표: 찰스·레이 임스, 조지 넬슨, 루신 데이",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s173"
-},
-{
-"name": "스위스 국제 타이포 양식",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1950–1970 스위스; 대표: 요제프 뮐러브로크만, 아르민 호프만, 에밀 루더",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s174"
-},
-{
-"name": "울름 조형대학·굿 디자인",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1953–1968 독일; 대표: 디터 람스(브라운), 한스 구겔로트, 오틀 아이허",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s175"
-},
-{
-"name": "이탈리아 디자인(벨 디자인)",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1950–1970 이탈리아; 대표: 지오 폰티, 카스틸리오니 형제, 마르코 자누소",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s176"
-},
-{
-"name": "팝",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1958–1972 영국·미국; 대표: 앤디 워홀, 피터 블레이크, 피터 머독",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s177"
-},
-{
-"name": "옵아트",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1960s 유럽; 대표: 브리짓 라일리, 빅토르 바자렐리",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s178"
-},
-{
-"name": "스페이스 에이지",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1960–1969 유럽; 대표: 에로 아르니오, 베르너 판톤, 피에르 카르댕",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s179"
-},
-{
-"name": "사이키델리아",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1965–1972 미국·영국; 대표: 웨스 윌슨, 빅터 모스코소",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s180"
-},
-{
-"name": "안티 디자인·래디컬 디자인",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1966–1978 이탈리아; 대표: 아키줌, 슈퍼스튜디오, 가에타노 페셰",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s181"
-},
-{
-"name": "브루탈리즘",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1950s–1970s 영국·유럽; 대표: 앨리슨·피터 스미슨, 르 코르뷔지에 후기",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s182"
-},
-{
-"name": "미니멀리즘",
-"kind": "movement",
-"hint": "3. 전후 디자인과 대중문화 (1945–1975) 1960s– 미국·일본; 대표: 도널드 저드, 존 포슨, 무인양품",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s183"
-},
-{
-"name": "하이테크",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1970s–1980s 영국·프랑스; 대표: 리처드 로저스, 노먼 포스터, 렌초 피아노",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s184"
-},
-{
-"name": "펑크",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1976–1980s 영국; 대표: 제이미 리드, 비비안 웨스트우드",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s185"
-},
-{
-"name": "포스트모더니즘",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1978–1990s 미국·이탈리아; 대표: 로버트 벤투리, 마이클 그레이브스, 알레산드로 멘디니",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s186"
-},
-{
-"name": "멤피스",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1981–1988 이탈리아; 대표: 에토레 소트사스, 미켈레 데 루키, 나탈리 뒤 파스키에",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s187"
-},
-{
-"name": "뉴웨이브 타이포그래피",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1970s–1980s 스위스·미국; 대표: 볼프강 바인가르트, 에이프릴 그라이먼",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s188"
-},
-{
-"name": "해체주의",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1988– 미국·유럽; 대표: 프랭크 게리, 자하 하디드, 데이비드 카슨(그래픽)",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s189"
-},
-{
-"name": "레트로·복고",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1980s– 전 세계; 대표: 레트로 인용 디자인 전반",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s190"
-},
-{
-"name": "에코·지속가능 디자인",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1990s– 유럽; 대표: 빅터 파파넥(사상), 드로흐 디자인",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s191"
-},
-{
-"name": "디지털·블롭 디자인",
-"kind": "movement",
-"hint": "4. 모던 이후 (1975–2000s) 1990s– 전 세계; 대표: 카림 라시드, 마크 뉴슨, 조너선 아이브(iMac)",
-"sources": [
-"서양 디자인사 40"
-],
-"id": "s192"
-},
-{
-"name": "알폰스 무하",
-"kind": "person",
-"hint": "Alphonse Mucha 아르누보",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s193"
-},
-{
-"name": "툴루즈-로트레크",
-"kind": "person",
-"hint": "Henri de Toulouse-Lautrec 후기인상주의·포스터",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s194"
-},
-{
-"name": "오뱅",
-"kind": "person",
-"hint": "Aubin 계몽주의 백과전서 도판",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s195"
-},
-{
-"name": "마스터 P.R.K",
-"kind": "person",
-"hint": "Master P.R.K 매너리즘 장신구 도안",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s196"
-},
-{
-"name": "샤를 몽블롱",
-"kind": "person",
-"hint": "Charles Monblond 모노그램 디자인",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s197"
-},
-{
-"name": "마크스 접이식 의자 회사",
-"kind": "person",
-"hint": "Marks Adjustable Folding Chair Co. 산업 디자인 초기",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s198"
-},
-{
-"name": "허터 브라더스",
-"kind": "person",
-"hint": "Herter Brothers 미학운동(에스테틱 무브먼트)",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s199"
-},
-{
-"name": "나르시사 손",
-"kind": "person",
-"hint": "Narcissa Thorne 미니어처 시대 공간",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s200"
-},
-{
-"name": "트란퀼로 오르시",
-"kind": "person",
-"hint": "Tranquillo Orsi 신고전주의 무대 디자인",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s201"
-},
-{
-"name": "대니얼 버넘",
-"kind": "person",
-"hint": "Daniel H. Burnham 시카고파·도시계획",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s202"
-},
-{
-"name": "버넘 앤드 루트",
-"kind": "person",
-"hint": "Burnham and Root 시카고파 건축",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s203"
-},
-{
-"name": "월터 셜로",
-"kind": "person",
-"hint": "Walter Shirlaw 뮌헨파 사실주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s204"
-},
-{
-"name": "데이비드 달호프 닐",
-"kind": "person",
-"hint": "David Dalhoff Neal 뮌헨파 아카데미즘",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s205"
-},
-{
-"name": "존 화이트 알렉산더",
-"kind": "person",
-"hint": "John White Alexander 토널리즘·아르누보 회화",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s206"
-},
-{
-"name": "재스퍼 크롭시",
-"kind": "person",
-"hint": "Jasper Francis Cropsey 허드슨 리버 화파",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s207"
-},
-{
-"name": "조지 이네스",
-"kind": "person",
-"hint": "George Inness 토널리즘",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s208"
-},
-{
-"name": "조지 히치콕",
-"kind": "person",
-"hint": "George Hitchcock 외광파 사실주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s209"
-},
-{
-"name": "니콜라우스 하이델로프",
-"kind": "person",
-"hint": "Nicolaus Heideloff 패션 플레이트",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s210"
-},
-{
-"name": "보카치오 삽화의 마스터",
-"kind": "person",
-"hint": "Master of the Boccaccio Illustrations 초기 목판 삽화",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s211"
-},
-{
-"name": "프랑수아 외젠 루소",
-"kind": "person",
-"hint": "François-Eugène Rousseau 자포니즘 유리공예",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s212"
-},
-{
-"name": "조르주 쇠라",
-"kind": "person",
-"hint": "Georges Seurat 신인상주의(점묘법)",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s213"
-},
-{
-"name": "클로드 모네",
-"kind": "person",
-"hint": "Claude Monet 인상주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s214"
-},
-{
-"name": "귀스타브 카유보트",
-"kind": "person",
-"hint": "Gustave Caillebotte 인상주의(사실적 경향)",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s215"
-},
-{
-"name": "메리 커샛",
-"kind": "person",
-"hint": "Mary Cassatt 인상주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s216"
-},
-{
-"name": "요하네스 페르메이르",
-"kind": "person",
-"hint": "Johannes Vermeer 네덜란드 황금시대",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s217"
-},
-{
-"name": "자크-루이 다비드",
-"kind": "person",
-"hint": "Jacques-Louis David 신고전주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s218"
-},
-{
-"name": "엘 그레코",
-"kind": "person",
-"hint": "El Greco 매너리즘",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s219"
-},
-{
-"name": "구스타프 클림트",
-"kind": "person",
-"hint": "Gustav Klimt 빈 분리파",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s220"
-},
-{
-"name": "존 싱어 사전트",
-"kind": "person",
-"hint": "John Singer Sargent 사실주의 초상화",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s221"
-},
-{
-"name": "윌리엄 터너",
-"kind": "person",
-"hint": "J. M. W. Turner 낭만주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s222"
-},
-{
-"name": "에드바르 뭉크",
-"kind": "person",
-"hint": "Edvard Munch 표현주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s223"
-},
-{
-"name": "프란츠 마르크",
-"kind": "person",
-"hint": "Franz Marc 표현주의(청기사파)",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s224"
-},
-{
-"name": "움베르토 보초니",
-"kind": "person",
-"hint": "Umberto Boccioni 미래주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s225"
-},
-{
-"name": "마스든 하틀리",
-"kind": "person",
-"hint": "Marsden Hartley 미국 모더니즘·표현주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s226"
-},
-{
-"name": "아메데오 모딜리아니",
-"kind": "person",
-"hint": "Amedeo Modigliani 에콜 드 파리",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s227"
-},
-{
-"name": "앙리 루소",
-"kind": "person",
-"hint": "Henri Rousseau 소박파(나이브 아트)",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s228"
-},
-{
-"name": "오딜롱 르동",
-"kind": "person",
-"hint": "Odilon Redon 상징주의",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s229"
-},
-{
-"name": "도리이 기요마스 2세",
-"kind": "person",
-"hint": "Torii Kiyomasu II 우키요에(도리이파)",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s230"
-},
-{
-"name": "고바야시 기요치카",
-"kind": "person",
-"hint": "Kobayashi Kiyochika 메이지 목판화·풍자화",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s231"
-},
-{
-"name": "김응원",
-"kind": "person",
-"hint": "Kim Eung-won 문인화(묵란)",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s232"
-},
-{
-"name": "정선",
-"kind": "person",
-"hint": "Jeong Seon 진경산수화",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s233"
-},
-{
-"name": "장승업",
-"kind": "person",
-"hint": "Jang Seung-eop 조선 말기 화원 화풍",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s234"
-},
-{
-"name": "정홍래",
-"kind": "person",
-"hint": "Jeong Hong-rae 조선 후기 영모화",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s235"
-},
-{
-"name": "신학권",
-"kind": "person",
-"hint": "Sin Hak-gwon 조선 후기 실경산수",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s236"
-},
-{
-"name": "사모제",
-"kind": "person",
-"hint": "Sa Mo-je 조선 후기 산수화",
-"sources": [
-"우리 DB 작가"
-],
-"id": "s237"
-}
+ {
+  "name": "Bauhaus",
+  "kind": "topic",
+  "hint": "바우하우스",
+  "sources": [
+   "TASCHEN: Bauhaus"
+  ],
+  "id": "s001"
+ },
+ {
+  "name": "Pop Art",
+  "kind": "topic",
+  "hint": "팝",
+  "sources": [
+   "TASCHEN: Pop Art"
+  ],
+  "id": "s002"
+ },
+ {
+  "name": "Cubism",
+  "kind": "topic",
+  "hint": "입체주의",
+  "sources": [
+   "TASCHEN: Cubism"
+  ],
+  "id": "s003"
+ },
+ {
+  "name": "Expressionism",
+  "kind": "topic",
+  "hint": "표현주의",
+  "sources": [
+   "TASCHEN: Expressionism"
+  ],
+  "id": "s004"
+ },
+ {
+  "name": "Abstract Expressionism",
+  "kind": "topic",
+  "hint": "추상표현주의 (40 틀 밖)",
+  "sources": [
+   "TASCHEN: Abstract Expressionism"
+  ],
+  "id": "s005"
+ },
+ {
+  "name": "Abstract Art",
+  "kind": "topic",
+  "hint": "추상미술 전반",
+  "sources": [
+   "TASCHEN: Abstract Art"
+  ],
+  "id": "s006"
+ },
+ {
+  "name": "Impressionism",
+  "kind": "topic",
+  "hint": "인상주의 (40 틀 이전)",
+  "sources": [
+   "TASCHEN: Impressionism"
+  ],
+  "id": "s007"
+ },
+ {
+  "name": "Japanese Woodblock Prints",
+  "kind": "topic",
+  "hint": "일본 목판화 (동양)",
+  "sources": [
+   "TASCHEN: Japanese Woodblock Prints"
+  ],
+  "id": "s008"
+ },
+ {
+  "name": "1920s Paris",
+  "kind": "topic",
+  "hint": "아르데코·초현실주의",
+  "sources": [
+   "TASCHEN: 1920s Paris"
+  ],
+  "id": "s009"
+ },
+ {
+  "name": "1920s Berlin",
+  "kind": "topic",
+  "hint": "표현주의·다다·바우하우스",
+  "sources": [
+   "TASCHEN: 1920s Berlin"
+  ],
+  "id": "s010"
+ },
+ {
+  "name": "Case Study Houses",
+  "kind": "topic",
+  "hint": "미드센추리 모던",
+  "sources": [
+   "TASCHEN: Case Study Houses"
+  ],
+  "id": "s011"
+ },
+ {
+  "name": "Graphic Design. 1890–Today",
+  "kind": "topic",
+  "hint": "그래픽 디자인 통사",
+  "sources": [
+   "TASCHEN: Graphic Design. 1890–Today"
+  ],
+  "id": "s012"
+ },
+ {
+  "name": "Charles & Ray Eames",
+  "kind": "person",
+  "hint": "미드센추리 모던",
+  "sources": [
+   "TASCHEN: Eames"
+  ],
+  "id": "s013"
+ },
+ {
+  "name": "Marcel Breuer",
+  "kind": "person",
+  "hint": "바우하우스",
+  "sources": [
+   "TASCHEN: Breuer"
+  ],
+  "id": "s014"
+ },
+ {
+  "name": "Charles Rennie Mackintosh",
+  "kind": "person",
+  "hint": "글래스고 파",
+  "sources": [
+   "TASCHEN: Mackintosh"
+  ],
+  "id": "s015"
+ },
+ {
+  "name": "Gaudí",
+  "kind": "person",
+  "hint": "아르누보 (모데르니스모)",
+  "sources": [
+   "TASCHEN: Gaudí",
+   "TASCHEN: Gaudí. The Complete Works"
+  ],
+  "id": "s016"
+ },
+ {
+  "name": "Frank Lloyd Wright",
+  "kind": "person",
+  "hint": "유기적 디자인 | 유기적 디자인",
+  "sources": [
+   "TASCHEN: F.L. Wright",
+   "TASCHEN: Frank Lloyd Wright"
+  ],
+  "id": "s017"
+ },
+ {
+  "name": "Le Corbusier",
+  "kind": "person",
+  "hint": "국제주의 양식",
+  "sources": [
+   "TASCHEN: Le Corbusier"
+  ],
+  "id": "s018"
+ },
+ {
+  "name": "Mies van der Rohe",
+  "kind": "person",
+  "hint": "국제주의 양식",
+  "sources": [
+   "TASCHEN: Mies van der Rohe"
+  ],
+  "id": "s019"
+ },
+ {
+  "name": "Louis I. Kahn",
+  "kind": "person",
+  "hint": "브루탈리즘·모더니즘",
+  "sources": [
+   "TASCHEN: Louis I. Kahn"
+  ],
+  "id": "s020"
+ },
+ {
+  "name": "Zaha Hadid",
+  "kind": "person",
+  "hint": "해체주의",
+  "sources": [
+   "TASCHEN: Zaha Hadid"
+  ],
+  "id": "s021"
+ },
+ {
+  "name": "Calatrava",
+  "kind": "person",
+  "hint": "디지털·블롭 (구조 표현)",
+  "sources": [
+   "TASCHEN: Calatrava"
+  ],
+  "id": "s022"
+ },
+ {
+  "name": "Renzo Piano",
+  "kind": "person",
+  "hint": "하이테크",
+  "sources": [
+   "TASCHEN: Piano",
+   "TASCHEN: Piano. Complete Works 1966–Today"
+  ],
+  "id": "s023"
+ },
+ {
+  "name": "Tadao Ando",
+  "kind": "person",
+  "hint": "미니멀리즘",
+  "sources": [
+   "TASCHEN: Ando"
+  ],
+  "id": "s024"
+ },
+ {
+  "name": "Shigeru Ban",
+  "kind": "person",
+  "hint": "에코·지속가능",
+  "sources": [
+   "TASCHEN: Shigeru Ban",
+   "TASCHEN: Shigeru Ban. Complete Works 1985–Today"
+  ],
+  "id": "s025"
+ },
+ {
+  "name": "바실리 칸딘스키",
+  "kind": "person",
+  "hint": "표현주의·추상 | Wassily Kandinsky 추상표현·청기사파",
+  "sources": [
+   "TASCHEN: Kandinsky",
+   "우리 DB 작가"
+  ],
+  "id": "s026"
+ },
+ {
+  "name": "Klee",
+  "kind": "person",
+  "hint": "바우하우스·표현주의",
+  "sources": [
+   "TASCHEN: Klee"
+  ],
+  "id": "s027"
+ },
+ {
+  "name": "Malevich",
+  "kind": "person",
+  "hint": "구성주의 (절대주의)",
+  "sources": [
+   "TASCHEN: Malevich"
+  ],
+  "id": "s028"
+ },
+ {
+  "name": "앙리 마티스",
+  "kind": "person",
+  "hint": "야수파 | Henri Matisse 야수파",
+  "sources": [
+   "TASCHEN: Matisse",
+   "우리 DB 작가"
+  ],
+  "id": "s029"
+ },
+ {
+  "name": "폴 고갱",
+  "kind": "person",
+  "hint": "후기인상주의 | Paul Gauguin 종합주의·후기인상주의",
+  "sources": [
+   "TASCHEN: Gauguin",
+   "우리 DB 작가"
+  ],
+  "id": "s030"
+ },
+ {
+  "name": "에드가 드가",
+  "kind": "person",
+  "hint": "인상주의 | Edgar Degas 인상주의",
+  "sources": [
+   "TASCHEN: Degas",
+   "우리 DB 작가"
+  ],
+  "id": "s031"
+ },
+ {
+  "name": "Manet",
+  "kind": "person",
+  "hint": "인상주의",
+  "sources": [
+   "TASCHEN: Manet"
+  ],
+  "id": "s032"
+ },
+ {
+  "name": "Cézanne",
+  "kind": "person",
+  "hint": "후기인상주의 → 입체주의",
+  "sources": [
+   "TASCHEN: Cézanne"
+  ],
+  "id": "s033"
+ },
+ {
+  "name": "Hiroshige",
+  "kind": "person",
+  "hint": "일본 목판화 (동양)",
+  "sources": [
+   "TASCHEN: Hiroshige",
+   "TASCHEN: Hiroshige. One Hundred Famous Views of Edo"
+  ],
+  "id": "s034"
+ },
+ {
+  "name": "가쓰시카 호쿠사이",
+  "kind": "person",
+  "hint": "일본 목판화 (동양) | Katsushika Hokusai 우키요에",
+  "sources": [
+   "TASCHEN: Hokusai",
+   "TASCHEN: Hokusai. Thirty-six Views of Mount Fuji",
+   "우리 DB 작가"
+  ],
+  "id": "s035"
+ },
+ {
+  "name": "피터르 브뤼헐",
+  "kind": "person",
+  "hint": "르네상스 | Pieter Bruegel the Elder 북유럽 르네상스",
+  "sources": [
+   "TASCHEN: Bruegel",
+   "우리 DB 작가"
+  ],
+  "id": "s036"
+ },
+ {
+  "name": "Bosch",
+  "kind": "person",
+  "hint": "르네상스 | 르네상스",
+  "sources": [
+   "TASCHEN: Bosch",
+   "TASCHEN: Hieronymus Bosch. The Complete Works"
+  ],
+  "id": "s037"
+ },
+ {
+  "name": "Leonardo",
+  "kind": "person",
+  "hint": "르네상스",
+  "sources": [
+   "TASCHEN: Leonardo"
+  ],
+  "id": "s038"
+ },
+ {
+  "name": "Michelangelo",
+  "kind": "person",
+  "hint": "르네상스",
+  "sources": [
+   "TASCHEN: Michelangelo",
+   "TASCHEN: Michelangelo. The Complete Works"
+  ],
+  "id": "s039"
+ },
+ {
+  "name": "Caravaggio",
+  "kind": "person",
+  "hint": "바로크",
+  "sources": [
+   "TASCHEN: Caravaggio"
+  ],
+  "id": "s040"
+ },
+ {
+  "name": "Goya",
+  "kind": "person",
+  "hint": "낭만주의",
+  "sources": [
+   "TASCHEN: Goya",
+   "TASCHEN: Goya. The Complete Prints"
+  ],
+  "id": "s041"
+ },
+ {
+  "name": "Friedrich",
+  "kind": "person",
+  "hint": "낭만주의",
+  "sources": [
+   "TASCHEN: Friedrich"
+  ],
+  "id": "s042"
+ },
+ {
+  "name": "Ensor",
+  "kind": "person",
+  "hint": "표현주의",
+  "sources": [
+   "TASCHEN: Ensor"
+  ],
+  "id": "s043"
+ },
+ {
+  "name": "Magritte",
+  "kind": "person",
+  "hint": "초현실주의",
+  "sources": [
+   "TASCHEN: Magritte"
+  ],
+  "id": "s044"
+ },
+ {
+  "name": "Dalí",
+  "kind": "person",
+  "hint": "초현실주의",
+  "sources": [
+   "TASCHEN: Dalí"
+  ],
+  "id": "s045"
+ },
+ {
+  "name": "Miró",
+  "kind": "person",
+  "hint": "초현실주의",
+  "sources": [
+   "TASCHEN: Miró"
+  ],
+  "id": "s046"
+ },
+ {
+  "name": "Duchamp",
+  "kind": "person",
+  "hint": "다다",
+  "sources": [
+   "TASCHEN: Duchamp"
+  ],
+  "id": "s047"
+ },
+ {
+  "name": "Lichtenstein",
+  "kind": "person",
+  "hint": "팝",
+  "sources": [
+   "TASCHEN: Lichtenstein"
+  ],
+  "id": "s048"
+ },
+ {
+  "name": "Haring",
+  "kind": "person",
+  "hint": "팝·그래피티",
+  "sources": [
+   "TASCHEN: Haring"
+  ],
+  "id": "s049"
+ },
+ {
+  "name": "Basquiat",
+  "kind": "person",
+  "hint": "신표현주의·그래피티",
+  "sources": [
+   "TASCHEN: Basquiat"
+  ],
+  "id": "s050"
+ },
+ {
+  "name": "Hopper",
+  "kind": "person",
+  "hint": "미국 사실주의",
+  "sources": [
+   "TASCHEN: Hopper"
+  ],
+  "id": "s051"
+ },
+ {
+  "name": "O'Keeffe",
+  "kind": "person",
+  "hint": "미국 모더니즘",
+  "sources": [
+   "TASCHEN: O'Keeffe"
+  ],
+  "id": "s052"
+ },
+ {
+  "name": "Frida Kahlo",
+  "kind": "person",
+  "hint": "초현실주의 계열",
+  "sources": [
+   "TASCHEN: Frida Kahlo",
+   "TASCHEN: Frida Kahlo. The Complete Paintings"
+  ],
+  "id": "s053"
+ },
+ {
+  "name": "Hilma af Klint",
+  "kind": "person",
+  "hint": "추상 선구",
+  "sources": [
+   "TASCHEN: Hilma af Klint"
+  ],
+  "id": "s054"
+ },
+ {
+  "name": "Niki de Saint Phalle",
+  "kind": "person",
+  "hint": "누보 레알리슴",
+  "sources": [
+   "TASCHEN: Niki de Saint Phalle"
+  ],
+  "id": "s055"
+ },
+ {
+  "name": "Bacon",
+  "kind": "person",
+  "hint": "구상 회화",
+  "sources": [
+   "TASCHEN: Bacon"
+  ],
+  "id": "s056"
+ },
+ {
+  "name": "Lucian Freud",
+  "kind": "person",
+  "hint": "구상 회화",
+  "sources": [
+   "TASCHEN: Lucian Freud"
+  ],
+  "id": "s057"
+ },
+ {
+  "name": "Botero",
+  "kind": "person",
+  "hint": "라틴아메리카 구상",
+  "sources": [
+   "TASCHEN: Botero"
+  ],
+  "id": "s058"
+ },
+ {
+  "name": "Hundertwasser",
+  "kind": "person",
+  "hint": "유기적 디자인 (건축)",
+  "sources": [
+   "TASCHEN: Hundertwasser"
+  ],
+  "id": "s059"
+ },
+ {
+  "name": "JR",
+  "kind": "person",
+  "hint": "그래피티·스트리트 아트",
+  "sources": [
+   "TASCHEN: JR"
+  ],
+  "id": "s060"
+ },
+ {
+  "name": "Frank Frazetta",
+  "kind": "person",
+  "hint": "판타지 일러스트",
+  "sources": [
+   "TASCHEN: Frank Frazetta"
+  ],
+  "id": "s061"
+ },
+ {
+  "name": "Scandinavian Design",
+  "kind": "topic",
+  "hint": "스칸디나비아 디자인",
+  "sources": [
+   "TASCHEN: Scandinavian Design"
+  ],
+  "id": "s062"
+ },
+ {
+  "name": "Gio Ponti",
+  "kind": "person",
+  "hint": "이탈리아 디자인",
+  "sources": [
+   "TASCHEN: Gio Ponti"
+  ],
+  "id": "s063"
+ },
+ {
+  "name": "Neutra",
+  "kind": "person",
+  "hint": "미드센추리 모던",
+  "sources": [
+   "TASCHEN: Neutra"
+  ],
+  "id": "s064"
+ },
+ {
+  "name": "Julius Shulman",
+  "kind": "person",
+  "hint": "미드센추리 모던",
+  "sources": [
+   "TASCHEN: Julius Shulman. Modernism Rediscovered"
+  ],
+  "id": "s065"
+ },
+ {
+  "name": "Arts & Architecture 1950–1954 / 1955–1959",
+  "kind": "topic",
+  "hint": "미드센추리 모던",
+  "sources": [
+   "TASCHEN: Arts & Architecture 1950–1954 / 1955–1959"
+  ],
+  "id": "s066"
+ },
+ {
+  "name": "California Crazy. American Pop Architecture",
+  "kind": "topic",
+  "hint": "팝",
+  "sources": [
+   "TASCHEN: California Crazy. American Pop Architecture"
+  ],
+  "id": "s067"
+ },
+ {
+  "name": "Norman Foster",
+  "kind": "person",
+  "hint": "하이테크",
+  "sources": [
+   "TASCHEN: Norman Foster. Works / Networks"
+  ],
+  "id": "s068"
+ },
+ {
+  "name": "Ando",
+  "kind": "person",
+  "hint": "미니멀리즘",
+  "sources": [
+   "TASCHEN: Tadao Ando. Sketches, Drawings, and Architecture"
+  ],
+  "id": "s069"
+ },
+ {
+  "name": "Francis Kéré",
+  "kind": "person",
+  "hint": "에코·지속가능",
+  "sources": [
+   "TASCHEN: Francis Kéré. Building Stories"
+  ],
+  "id": "s070"
+ },
+ {
+  "name": "Julia Watson. Lo—TEK",
+  "kind": "topic",
+  "hint": "에코·지속가능 (토착 기술)",
+  "sources": [
+   "TASCHEN: Julia Watson. Lo—TEK"
+  ],
+  "id": "s071"
+ },
+ {
+  "name": "Jean Pistre. Tracing the Roots of Architecture",
+  "kind": "topic",
+  "hint": "전통 건축 (세계)",
+  "sources": [
+   "TASCHEN: Jean Pistre. Tracing the Roots of Architecture"
+  ],
+  "id": "s072"
+ },
+ {
+  "name": "Fujimoto",
+  "kind": "person",
+  "hint": "현대 건축",
+  "sources": [
+   "TASCHEN: Fujimoto. Complete Works 1994–Today"
+  ],
+  "id": "s073"
+ },
+ {
+  "name": "Prefab Houses",
+  "kind": "topic",
+  "hint": "산업화 주택",
+  "sources": [
+   "TASCHEN: Prefab Houses"
+  ],
+  "id": "s074"
+ },
+ {
+  "name": "Homes For Our Time",
+  "kind": "topic",
+  "hint": "현대 주택",
+  "sources": [
+   "TASCHEN: Homes For Our Time"
+  ],
+  "id": "s075"
+ },
+ {
+  "name": "Contemporary Brick Buildings",
+  "kind": "topic",
+  "hint": "재료 (벽돌)",
+  "sources": [
+   "TASCHEN: Contemporary Brick Buildings"
+  ],
+  "id": "s076"
+ },
+ {
+  "name": "Marc Newson",
+  "kind": "person",
+  "hint": "디지털·블롭 디자인",
+  "sources": [
+   "TASCHEN: Marc Newson. Works 84-24"
+  ],
+  "id": "s077"
+ },
+ {
+  "name": "Frédéric Chaubin. Stone Age",
+  "kind": "topic",
+  "hint": "브루탈리즘 (소련 건축)",
+  "sources": [
+   "TASCHEN: Frédéric Chaubin. Stone Age"
+  ],
+  "id": "s078"
+ },
+ {
+  "name": "Das DDR-Handbuch. The East German Handbook",
+  "kind": "topic",
+  "hint": "동독 생활 디자인",
+  "sources": [
+   "TASCHEN: Das DDR-Handbuch. The East German Handbook"
+  ],
+  "id": "s079"
+ },
+ {
+  "name": "Entryways of Milan",
+  "kind": "topic",
+  "hint": "이탈리아 디자인 (공간)",
+  "sources": [
+   "TASCHEN: Entryways of Milan"
+  ],
+  "id": "s080"
+ },
+ {
+  "name": "Living in Japan",
+  "kind": "topic",
+  "hint": "동양 (일본 공간)",
+  "sources": [
+   "TASCHEN: Living in Japan"
+  ],
+  "id": "s081"
+ },
+ {
+  "name": "The History of Graphic Design Vol. 1",
+  "kind": "topic",
+  "hint": "그래픽 디자인 통사",
+  "sources": [
+   "TASCHEN: The History of Graphic Design Vol. 1 (1890–1959) / Vol. 2 (1960–Today)"
+  ],
+  "id": "s082"
+ },
+ {
+  "name": "Logo Modernism",
+  "kind": "topic",
+  "hint": "스위스 국제 타이포·로고",
+  "sources": [
+   "TASCHEN: Logo Modernism"
+  ],
+  "id": "s083"
+ },
+ {
+  "name": "Logo Beginnings",
+  "kind": "topic",
+  "hint": "로고의 기원",
+  "sources": [
+   "TASCHEN: Logo Beginnings"
+  ],
+  "id": "s084"
+ },
+ {
+  "name": "Logo Design",
+  "kind": "topic",
+  "hint": "로고",
+  "sources": [
+   "TASCHEN: Logo Design"
+  ],
+  "id": "s085"
+ },
+ {
+  "name": "The Elements of Brand Design",
+  "kind": "topic",
+  "hint": "브랜드 디자인",
+  "sources": [
+   "TASCHEN: The Elements of Brand Design"
+  ],
+  "id": "s086"
+ },
+ {
+  "name": "Information Graphics",
+  "kind": "topic",
+  "hint": "인포그래픽",
+  "sources": [
+   "TASCHEN: Information Graphics"
+  ],
+  "id": "s087"
+ },
+ {
+  "name": "The Package Design Book",
+  "kind": "topic",
+  "hint": "패키지",
+  "sources": [
+   "TASCHEN: The Package Design Book"
+  ],
+  "id": "s088"
+ },
+ {
+  "name": "History of Press Graphics 1819–1921",
+  "kind": "topic",
+  "hint": "신문·잡지 그래픽",
+  "sources": [
+   "TASCHEN: History of Press Graphics 1819–1921"
+  ],
+  "id": "s089"
+ },
+ {
+  "name": "Yang Liu",
+  "kind": "person",
+  "hint": "픽토그램·비교 그래픽",
+  "sources": [
+   "TASCHEN: Yang Liu. East meets West / Man meets Woman / Today meets Yesterday"
+  ],
+  "id": "s090"
+ },
+ {
+  "name": "Decorative Art 50s / 60s / 70s",
+  "kind": "topic",
+  "hint": "미드센추리·스페이스 에이지·안티 디자인",
+  "sources": [
+   "TASCHEN: Decorative Art 50s / 60s / 70s"
+  ],
+  "id": "s091"
+ },
+ {
+  "name": "domus 1928–1939 ~ 1960s",
+  "kind": "topic",
+  "hint": "이탈리아 디자인",
+  "sources": [
+   "TASCHEN: domus 1928–1939 ~ 1960s"
+  ],
+  "id": "s092"
+ },
+ {
+  "name": "The World of Ornament",
+  "kind": "topic",
+  "hint": "장식 문양 (미술공예운동·아르누보의 원천)",
+  "sources": [
+   "TASCHEN: The World of Ornament"
+  ],
+  "id": "s093"
+ },
+ {
+  "name": "Redouté. The Book of Flowers",
+  "kind": "topic",
+  "hint": "식물 도판",
+  "sources": [
+   "TASCHEN: Redouté. The Book of Flowers"
+  ],
+  "id": "s094"
+ },
+ {
+  "name": "Joan Blaeu. Atlas Maior of 1665",
+  "kind": "topic",
+  "hint": "지도 그래픽",
+  "sources": [
+   "TASCHEN: Joan Blaeu. Atlas Maior of 1665"
+  ],
+  "id": "s095"
+ },
+ {
+  "name": "The Book of Miracles",
+  "kind": "topic",
+  "hint": "르네상스 삽화",
+  "sources": [
+   "TASCHEN: The Book of Miracles"
+  ],
+  "id": "s096"
+ },
+ {
+  "name": "Kay Nielsen",
+  "kind": "person",
+  "hint": "아르누보·아르데코 일러스트",
+  "sources": [
+   "TASCHEN: Kay Nielsen. East of the Sun and West of the Moon"
+  ],
+  "id": "s097"
+ },
+ {
+  "name": "The Eiffel Tower",
+  "kind": "topic",
+  "hint": "철 구조 (19세기)",
+  "sources": [
+   "TASCHEN: The Eiffel Tower"
+  ],
+  "id": "s098"
+ },
+ {
+  "name": "Merian",
+  "kind": "person",
+  "hint": "자연 과학 도판",
+  "sources": [
+   "TASCHEN: Merian"
+  ],
+  "id": "s099"
+ },
+ {
+  "name": "The Art and Science of Ernst Haeckel",
+  "kind": "topic",
+  "hint": "자연 형태 (아르누보의 원천)",
+  "sources": [
+   "TASCHEN: The Art and Science of Ernst Haeckel"
+  ],
+  "id": "s100"
+ },
+ {
+  "name": "The Book of Colour Concepts",
+  "kind": "topic",
+  "hint": "색채 이론",
+  "sources": [
+   "TASCHEN: The Book of Colour Concepts"
+  ],
+  "id": "s101"
+ },
+ {
+  "name": "Anna Atkins",
+  "kind": "person",
+  "hint": "초기 사진",
+  "sources": [
+   "TASCHEN: Anna Atkins. Cyanotypes",
+   "TASCHEN: Anna Atkins. Cyanotypes"
+  ],
+  "id": "s102"
+ },
+ {
+  "name": "Jan Christiaan Sepp. The Book of Marble",
+  "kind": "topic",
+  "hint": "재료·패턴 (대리석)",
+  "sources": [
+   "TASCHEN: Jan Christiaan Sepp. The Book of Marble"
+  ],
+  "id": "s103"
+ },
+ {
+  "name": "The Book of Printed Fabrics",
+  "kind": "topic",
+  "hint": "텍스타일 패턴",
+  "sources": [
+   "TASCHEN: The Book of Printed Fabrics"
+  ],
+  "id": "s104"
+ },
+ {
+  "name": "Basilius Besler. The Garden at Eichstätt",
+  "kind": "topic",
+  "hint": "식물 도판",
+  "sources": [
+   "TASCHEN: Basilius Besler. The Garden at Eichstätt"
+  ],
+  "id": "s105"
+ },
+ {
+  "name": "빈센트 반 고흐",
+  "kind": "person",
+  "hint": "후기인상주의 | Vincent van Gogh 후기인상주의",
+  "sources": [
+   "TASCHEN: Van Gogh. The Complete Paintings",
+   "우리 DB 작가"
+  ],
+  "id": "s106"
+ },
+ {
+  "name": "렘브란트",
+  "kind": "person",
+  "hint": "바로크 | Rembrandt van Rijn 바로크",
+  "sources": [
+   "TASCHEN: Rembrandt. The Complete Paintings",
+   "우리 DB 작가"
+  ],
+  "id": "s107"
+ },
+ {
+  "name": "Albrecht Dürer",
+  "kind": "person",
+  "hint": "르네상스 판화",
+  "sources": [
+   "TASCHEN: Albrecht Dürer. The Complete Paintings"
+  ],
+  "id": "s108"
+ },
+ {
+  "name": "Andy Warhol",
+  "kind": "person",
+  "hint": "팝",
+  "sources": [
+   "TASCHEN: Andy Warhol. Love, Sex, and Desire"
+  ],
+  "id": "s109"
+ },
+ {
+  "name": "David Hockney",
+  "kind": "person",
+  "hint": "팝·디지털 드로잉",
+  "sources": [
+   "TASCHEN: David Hockney. 220 for 2020 / My Window",
+   "TASCHEN: David Hockney. A Bigger Book"
+  ],
+  "id": "s110"
+ },
+ {
+  "name": "What Great Paintings Say",
+  "kind": "topic",
+  "hint": "명화 읽기",
+  "sources": [
+   "TASCHEN: What Great Paintings Say"
+  ],
+  "id": "s111"
+ },
+ {
+  "name": "Art for All. Impressionists / Art History",
+  "kind": "topic",
+  "hint": "인상주의·미술사",
+  "sources": [
+   "TASCHEN: Art for All. Impressionists / Art History"
+  ],
+  "id": "s112"
+ },
+ {
+  "name": "Georg Baselitz",
+  "kind": "person",
+  "hint": "신표현주의",
+  "sources": [
+   "TASCHEN: Georg Baselitz"
+  ],
+  "id": "s113"
+ },
+ {
+  "name": "HR Giger",
+  "kind": "person",
+  "hint": "판타지·SF",
+  "sources": [
+   "TASCHEN: HR Giger"
+  ],
+  "id": "s114"
+ },
+ {
+  "name": "Murals of Tibet",
+  "kind": "topic",
+  "hint": "티베트 벽화 (동양)",
+  "sources": [
+   "TASCHEN: Murals of Tibet"
+  ],
+  "id": "s115"
+ },
+ {
+  "name": "Christo and Jeanne-Claude",
+  "kind": "person",
+  "hint": "대지·설치 미술",
+  "sources": [
+   "TASCHEN: Christo and Jeanne-Claude. L'Arc de Triomphe, Wrapped / The Gates"
+  ],
+  "id": "s116"
+ },
+ {
+  "name": "Ai Weiwei",
+  "kind": "person",
+  "hint": "현대 미술 (동양)",
+  "sources": [
+   "TASCHEN: Ai Weiwei. The Silk Scarf"
+  ],
+  "id": "s117"
+ },
+ {
+  "name": "Neo Rauch",
+  "kind": "person",
+  "hint": "현대 회화",
+  "sources": [
+   "TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
+  ],
+  "id": "s118"
+ },
+ {
+  "name": "Albert Oehlen",
+  "kind": "person",
+  "hint": "현대 회화",
+  "sources": [
+   "TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
+  ],
+  "id": "s119"
+ },
+ {
+  "name": "Glenn Brown",
+  "kind": "person",
+  "hint": "현대 회화",
+  "sources": [
+   "TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
+  ],
+  "id": "s120"
+ },
+ {
+  "name": "Beatriz Milhazes",
+  "kind": "person",
+  "hint": "현대 회화",
+  "sources": [
+   "TASCHEN: Neo Rauch / Albert Oehlen / Glenn Brown / Beatriz Milhazes"
+  ],
+  "id": "s121"
+ },
+ {
+  "name": "On NFTs",
+  "kind": "topic",
+  "hint": "디지털 아트",
+  "sources": [
+   "TASCHEN: On NFTs"
+  ],
+  "id": "s122"
+ },
+ {
+  "name": "Muybridge",
+  "kind": "person",
+  "hint": "초기 사진 (움직임)",
+  "sources": [
+   "TASCHEN: Muybridge. The Human and Animal Locomotion Photographs"
+  ],
+  "id": "s123"
+ },
+ {
+  "name": "America 1900 / The Alps 1900. A Portrait in Color",
+  "kind": "topic",
+  "hint": "포토크롬 (초기 컬러)",
+  "sources": [
+   "TASCHEN: America 1900 / The Alps 1900. A Portrait in Color"
+  ],
+  "id": "s124"
+ },
+ {
+  "name": "Edward S. Curtis",
+  "kind": "person",
+  "hint": "다큐멘터리 사진",
+  "sources": [
+   "TASCHEN: Edward S. Curtis. The North American Indian"
+  ],
+  "id": "s125"
+ },
+ {
+  "name": "Helmut Newton",
+  "kind": "person",
+  "hint": "패션 사진",
+  "sources": [
+   "TASCHEN: Helmut Newton"
+  ],
+  "id": "s126"
+ },
+ {
+  "name": "Peter Lindbergh",
+  "kind": "person",
+  "hint": "패션 사진",
+  "sources": [
+   "TASCHEN: Peter Lindbergh. On Fashion Photography"
+  ],
+  "id": "s127"
+ },
+ {
+  "name": "Annie Leibovitz",
+  "kind": "person",
+  "hint": "인물 사진",
+  "sources": [
+   "TASCHEN: Annie Leibovitz"
+  ],
+  "id": "s128"
+ },
+ {
+  "name": "Sebastião Salgado",
+  "kind": "person",
+  "hint": "다큐멘터리 사진",
+  "sources": [
+   "TASCHEN: Sebastião Salgado. Amazônia"
+  ],
+  "id": "s129"
+ },
+ {
+  "name": "National Geographic. Around the World in 125 Years",
+  "kind": "topic",
+  "hint": "다큐멘터리 사진",
+  "sources": [
+   "TASCHEN: National Geographic. Around the World in 125 Years"
+  ],
+  "id": "s130"
+ },
+ {
+  "name": "Massimo Listri",
+  "kind": "person",
+  "hint": "공간 사진",
+  "sources": [
+   "TASCHEN: Massimo Listri. The World's Most Beautiful Libraries"
+  ],
+  "id": "s131"
+ },
+ {
+  "name": "Expanding Universe. The Hubble Space Telescope",
+  "kind": "topic",
+  "hint": "과학 이미지",
+  "sources": [
+   "TASCHEN: Expanding Universe. The Hubble Space Telescope"
+  ],
+  "id": "s132"
+ },
+ {
+  "name": "Portrait of a City",
+  "kind": "topic",
+  "hint": "도시 사진",
+  "sources": [
+   "TASCHEN: Portrait of a City (Paris·London·New York·Berlin·Rome 등)"
+  ],
+  "id": "s133"
+ },
+ {
+  "name": "Film Posters of the Russian Avant-Garde",
+  "kind": "topic",
+  "hint": "구성주의",
+  "sources": [
+   "TASCHEN: Film Posters of the Russian Avant-Garde"
+  ],
+  "id": "s134"
+ },
+ {
+  "name": "100 Movies of the 1920s ~ 2010s",
+  "kind": "topic",
+  "hint": "영화사 (시대별 미장센)",
+  "sources": [
+   "TASCHEN: 100 Movies of the 1920s ~ 2010s"
+  ],
+  "id": "s135"
+ },
+ {
+  "name": "The Making of Stanley Kubrick's '2001: A Space Odyssey'",
+  "kind": "person",
+  "hint": "스페이스 에이지",
+  "sources": [
+   "TASCHEN: The Making of Stanley Kubrick's '2001: A Space Odyssey'"
+  ],
+  "id": "s136"
+ },
+ {
+  "name": "The Walt Disney Film Archives. The Animated Movies 1921–1968",
+  "kind": "topic",
+  "hint": "애니메이션 일러스트",
+  "sources": [
+   "TASCHEN: The Walt Disney Film Archives. The Animated Movies 1921–1968"
+  ],
+  "id": "s137"
+ },
+ {
+  "name": "Film Noir",
+  "kind": "topic",
+  "hint": "영화 장르 미학",
+  "sources": [
+   "TASCHEN: Film Noir"
+  ],
+  "id": "s138"
+ },
+ {
+  "name": "The Star Wars Archives",
+  "kind": "topic",
+  "hint": "SF 프로덕션 디자인",
+  "sources": [
+   "TASCHEN: The Star Wars Archives"
+  ],
+  "id": "s139"
+ },
+ {
+  "name": "All-American Ads of the 70s / 80s / 90s / 2000s",
+  "kind": "topic",
+  "hint": "광고 그래픽 (팝·레트로)",
+  "sources": [
+   "TASCHEN: All-American Ads of the 70s / 80s / 90s / 2000s"
+  ],
+  "id": "s140"
+ },
+ {
+  "name": "The Art of Pin-up",
+  "kind": "topic",
+  "hint": "일러스트 (미드센추리)",
+  "sources": [
+   "TASCHEN: The Art of Pin-up"
+  ],
+  "id": "s141"
+ },
+ {
+  "name": "TATTOO. Henk Schiffmacher's Private Collection / 1000 Tattoos",
+  "kind": "topic",
+  "hint": "타투 그래픽",
+  "sources": [
+   "TASCHEN: TATTOO. Henk Schiffmacher's Private Collection / 1000 Tattoos"
+  ],
+  "id": "s142"
+ },
+ {
+  "name": "Jamie Hewlett",
+  "kind": "person",
+  "hint": "팝 일러스트",
+  "sources": [
+   "TASCHEN: Jamie Hewlett"
+  ],
+  "id": "s143"
+ },
+ {
+  "name": "Masterpieces of Fantasy Art",
+  "kind": "topic",
+  "hint": "판타지 일러스트",
+  "sources": [
+   "TASCHEN: Masterpieces of Fantasy Art"
+  ],
+  "id": "s144"
+ },
+ {
+  "name": "Issey Miyake",
+  "kind": "person",
+  "hint": "패션 (일본·소재 기술)",
+  "sources": [
+   "TASCHEN: Issey Miyake"
+  ],
+  "id": "s145"
+ },
+ {
+  "name": "Shoes A-Z. The Collection of The Museum at FIT",
+  "kind": "topic",
+  "hint": "패션 (신발)",
+  "sources": [
+   "TASCHEN: Shoes A-Z. The Collection of The Museum at FIT"
+  ],
+  "id": "s146"
+ },
+ {
+  "name": "Ultimate Collector Watches",
+  "kind": "topic",
+  "hint": "제품 (시계)",
+  "sources": [
+   "TASCHEN: Ultimate Collector Watches"
+  ],
+  "id": "s147"
+ },
+ {
+  "name": "Menu Design in America",
+  "kind": "topic",
+  "hint": "그래픽 (메뉴)",
+  "sources": [
+   "TASCHEN: Menu Design in America"
+  ],
+  "id": "s148"
+ },
+ {
+  "name": "Food & Drink Infographics",
+  "kind": "topic",
+  "hint": "인포그래픽",
+  "sources": [
+   "TASCHEN: Food & Drink Infographics"
+  ],
+  "id": "s149"
+ },
+ {
+  "name": "Living in Asia / Provence / Tuscany / Mexico / Morocco / Bali",
+  "kind": "topic",
+  "hint": "주거 공간 스타일",
+  "sources": [
+   "TASCHEN: Living in Asia / Provence / Tuscany / Mexico / Morocco / Bali"
+  ],
+  "id": "s150"
+ },
+ {
+  "name": "Interiors Now!",
+  "kind": "topic",
+  "hint": "현대 인테리어",
+  "sources": [
+   "TASCHEN: Interiors Now!"
+  ],
+  "id": "s151"
+ },
+ {
+  "name": "Great Escapes. The Hotel Book",
+  "kind": "topic",
+  "hint": "호텔 공간",
+  "sources": [
+   "TASCHEN: Great Escapes. The Hotel Book (여러 권)"
+  ],
+  "id": "s152"
+ },
+ {
+  "name": "미술공예운동",
+  "kind": "movement",
+  "hint": "1. 근대 디자인의 태동 (1850–1914) 1850–1914 영국; 대표: 윌리엄 모리스, 존 러스킨, C.R. 애슈비",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s153"
+ },
+ {
+  "name": "탐미주의(미학운동)",
+  "kind": "movement",
+  "hint": "1. 근대 디자인의 태동 (1850–1914) 1870–1900 영국·미국; 대표: E.W. 고드윈, 휘슬러, 허터 브라더스",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s154"
+ },
+ {
+  "name": "아르누보",
+  "kind": "movement",
+  "hint": "1. 근대 디자인의 태동 (1850–1914) 1890–1910 프랑스·벨기에; 대표: 빅토르 오르타, 엑토르 기마르, 알폰스 무하, 에밀 갈레",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s155"
+ },
+ {
+  "name": "글래스고 파",
+  "kind": "movement",
+  "hint": "1. 근대 디자인의 태동 (1850–1914) 1890–1910 스코틀랜드; 대표: 찰스 레니 매킨토시, 맥도널드 자매",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s156"
+ },
+ {
+  "name": "빈 분리파·빈 공방",
+  "kind": "movement",
+  "hint": "1. 근대 디자인의 태동 (1850–1914) 1897–1932 오스트리아; 대표: 요제프 호프만, 콜로만 모저, 구스타프 클림트, 오토 바그너",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s157"
+ },
+ {
+  "name": "유겐트슈틸",
+  "kind": "movement",
+  "hint": "1. 근대 디자인의 태동 (1850–1914) 1896–1914 독일; 대표: 리하르트 리머슈미트, 앙리 반 데 벨데, 초기 페터 베렌스",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s158"
+ },
+ {
+  "name": "독일공작연맹",
+  "kind": "movement",
+  "hint": "1. 근대 디자인의 태동 (1850–1914) 1907–1934 독일; 대표: 헤르만 무테지우스, 페터 베렌스(AEG)",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s159"
+ },
+ {
+  "name": "입체주의",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1907–1920s 프랑스; 대표: 피카소, 브라크, 체코 큐비즘 건축가",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s160"
+ },
+ {
+  "name": "표현주의",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1905–1925 독일; 대표: 청기사파, 다리파, 에리히 멘델존",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s161"
+ },
+ {
+  "name": "미래주의",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1909–1944 이탈리아; 대표: 마리네티, 보초니, 데페로",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s162"
+ },
+ {
+  "name": "다다",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1916–1924 스위스·독일; 대표: 한나 회흐, 쿠르트 슈비터스, 뒤샹",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s163"
+ },
+ {
+  "name": "구성주의",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1917–1935 러시아; 대표: 로드첸코, 리시츠키, 타틀린, 말레비치(절대주의)",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s164"
+ },
+ {
+  "name": "데 스테일",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1917–1931 네덜란드; 대표: 몬드리안, 리트벨트, 반 두스뷔르흐",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s165"
+ },
+ {
+  "name": "바우하우스",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1919–1933 독일; 대표: 그로피우스, 미스, 브로이어, 모호이너지, 브란트",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s166"
+ },
+ {
+  "name": "아르데코",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1920–1940 프랑스·미국; 대표: 카상드르, 륄만, 르네 랄리크",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s167"
+ },
+ {
+  "name": "국제주의 양식(모던 무브먼트)",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1920s–1960s 유럽·미국; 대표: 르 코르뷔지에, 미스 반 데어 로에, 아일린 그레이",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s168"
+ },
+ {
+  "name": "초현실주의",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1924–1940s 프랑스; 대표: 달리, 마그리트, 엘사 스키아파렐리",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s169"
+ },
+ {
+  "name": "유선형",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1930–1950 미국; 대표: 레이먼드 로위, 노먼 벨 게디스, 헨리 드레이퍼스",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s170"
+ },
+ {
+  "name": "유기적 디자인",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1930s–1960 핀란드·미국; 대표: 알바 알토, 에로 사리넨, 이사무 노구치",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s171"
+ },
+ {
+  "name": "스칸디나비아 디자인",
+  "kind": "movement",
+  "hint": "2. 모더니즘과 아방가르드 (1900–1945) 1930s– 북유럽; 대표: 아르네 야콥센, 한스 베그너, 폴 헤닝센",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s172"
+ },
+ {
+  "name": "미드센추리 모던(컨템퍼러리 스타일)",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1945–1965 미국·영국; 대표: 찰스·레이 임스, 조지 넬슨, 루신 데이",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s173"
+ },
+ {
+  "name": "스위스 국제 타이포 양식",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1950–1970 스위스; 대표: 요제프 뮐러브로크만, 아르민 호프만, 에밀 루더",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s174"
+ },
+ {
+  "name": "울름 조형대학·굿 디자인",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1953–1968 독일; 대표: 디터 람스(브라운), 한스 구겔로트, 오틀 아이허",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s175"
+ },
+ {
+  "name": "이탈리아 디자인(벨 디자인)",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1950–1970 이탈리아; 대표: 지오 폰티, 카스틸리오니 형제, 마르코 자누소",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s176"
+ },
+ {
+  "name": "팝",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1958–1972 영국·미국; 대표: 앤디 워홀, 피터 블레이크, 피터 머독",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s177"
+ },
+ {
+  "name": "옵아트",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1960s 유럽; 대표: 브리짓 라일리, 빅토르 바자렐리",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s178"
+ },
+ {
+  "name": "스페이스 에이지",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1960–1969 유럽; 대표: 에로 아르니오, 베르너 판톤, 피에르 카르댕",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s179"
+ },
+ {
+  "name": "사이키델리아",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1965–1972 미국·영국; 대표: 웨스 윌슨, 빅터 모스코소",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s180"
+ },
+ {
+  "name": "안티 디자인·래디컬 디자인",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1966–1978 이탈리아; 대표: 아키줌, 슈퍼스튜디오, 가에타노 페셰",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s181"
+ },
+ {
+  "name": "브루탈리즘",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1950s–1970s 영국·유럽; 대표: 앨리슨·피터 스미슨, 르 코르뷔지에 후기",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s182"
+ },
+ {
+  "name": "미니멀리즘",
+  "kind": "movement",
+  "hint": "3. 전후 디자인과 대중문화 (1945–1975) 1960s– 미국·일본; 대표: 도널드 저드, 존 포슨, 무인양품",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s183"
+ },
+ {
+  "name": "하이테크",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1970s–1980s 영국·프랑스; 대표: 리처드 로저스, 노먼 포스터, 렌초 피아노",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s184"
+ },
+ {
+  "name": "펑크",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1976–1980s 영국; 대표: 제이미 리드, 비비안 웨스트우드",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s185"
+ },
+ {
+  "name": "포스트모더니즘",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1978–1990s 미국·이탈리아; 대표: 로버트 벤투리, 마이클 그레이브스, 알레산드로 멘디니",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s186"
+ },
+ {
+  "name": "멤피스",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1981–1988 이탈리아; 대표: 에토레 소트사스, 미켈레 데 루키, 나탈리 뒤 파스키에",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s187"
+ },
+ {
+  "name": "뉴웨이브 타이포그래피",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1970s–1980s 스위스·미국; 대표: 볼프강 바인가르트, 에이프릴 그라이먼",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s188"
+ },
+ {
+  "name": "해체주의",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1988– 미국·유럽; 대표: 프랭크 게리, 자하 하디드, 데이비드 카슨(그래픽)",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s189"
+ },
+ {
+  "name": "레트로·복고",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1980s– 전 세계; 대표: 레트로 인용 디자인 전반",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s190"
+ },
+ {
+  "name": "에코·지속가능 디자인",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1990s– 유럽; 대표: 빅터 파파넥(사상), 드로흐 디자인",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s191"
+ },
+ {
+  "name": "디지털·블롭 디자인",
+  "kind": "movement",
+  "hint": "4. 모던 이후 (1975–2000s) 1990s– 전 세계; 대표: 카림 라시드, 마크 뉴슨, 조너선 아이브(iMac)",
+  "sources": [
+   "서양 디자인사 40"
+  ],
+  "id": "s192"
+ },
+ {
+  "name": "알폰스 무하",
+  "kind": "person",
+  "hint": "Alphonse Mucha 아르누보",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s193"
+ },
+ {
+  "name": "툴루즈-로트레크",
+  "kind": "person",
+  "hint": "Henri de Toulouse-Lautrec 후기인상주의·포스터",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s194"
+ },
+ {
+  "name": "오뱅",
+  "kind": "person",
+  "hint": "Aubin 계몽주의 백과전서 도판",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s195"
+ },
+ {
+  "name": "마스터 P.R.K",
+  "kind": "person",
+  "hint": "Master P.R.K 매너리즘 장신구 도안",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s196"
+ },
+ {
+  "name": "샤를 몽블롱",
+  "kind": "person",
+  "hint": "Charles Monblond 모노그램 디자인",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s197"
+ },
+ {
+  "name": "마크스 접이식 의자 회사",
+  "kind": "person",
+  "hint": "Marks Adjustable Folding Chair Co. 산업 디자인 초기",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s198"
+ },
+ {
+  "name": "허터 브라더스",
+  "kind": "person",
+  "hint": "Herter Brothers 미학운동(에스테틱 무브먼트)",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s199"
+ },
+ {
+  "name": "나르시사 손",
+  "kind": "person",
+  "hint": "Narcissa Thorne 미니어처 시대 공간",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s200"
+ },
+ {
+  "name": "트란퀼로 오르시",
+  "kind": "person",
+  "hint": "Tranquillo Orsi 신고전주의 무대 디자인",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s201"
+ },
+ {
+  "name": "대니얼 버넘",
+  "kind": "person",
+  "hint": "Daniel H. Burnham 시카고파·도시계획",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s202"
+ },
+ {
+  "name": "버넘 앤드 루트",
+  "kind": "person",
+  "hint": "Burnham and Root 시카고파 건축",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s203"
+ },
+ {
+  "name": "월터 셜로",
+  "kind": "person",
+  "hint": "Walter Shirlaw 뮌헨파 사실주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s204"
+ },
+ {
+  "name": "데이비드 달호프 닐",
+  "kind": "person",
+  "hint": "David Dalhoff Neal 뮌헨파 아카데미즘",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s205"
+ },
+ {
+  "name": "존 화이트 알렉산더",
+  "kind": "person",
+  "hint": "John White Alexander 토널리즘·아르누보 회화",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s206"
+ },
+ {
+  "name": "재스퍼 크롭시",
+  "kind": "person",
+  "hint": "Jasper Francis Cropsey 허드슨 리버 화파",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s207"
+ },
+ {
+  "name": "조지 이네스",
+  "kind": "person",
+  "hint": "George Inness 토널리즘",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s208"
+ },
+ {
+  "name": "조지 히치콕",
+  "kind": "person",
+  "hint": "George Hitchcock 외광파 사실주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s209"
+ },
+ {
+  "name": "니콜라우스 하이델로프",
+  "kind": "person",
+  "hint": "Nicolaus Heideloff 패션 플레이트",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s210"
+ },
+ {
+  "name": "보카치오 삽화의 마스터",
+  "kind": "person",
+  "hint": "Master of the Boccaccio Illustrations 초기 목판 삽화",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s211"
+ },
+ {
+  "name": "프랑수아 외젠 루소",
+  "kind": "person",
+  "hint": "François-Eugène Rousseau 자포니즘 유리공예",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s212"
+ },
+ {
+  "name": "조르주 쇠라",
+  "kind": "person",
+  "hint": "Georges Seurat 신인상주의(점묘법)",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s213"
+ },
+ {
+  "name": "클로드 모네",
+  "kind": "person",
+  "hint": "Claude Monet 인상주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s214"
+ },
+ {
+  "name": "귀스타브 카유보트",
+  "kind": "person",
+  "hint": "Gustave Caillebotte 인상주의(사실적 경향)",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s215"
+ },
+ {
+  "name": "메리 커샛",
+  "kind": "person",
+  "hint": "Mary Cassatt 인상주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s216"
+ },
+ {
+  "name": "요하네스 페르메이르",
+  "kind": "person",
+  "hint": "Johannes Vermeer 네덜란드 황금시대",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s217"
+ },
+ {
+  "name": "자크-루이 다비드",
+  "kind": "person",
+  "hint": "Jacques-Louis David 신고전주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s218"
+ },
+ {
+  "name": "엘 그레코",
+  "kind": "person",
+  "hint": "El Greco 매너리즘",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s219"
+ },
+ {
+  "name": "구스타프 클림트",
+  "kind": "person",
+  "hint": "Gustav Klimt 빈 분리파",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s220"
+ },
+ {
+  "name": "존 싱어 사전트",
+  "kind": "person",
+  "hint": "John Singer Sargent 사실주의 초상화",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s221"
+ },
+ {
+  "name": "윌리엄 터너",
+  "kind": "person",
+  "hint": "J. M. W. Turner 낭만주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s222"
+ },
+ {
+  "name": "에드바르 뭉크",
+  "kind": "person",
+  "hint": "Edvard Munch 표현주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s223"
+ },
+ {
+  "name": "프란츠 마르크",
+  "kind": "person",
+  "hint": "Franz Marc 표현주의(청기사파)",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s224"
+ },
+ {
+  "name": "움베르토 보초니",
+  "kind": "person",
+  "hint": "Umberto Boccioni 미래주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s225"
+ },
+ {
+  "name": "마스든 하틀리",
+  "kind": "person",
+  "hint": "Marsden Hartley 미국 모더니즘·표현주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s226"
+ },
+ {
+  "name": "아메데오 모딜리아니",
+  "kind": "person",
+  "hint": "Amedeo Modigliani 에콜 드 파리",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s227"
+ },
+ {
+  "name": "앙리 루소",
+  "kind": "person",
+  "hint": "Henri Rousseau 소박파(나이브 아트)",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s228"
+ },
+ {
+  "name": "오딜롱 르동",
+  "kind": "person",
+  "hint": "Odilon Redon 상징주의",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s229"
+ },
+ {
+  "name": "도리이 기요마스 2세",
+  "kind": "person",
+  "hint": "Torii Kiyomasu II 우키요에(도리이파)",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s230"
+ },
+ {
+  "name": "고바야시 기요치카",
+  "kind": "person",
+  "hint": "Kobayashi Kiyochika 메이지 목판화·풍자화",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s231"
+ },
+ {
+  "name": "김응원",
+  "kind": "person",
+  "hint": "Kim Eung-won 문인화(묵란)",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s232"
+ },
+ {
+  "name": "정선",
+  "kind": "person",
+  "hint": "Jeong Seon 진경산수화",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s233"
+ },
+ {
+  "name": "장승업",
+  "kind": "person",
+  "hint": "Jang Seung-eop 조선 말기 화원 화풍",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s234"
+ },
+ {
+  "name": "정홍래",
+  "kind": "person",
+  "hint": "Jeong Hong-rae 조선 후기 영모화",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s235"
+ },
+ {
+  "name": "신학권",
+  "kind": "person",
+  "hint": "Sin Hak-gwon 조선 후기 실경산수",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s236"
+ },
+ {
+  "name": "사모제",
+  "kind": "person",
+  "hint": "Sa Mo-je 조선 후기 산수화",
+  "sources": [
+   "우리 DB 작가"
+  ],
+  "id": "s237"
+ },
+ {
+  "name": "William Morris",
+  "kind": "person",
+  "hint": "윌리엄 모리스 1834-1896 모리스 상회, 켈름스코트, 벽지·직물",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s238"
+ },
+ {
+  "name": "John Ruskin",
+  "kind": "person",
+  "hint": "존 러스킨 1819-1900 비평가, 성 조지 길드",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s239"
+ },
+ {
+  "name": "Augustus Welby Northmore Pugin",
+  "kind": "person",
+  "hint": "A.W.N. 퓨진 1812-1852 고딕 리바이벌, 국회의사당 장식",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s240"
+ },
+ {
+  "name": "Owen Jones",
+  "kind": "person",
+  "hint": "오웬 존스 1809-1874 장식의 원리 1856",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s241"
+ },
+ {
+  "name": "Henry Cole",
+  "kind": "person",
+  "hint": "헨리 콜 1808-1882 대박람회, 펠릭스 서머리 아트 매뉴팩처",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s242"
+ },
+ {
+  "name": "Philip Webb",
+  "kind": "person",
+  "hint": "필립 웹 1831-1915 레드 하우스, 스탠든",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s243"
+ },
+ {
+  "name": "Edward Burne-Jones",
+  "kind": "person",
+  "hint": "에드워드 번존스 1833-1898 황금 계단, 스테인드글라스",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s244"
+ },
+ {
+  "name": "Dante Gabriel Rossetti",
+  "kind": "person",
+  "hint": "단테 가브리엘 로세티 1828-1882 라파엘 전파",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s245"
+ },
+ {
+  "name": "William Burges",
+  "kind": "person",
+  "hint": "윌리엄 버제스 1827-1881 카디프 성, 채색 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s246"
+ },
+ {
+  "name": "Richard Norman Shaw",
+  "kind": "person",
+  "hint": "리처드 노먼 쇼 1831-1912 건축가, 베드퍼드 파크",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s247"
+ },
+ {
+  "name": "W.A.S. Benson",
+  "kind": "person",
+  "hint": "윌리엄 아서 스미스 벤슨 1854-1924 금속 조명",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s248"
+ },
+ {
+  "name": "George Washington Jack",
+  "kind": "person",
+  "hint": "조지 워싱턴 잭 1855-1932 모리스 상회 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s249"
+ },
+ {
+  "name": "John Henry Dearle",
+  "kind": "person",
+  "hint": "J.H. 디얼 1859-1932 모리스 상회 태피스트리",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s250"
+ },
+ {
+  "name": "Arthur Heygate Mackmurdo",
+  "kind": "person",
+  "hint": "A.H. 맥머도 1851-1942 센추리 길드",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s251"
+ },
+ {
+  "name": "Selwyn Image",
+  "kind": "person",
+  "hint": "셀윈 이미지 1849-1930 센추리 길드",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s252"
+ },
+ {
+  "name": "Herbert Horne",
+  "kind": "person",
+  "hint": "허버트 혼 1864-1916 센추리 길드, 호비 호스",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s253"
+ },
+ {
+  "name": "William Lethaby",
+  "kind": "person",
+  "hint": "윌리엄 레더비 1857-1931 예술제작자 길드, 중앙예술공예학교",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s254"
+ },
+ {
+  "name": "Lewis Foreman Day",
+  "kind": "person",
+  "hint": "루이스 F. 데이 1845-1910 패턴 디자이너",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s255"
+ },
+ {
+  "name": "Walter Crane",
+  "kind": "person",
+  "hint": "월터 크레인 1845-1915 삽화·벽지",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s256"
+ },
+ {
+  "name": "Charles Francis Annesley Voysey",
+  "kind": "person",
+  "hint": "C.F.A. 보이지 1857-1941 건축·패턴",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s257"
+ },
+ {
+  "name": "William De Morgan",
+  "kind": "person",
+  "hint": "윌리엄 드 모건 1839-1917 러스터 도자기",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s258"
+ },
+ {
+  "name": "Ernest Gimson",
+  "kind": "person",
+  "hint": "어니스트 김슨 1864-1919 코츠월드 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s259"
+ },
+ {
+  "name": "Sidney Barnsley",
+  "kind": "person",
+  "hint": "시드니 반슬리 1865-1926 코츠월드 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s260"
+ },
+ {
+  "name": "Gordon Russell",
+  "kind": "person",
+  "hint": "고든 러셀 1892-1980 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s261"
+ },
+ {
+  "name": "Christopher Dresser",
+  "kind": "person",
+  "hint": "크리스토퍼 드레서 1834-1904 산업 디자이너",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s262"
+ },
+ {
+  "name": "Edward William Godwin",
+  "kind": "person",
+  "hint": "E.W. 고드윈 1833-1886 앵글로재패니즈 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s263"
+ },
+ {
+  "name": "Charles Robert Ashbee",
+  "kind": "person",
+  "hint": "C.R. 애쉬비 1863-1942 수공예 길드, 치핑 캠든",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s264"
+ },
+ {
+  "name": "Mackay Hugh Baillie Scott",
+  "kind": "person",
+  "hint": "M.H. 베일리 스코트 1865-1945 건축·실내",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s265"
+ },
+ {
+  "name": "Thomas James Cobden-Sanderson",
+  "kind": "person",
+  "hint": "T.J. 코브든샌더슨 1840-1922 제본, 도브스 프레스",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s266"
+ },
+ {
+  "name": "Harold Stabler",
+  "kind": "person",
+  "hint": "해럴드 스테이블러 1872-1945 금속·도자, DIA",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s267"
+ },
+ {
+  "name": "Ambrose Heal",
+  "kind": "person",
+  "hint": "앰브로즈 힐 1872-1959 힐즈 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s268"
+ },
+ {
+  "name": "Gustav Stickley",
+  "kind": "person",
+  "hint": "구스타프 스티클리 1858-1942 크래프츠맨",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s269"
+ },
+ {
+  "name": "Greene & Greene",
+  "kind": "person",
+  "hint": "찰스·헨리 그린 형제 건축, 블래커 하우스·갬블 하우스",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s270"
+ },
+ {
+  "name": "Elbert Hubbard",
+  "kind": "person",
+  "hint": "엘버트 허버드 1856-1915 로이크로프터스",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s271"
+ },
+ {
+  "name": "Charles Rohlfs",
+  "kind": "person",
+  "hint": "찰스 롤프스 1853-1936 미국 가구",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s272"
+ },
+ {
+  "name": "John Pollard Seddon",
+  "kind": "person",
+  "hint": "J.P. 세던 1827-1906 고딕 가구·건축",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s273"
+ },
+ {
+  "name": "Eugène Viollet-le-Duc",
+  "kind": "person",
+  "hint": "비올레르뒤크 1814-1879 프랑스 고딕 이론가",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s274"
+ },
+ {
+  "name": "Charles Locke Eastlake",
+  "kind": "person",
+  "hint": "찰스 이스트레이크 1836-1906 Hints on Household Taste",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s275"
+ },
+ {
+  "name": "Alan Francis Vigers",
+  "kind": "person",
+  "hint": "앨런 비거스 벽지 디자이너, 아라곤 1901",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s276"
+ },
+ {
+  "name": "Hattie E. Wilcox",
+  "kind": "person",
+  "hint": "해티 E. 윌콕스 룩우드 도자기 장식가",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s277"
+ },
+ {
+  "name": "Morris & Co.",
+  "kind": "topic",
+  "hint": "모리스 마셜 포크너 상회 1861, 모리스 상회 1875",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s278"
+ },
+ {
+  "name": "Century Guild",
+  "kind": "topic",
+  "hint": "센추리 길드 1882-1888, 호비 호스",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s279"
+ },
+ {
+  "name": "Art Workers' Guild",
+  "kind": "topic",
+  "hint": "예술제작자 길드 1884",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s280"
+ },
+ {
+  "name": "Guild of Handicraft",
+  "kind": "topic",
+  "hint": "수공예 길드 1888, 치핑 캠든 1902",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s281"
+ },
+ {
+  "name": "Arts and Crafts Exhibition Society",
+  "kind": "topic",
+  "hint": "미술공예전 협회 1888",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s282"
+ },
+ {
+  "name": "Kelmscott Press",
+  "kind": "topic",
+  "hint": "켈름스코트 출판사 1891-1898",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s283"
+ },
+ {
+  "name": "Great Exhibition 1851 and Crystal Palace",
+  "kind": "topic",
+  "hint": "런던 대박람회 1851, 수정궁, 팩스턴",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s284"
+ },
+ {
+  "name": "Red House (Bexleyheath)",
+  "kind": "topic",
+  "hint": "레드 하우스 1859-1860, 필립 웹·모리스",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s285"
+ },
+ {
+  "name": "Rookwood Pottery",
+  "kind": "topic",
+  "hint": "룩우드 도자기 1880 신시내티",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s286"
+ },
+ {
+  "name": "Roycroft",
+  "kind": "topic",
+  "hint": "로이크로프트 공동체 1895 이스트 오로라",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s287"
+ },
+ {
+  "name": "The Studio (magazine)",
+  "kind": "topic",
+  "hint": "스튜디오 잡지 1893",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s288"
+ },
+ {
+  "name": "The Craftsman (magazine)",
+  "kind": "topic",
+  "hint": "크래프츠맨 잡지 1901-1916 스티클리",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s289"
+ },
+ {
+  "name": "Design and Industries Association",
+  "kind": "topic",
+  "hint": "디자인산업협회 1915",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s290"
+ },
+ {
+  "name": "Liberty & Co.",
+  "kind": "topic",
+  "hint": "리버티 상점 1875 런던",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s291"
+ },
+ {
+  "name": "Guild of St George",
+  "kind": "topic",
+  "hint": "성 조지 길드 러스킨",
+  "sources": [
+   "책: 한 권으로 읽는 20세기 디자인 · 미술공예운동(10-37쪽)"
+  ],
+  "id": "s292"
+ }
 ]

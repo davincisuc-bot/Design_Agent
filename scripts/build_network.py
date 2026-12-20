@@ -203,6 +203,22 @@ def main(rdir, lex_path, words_path, study_xlsx, out):
     for r in wb["참고 도서"].iter_rows(min_row=2, values_only=True):
         if r[0]:
             N.node("book", r[2], author=r[3], publisher=r[4], year=r[5], scope=r[6], url=r[8])
+    # book chapter notes (data/books/*.json): chapter covers movement, figures are works by makers
+    bdir = os.path.join(os.path.dirname(os.path.abspath(rdir.rstrip("/"))), "..", "books")
+    for p in sorted(glob(os.path.join(bdir, "*.json"))):
+        b = json.load(open(p))
+        bk = N.find(b["book"]) or N.node("book", b["book"])
+        ch = N.node("book_chapter", f"{b['book']} · {b['chapter']}", pages=b.get("pages"),
+                    sections=[s["title"] for s in b.get("sections", [])])
+        N.link(ch, "part_of", bk, "book")
+        N.link(ch, "covers", N.find(b.get("movement", "")), "book")
+        for f in b.get("figures", []):
+            wk = N.node("work", f["title"], year=f.get("year") or None, page=f.get("p"))
+            mk = N.find(f["maker"])
+            N.link(mk or N.node("stub", f["maker"]), "made", wk, "book")
+            N.link(ch, "shows", wk, "book")
+            if mk:
+                N.link(ch, "covers", mk, "book")
     for r in wb["TASCHEN"].iter_rows(min_row=2, values_only=True):
         if not r[0]:
             continue

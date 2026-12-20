@@ -115,3 +115,9 @@ python3 scripts/study/recalc.py exports/design_agent_study.xlsx   # 수식 값 �
 | s235 | person | 정홍래 | Jeong Hong-rae 조선 후기 영모화 |
 | s236 | person | 신학권 | Sin Hak-gwon 조선 후기 실경산수 |
 | s237 | person | 사모제 | Sa Mo-je 조선 후기 산수화 |
+
+## 2026-12-21 책 기록 추가
+- 『한 권으로 읽는 20세기 디자인』 미술공예운동 장(10~37쪽) 사진 13장을 `data/books/20c_design_01_arts_and_crafts.json`에 요약(장별 요점, 도판 60점). 원문은 옮기지 않음.
+- 책에 나온 인물 40명·단체 15곳을 subjects s238~s292로 추가하고 Gemini 웹으로 리서치(모두 출처 URL 있음).
+- 메트 미술관 CC0 작품 20점을 드라이브 images 폴더와 DB 시트 141~160행, 엑셀 `작품` 탭에 추가.
+- `scripts/build_network.py`가 `data/books/*.json`을 읽어 책 장 → 사조·인물·도판 연결을 만든다.
