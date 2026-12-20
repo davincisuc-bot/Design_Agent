@@ -121,3 +121,6 @@ python3 scripts/study/recalc.py exports/design_agent_study.xlsx   # 수식 값 �
 - 책에 나온 인물 40명·단체 15곳을 subjects s238~s292로 추가하고 Gemini 웹으로 리서치(모두 출처 URL 있음).
 - 메트 미술관 CC0 작품 20점을 드라이브 images 폴더와 DB 시트 141~160행, 엑셀 `작품` 탭에 추가.
 - `scripts/build_network.py`가 `data/books/*.json`을 읽어 책 장 → 사조·인물·도판 연결을 만든다.
+- 같은 날 아르누보 장(38~67쪽) 사진 16장도 `data/books/20c_design_02_art_nouveau.json`에 요약(절 13개, 도판 46점). 인물 44명·주제 17건을 s293~s353으로 추가하고 Gemini 웹으로 리서치(모두 출처 URL 있음).
+- 아르누보 장 이미지: 클리블랜드 미술관 CC0(공개 API) 26점을 드라이브 images 폴더(`an-<번호>.jpg`)와 DB 시트 161~186행에 추가. 메트 API는 `isPublicDomain` 검색 필터가 믿을 수 없고 요청 제한(403)이 잦아서 이번엔 클리블랜드를 썼다.
+- 주의: 엑셀 `작품` 탭의 원본은 `exports/design_agent_artists.xlsx`다. `make_study.py`가 이걸 읽어 study 엑셀을 새로 만들므로, 작품 행은 artists.xlsx에 추가해야 남는다. (미술공예운동 장 메트 작품 20점도 이번에 artists.xlsx에 다시 넣음. 파이프라인은 build_network → export_for_gemini → make_study → recalc 순서로 두 번 돌려야 연결망에 반영된다.)

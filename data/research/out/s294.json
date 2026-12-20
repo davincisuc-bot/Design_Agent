@@ -1,0 +1,143 @@
+{
+ "name_ko": "루이 마조렐",
+ "name_en": "Louis Majorelle",
+ "role": "디자이너",
+ "years": "1859–1926",
+ "start_year": 1859,
+ "end_year": 1926,
+ "nationality": "프랑스",
+ "region": "서양",
+ "fields": [
+  "가구",
+  "인테리어",
+  "금속 공예"
+ ],
+ "movements": [
+  "아르누보",
+  "낭시 학파"
+ ],
+ "movement_40": [
+  "아르누보"
+ ],
+ "summary": "에밀 갈레와 함께 낭시 학파를 대표하는 프랑스의 아르누보 가구 디자이너이자 제작자다. 18세기 프랑스 고급 가구 전통의 구조적 우아함에 수련·난초·소나무 같은 식물 모티프의 역동적인 곡선과 도금 청동 장식을 결합했다. 장식과 구조가 하나로 녹아드는 조각적 목가구로 파리 만국박람회 등에서 국제적 명성을 얻었다.",
+ "visual_traits": {
+  "form": [
+   "조각적 곡면 구조",
+   "식물 줄기형 다리",
+   "풍만하고 유려한 볼륨",
+   "건축적 비례감"
+  ],
+  "line": [
+   "탄력 있는 채찍 곡선",
+   "유기적 아치 실루엣",
+   "구조를 따라 흐르는 선",
+   "우아한 대칭·비대칭 조화"
+  ],
+  "composition": [
+   "구조와 장식의 일체화",
+   "안정적 하부 지지 구성",
+   "중심 강조 프레임",
+   "금속 장식의 포인트 배치"
+  ],
+  "texture": [
+   "고광택 광택 마호가니",
+   "섬세한 목재 상감면",
+   "입체적 도금 청동 질감",
+   "부드러운 조각 곡면"
+  ],
+  "material_technique": [
+   "고급 마호가니·호두나무",
+   "도금 청동 주물 장식",
+   "자개·이국 목재 상감",
+   "기계 가공과 수작업 병행"
+  ],
+  "light": [
+   "광택 목재 표면 반사",
+   "청동 장식의 금빛 하이라이트",
+   "곡면 조각의 부드러운 음영"
+  ]
+ },
+ "mood_words": [
+  "우아한",
+  "호화로운",
+  "유기적인",
+  "조각적인",
+  "따뜻한",
+  "고전적인"
+ ],
+ "colors": [
+  {
+   "name": "마호가니 적갈색",
+   "hex": "#5E2C1B",
+   "role": "주조색"
+  },
+  {
+   "name": "앤티크 골드",
+   "hex": "#C59B43",
+   "role": "강조색"
+  },
+  {
+   "name": "호두나무 갈색",
+   "hex": "#7C5236",
+   "role": "보조색"
+  },
+  {
+   "name": "아이보리 자개",
+   "hex": "#EDE6D6",
+   "role": "배경색"
+  }
+ ],
+ "key_works": [
+  {
+   "title": "Bureau Aux Nénuphars (수련 책상)",
+   "year": "1900",
+   "note": "마호가니 몸체와 도금 청동 수련 줄기가 일체화된 마조렐의 최고 대표작"
+  },
+  {
+   "title": "Mobilier de la Villa Majorelle (빌라 마조렐 가구 세트)",
+   "year": "1901–1904",
+   "note": "자신의 자택 겸 아틀리에를 위해 제작한 침실·식당 아르누보 가구 일체"
+  },
+  {
+   "title": "Salon du Café de Paris (카페 드 파리 살롱 인테리어)",
+   "year": "1898",
+   "note": "파리 오페라 거리의 유명 레스토랑을 위해 설계한 유려한 아르누보 공간"
+  },
+  {
+   "title": "Meuble Les Orchidées (난초 시리즈 가구)",
+   "year": "1900",
+   "note": "난초 꽃잎과 줄기를 목조각과 상감으로 풀어낸 호화로운 응접실 가구"
+  }
+ ],
+ "social_context": "19세기 말 벨 에포크 시대 프랑스 상류 부르주아 계층의 고급 주거와 살롱 문화 확산에 부응하며, 낭시 학파 부회장으로 지역 공예 산업의 국제적 위상을 높였다.",
+ "tech_context": "전통적인 수공예 가구 제작의 정밀함을 유지하면서도 공장에 기계 목공 설비를 도입해 고급 수제작 라인과 중산층 대상 양산형 아르누보 가구 라인을 동시에 운영했다.",
+ "influenced_by": [
+  "에밀 갈레",
+  "18세기 로코코 가구",
+  "자포니슴"
+ ],
+ "influenced": [
+  "낭시 학파",
+  "프랑스 아르데코 가구",
+  "에드가 브랑트"
+ ],
+ "design_lessons": [
+  "장식을 덧붙이는 것이 아니라 구조 부재 자체를 유기적 형태로 조각해 완성도를 높이는 법",
+  "목재의 따뜻한 물성과 청동 금속의 차가운 광택을 대비시켜 고급스러운 촉각 경험을 만드는 기법",
+  "전통 공예 기술에 현대적 공방 분업과 기계 가공을 결합해 시장성을 확보한 비즈니스 감각"
+ ],
+ "confidence": "high",
+ "_id": "s294",
+ "_query": "Louis Majorelle",
+ "_kind": "person",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 아르누보(38-67쪽)"
+ ],
+ "_web": [
+  "https://www.britannica.com/biography/Louis-Majorelle",
+  "https://musee-ecole-de-nancy.nancy.fr/en/the-collections/the-collections-for-the-villa-majorelle",
+  "https://www.wga.hu/html_m/m/majorell/villa2.html",
+  "https://www.sothebys.com/en/buy/auction/2023/important-design-3/bureau-aux-nenuphars-grand-modele"
+ ],
+ "_author": "gemini-web"
+}
