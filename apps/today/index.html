@@ -144,10 +144,19 @@ body.company .private{display:none!important}
           </div>
           <div id="draft"></div>
         </div>
+        <div class="box" id="duetBox" hidden>
+          <div class="row"><h2 style="flex:1 1 auto">Duet에서 온 것 · 확인 필요</h2><button class="ghost" id="duetAi">Claude로 분류</button><button class="ghost" id="duetOk">모두 맞아요</button></div>
+          <p class="note">Duet Quick으로 보낸 글을 프로젝트 보기의 목록 기준으로 자동 분류했어요. 애매한 것만 여기 남아요. 고르면 바로 반영돼요.</p>
+          <ul class="list" id="duetList" data-dyn></ul>
+        </div>
         <div class="box">
           <h2>오늘 할 일</h2>
           <div id="catBar" class="row" style="margin-bottom:8px"></div>
           <ul class="list" id="taskList" data-dyn></ul>
+        </div>
+        <div class="box" id="inboxBox" hidden>
+          <h3>듀엣에서 가져온 것</h3>
+          <ul class="list" id="inboxList"></ul>
         </div>
         <div class="box" id="planBox">
           <h2>일정</h2>
@@ -327,7 +336,7 @@ body.company .private{display:none!important}
 
 <script>
 {
-const S={profile:null,goals:[],tasks:[],works:[],projects:[],assets:[],holdings:[],treasure:[],archive:[]};
+const S={profile:null,goals:[],tasks:[],works:[],inbox:[],projects:[],assets:[],holdings:[],treasure:[],archive:[]};
 let recLimit=100;
 const loaded=new Set();
 let db=null,sample=null,draft=[],editing=null,pending=false,undoFn=null,toastT=null,resurfId=null;
@@ -404,7 +413,7 @@ function editingNow(){const a=document.activeElement;return a&&a.closest&&a.clos
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!editingNow()){pending=false;render()}},0));
 function render(){
   if(editingNow()){pending=true;return}
-  syncWork();renderCompass();renderToday();renderPlan();renderProjects();renderCareer();renderRecords();renderAssets();renderTreasure();
+  syncWork();renderCompass();renderDuet();renderToday();renderPlan();renderProjects();renderInbox();processInbox();renderCareer();renderRecords();renderAssets();renderTreasure();
 }
 function renderCompass(){
   const p=S.profile||{};
@@ -419,7 +428,7 @@ function taskLi(t,carry){
   return '<li data-id="'+esc(t.id)+'" class="'+(t.done?'done':'')+'">'+
     '<input type="checkbox" class="chk" aria-label="끝냄"'+(t.done?' checked':'')+'>'+
     '<div><div class="t">'+esc(t.text)+'</div>'+
-    '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'<span class="chip g">연결 없음</span>')+(p?'<span class="chip o">'+esc(p.name)+'</span>':'')+(t.work?'<span class="chip go">'+esc((t.cat||catOfWork(t.work))+' · '+t.work)+'</span>':'')+(carry?'<span class="chip g">'+esc(t.date)+'</span>':'')+'</div>'+
+    '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'<span class="chip g">연결 없음</span>')+(p?'<span class="chip o">'+esc(p.name)+'</span>':'')+(t.from==='duet'?'<span class="chip g">듀엣</span>':'')+(t.work?'<span class="chip go">'+esc((t.cat||catOfWork(t.work))+' · '+t.work)+'</span>':'')+(carry?'<span class="chip g">'+esc(t.date)+'</span>':'')+'</div>'+
     (g?'<div class="gives">→ '+esc(gives)+'</div>':'<div class="gives none">커리어 연결 없음. 해야 하는 일이면 그대로 두세요.</div>')+'</div>'+
     '<div class="row" style="flex-wrap:nowrap">'+(carry?'<button class="ghost act-today">오늘로</button>':'')+'<button class="ghost act-del" aria-label="지우기">×</button></div>'+
     (carry?'':'<textarea class="tnote" rows="1" placeholder="결과·숫자 메모 (예: 수정 2회, 3시간 걸림)">'+esc(t.note||'')+'</textarea>')+
@@ -564,25 +573,29 @@ $('draft').addEventListener('click',async e=>{
   if(e.target.classList.contains('d-del')){draft.splice(+e.target.closest('[data-i]').dataset.i,1);renderDraft()}
   if(e.target.id==='clearDraft'){draft=[];renderDraft()}
   if(e.target.id==='saveDraft'){e.target.disabled=true;const T=today();
-    for(const d of draft.filter(d=>d.text.trim())){await put('tasks',null,{date:T,text:d.text.trim(),goal:d.goal||'',project:d.project||'',work:d.work||'',cat:d.cat||catOfWork(d.work)||'',gives:d.gives||'',done:false,note:'',created:now()})}
+    for(const d of draft.filter(d=>d.text.trim())){await put('tasks',null,{date:d.date||T,text:d.text.trim(),goal:d.goal||'',project:d.project||'',work:d.work||'',cat:d.cat||catOfWork(d.work)||'',gives:d.gives||'',done:false,note:'',created:now()})}
     draft=[];renderDraft();$('dump').value='';$('dump').dispatchEvent(new Event('input',{bubbles:true}));toast('오늘 할 일에 넣었어요.')}
 });
 $('plainBtn').addEventListener('click',()=>{const t=$('dump').value.trim();if(!t)return;draft=plainSplit(t).map(text=>({text,goal:'',gives:''}));renderDraft()});
+async function aiClassify(text){
+  const goals=sortedGoals().map(g=>'- id "'+g.id+'": '+g.name+' (주는 것: '+(g.gives||'')+')').join('\n');
+  const projs=S.projects.map(p=>'- id "'+p.id+'": '+p.name+' ('+(p.org||'')+')').join('\n');
+  const works=WORK.map(c=>'['+c[0]+'] '+c[1].join(' / ')).join('\n');
+  const T=today(),wd='일월화수목금토'[new Date().getDay()];
+  const prompt='너는 한 사람의 하루 할 일을 정리하는 도우미야. 이 사람은 제품·브랜드 디자이너이고, 1줄 요약(가는 방향)은 "'+((S.profile&&S.profile.title)||'')+' ('+((S.profile&&S.profile.line)||'')+')"이야.\n'+
+   '오늘은 '+T+' ('+wd+'요일)이야. 아래 입력은 할 일을 말하듯 쓴 글이야. 이것을 하나씩 실행할 수 있는 짧은 할 일로 나눠.\n'+
+   '규칙:\n1. 할 일 문장은 한국어로, 20자 안팎, 동사로 끝내기.\n2. 각 할 일을 아래 목표 중 가장 맞는 하나에 연결해. 억지로 연결하지 말고, 커리어와 상관없는 일(장보기, 병원, 잡무)은 goal을 빈 문자열로.\n3. 관련 프로젝트가 분명하면 project에 그 id, 아니면 빈 문자열.\n4. gives는 이 일이 끝나면 커리어에 무엇이 남는지 한 줄(25자 안팎, 구체적으로, 과장 금지). goal이 비면 gives도 빈 문자열.\n5. 지금 진행 중인 프로젝트 중 해당하는 게 있으면 work에 아래 항목 이름을 글자 그대로 적어. 없으면 빈 문자열.\n6. 입력에 날짜 단서(내일, 모레, 다음 주 월요일, 1/5 등)가 있으면 date에 YYYY-MM-DD로, 없으면 빈 문자열.\n7. 입력에 없는 일을 만들지 마.\n\n진행 중인 프로젝트(카테고리별):\n'+works+'\n\n목표:\n'+goals+'\n\n프로젝트:\n'+(projs||'(없음)')+
+   '\n\n입력:\n"""\n'+text+'\n"""\n\nJSON만 답해: {"tasks":[{"text":"","goal":"","project":"","work":"","date":"","gives":""}]}';
+  const r=await sample.json(prompt,{modelTier:'default'});
+  const ids=new Set(S.goals.map(g=>g.id)),pids=new Set(S.projects.map(p=>p.id));
+  return (r&&Array.isArray(r.tasks)?r.tasks:[]).map(t=>({text:String(t.text||'').slice(0,200),goal:ids.has(t.goal)?t.goal:'',project:pids.has(t.project)?t.project:'',work:catOfWork(t.work)?t.work:'',cat:catOfWork(t.work),date:/^\d{4}-\d{2}-\d{2}$/.test(String(t.date||''))?t.date:'',gives:ids.has(t.goal)?String(t.gives||'').slice(0,120):''})).filter(t=>t.text);
+}
 $('splitBtn').addEventListener('click',async()=>{
   const text=$('dump').value.trim();if(!text)return $('dump').focus();
   if(!sample){draft=plainSplit(text).map(t=>({text:t,goal:'',gives:''}));renderDraft();$('splitNote').textContent='Claude 연결이 없어 줄 단위로 나눴어요. 목표는 직접 골라 주세요.';return}
   const btn=$('splitBtn');btn.disabled=true;$('splitNote').textContent='나누는 중…';
-  const goals=sortedGoals().map(g=>'- id "'+g.id+'": '+g.name+' (주는 것: '+(g.gives||'')+')').join('\n');
-  const projs=S.projects.map(p=>'- id "'+p.id+'": '+p.name+' ('+(p.org||'')+')').join('\n');
-  const works=WORK.map(c=>'['+c[0]+'] '+c[1].join(' / ')).join('\n');
-  const prompt='너는 한 사람의 하루 할 일을 정리하는 도우미야. 이 사람은 제품·브랜드 디자이너이고, 1줄 요약(가는 방향)은 "'+((S.profile&&S.profile.title)||'')+' ('+((S.profile&&S.profile.line)||'')+')"이야.\n'+
-   '아래 입력은 오늘 할 일을 말하듯 쓴 글이야. 이것을 하나씩 실행할 수 있는 짧은 할 일로 나눠.\n'+
-   '규칙:\n1. 할 일 문장은 한국어로, 20자 안팎, 동사로 끝내기.\n2. 각 할 일을 아래 목표 중 가장 맞는 하나에 연결해. 억지로 연결하지 말고, 커리어와 상관없는 일(장보기, 병원, 잡무)은 goal을 빈 문자열로.\n3. 관련 프로젝트가 분명하면 project에 그 id, 아니면 빈 문자열.\n4. gives는 이 일이 끝나면 커리어에 무엇이 남는지 한 줄(25자 안팎, 구체적으로, 과장 금지). goal이 비면 gives도 빈 문자열.\n5. 지금 진행 중인 프로젝트 중 해당하는 게 있으면 work에 아래 항목 이름을 글자 그대로 적어. 없으면 빈 문자열.\n6. 입력에 없는 일을 만들지 마.\n\n진행 중인 프로젝트(카테고리별):\n'+works+'\n\n목표:\n'+goals+'\n\n프로젝트:\n'+(projs||'(없음)')+
-   '\n\n입력:\n"""\n'+text+'\n"""\n\nJSON만 답해: {"tasks":[{"text":"","goal":"","project":"","work":"","gives":""}]}';
   try{
-    const r=await sample.json(prompt,{modelTier:'default'});
-    const ids=new Set(S.goals.map(g=>g.id)),pids=new Set(S.projects.map(p=>p.id));
-    draft=(r&&Array.isArray(r.tasks)?r.tasks:[]).map(t=>({text:String(t.text||'').slice(0,200),goal:ids.has(t.goal)?t.goal:'',project:pids.has(t.project)?t.project:'',work:catOfWork(t.work)?t.work:'',cat:catOfWork(t.work),gives:ids.has(t.goal)?String(t.gives||'').slice(0,120):''})).filter(t=>t.text);
+    draft=await aiClassify(text);
     if(!draft.length)draft=plainSplit(text).map(t=>({text:t,goal:'',gives:''}));
     $('splitNote').textContent='';
   }catch(e){
@@ -591,6 +604,37 @@ $('splitBtn').addEventListener('click',async()=>{
   }
   btn.disabled=false;renderDraft();
 });
+
+/* ---------- 듀엣에서 자동으로 가져오기 ---------- */
+let inboxBusy=false;
+async function processInbox(){
+  if(inboxBusy||!db||!sample)return;
+  const now5=Date.now()-5*60000;
+  const todo=S.inbox.filter(d=>d.text&&(!d.handled||(d.handled==='processing'&&(d.procAt||0)<now5)));
+  if(!todo.length)return;
+  inboxBusy=true;let n=0;
+  try{
+    for(const d of todo){
+      await patch('inbox',d.id,{handled:'processing',procAt:Date.now()});
+      let items;
+      try{items=await aiClassify(String(d.text).slice(0,6000))}catch(e){items=[]}
+      if(!items.length)items=plainSplit(String(d.text)).map(t=>({text:t,goal:'',gives:''}));
+      for(const t of items){
+        await put('tasks',null,{date:t.date||d.date||today(),text:t.text,goal:t.goal||'',project:t.project||'',work:t.work||'',cat:t.cat||'',gives:t.gives||'',done:false,note:'',created:now(),from:'duet'});n++;
+      }
+      await patch('inbox',d.id,{handled:true,count:items.length,doneAt:now()});
+    }
+    if(n)toast('듀엣에서 '+n+'건 가져와 나눴어요.');
+  }catch(e){console.error(e)}
+  inboxBusy=false;
+}
+function renderInbox(){
+  const box=$('inboxBox');if(!box)return;
+  const last=S.inbox.slice().sort((a,b)=>String(b.created||'').localeCompare(String(a.created||''))).slice(0,5);
+  box.hidden=!last.length;
+  $('inboxList').innerHTML=last.map(d=>'<li style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">'+esc(String(d.text).slice(0,60))+'</div><div class="note">'+esc((d.source||'듀엣')+' · '+(d.date||''))+'</div></div><span class="chip'+(d.handled===true?'':' o')+'">'+(d.handled===true?(d.count||0)+'건 가져옴':'처리 대기')+'</span></li>').join('');
+}
+
 
 /* ---------- 오늘: 목록 동작 ---------- */
 function taskEvents(el){
@@ -608,6 +652,74 @@ function blankEvents(el){el.addEventListener('click',e=>{if(!e.target.classList.
   put('tasks',null,{date:today(),text:li.dataset.blank,goal:S.goals.some(g=>g.id==='g-proof')?'g-proof':'',project:'',gives:'',done:false,note:'',created:now()});toast('오늘 할 일에 넣었어요.')})}
 blankEvents($('blankMini'));blankEvents($('blankList'));
 addEventListener('claude:export',e=>{const T=today();e.detail.setRows('#taskList',S.tasks.filter(t=>t.date===T).map(t=>({'할 일':t.text,'목표':goalOf(t.goal)?.name||'연결 없음','주는 것':t.gives||goalOf(t.goal)?.gives||'','끝냄':t.done?'예':'아니오','메모':t.note||''})))});
+
+/* ---------- Duet 수신함 (Duet Quick → 붙여넣기) ---------- */
+let duetSeen=[];
+const nrm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+const toks=s=>String(s||'').split(/[\s·,\/()\-→>~]+/).map(x=>x.trim()).filter(x=>x.length>=2);
+function classify(text){
+  const T=nrm(text);let best=null,bs=0,second=0;
+  S.works.filter(w=>w.status!=='끝').forEach(w=>{
+    let s=0;const n=nrm(w.name);
+    if(n.length>=2&&T.includes(n))s+=10;
+    toks(w.name).forEach(k=>{if(T.includes(nrm(k)))s+=3});
+    toks(w.cat).forEach(k=>{if(T.includes(nrm(k)))s+=1.5});
+    toks(w.note).forEach(k=>{if(k.length>=3&&T.includes(nrm(k)))s+=0.5});
+    if(s>bs){second=bs;bs=s;best=w}else if(s>second)second=s;
+  });
+  return bs>=3?{work:best.name,cat:best.cat,sure:bs>=6&&bs-second>=2}:{work:'',cat:'',sure:false};
+}
+async function importDuet(items){
+  if(!db)return toast('로그인한 상태에서만 가져올 수 있어요.');
+  const seen=new Set(duetSeen),add=[];
+  for(const it of items){
+    const raw=String(it&&it.id||'').replace(/[^\w-]/g,'').slice(0,40),text=String(it&&it.text||'').trim();
+    if(!raw||!text||seen.has(raw))continue;seen.add(raw);add.push(raw);
+    const c=classify(text),dt=new Date(it.ts||Date.now()),d=isNaN(dt)?today():ymd(dt);
+    await put('tasks','dq-'+raw,{date:d,text:text.slice(0,200),goal:'',project:'',work:c.work,cat:c.cat,gives:'',done:false,note:'',created:now(),from:'duet',review:!c.sure});
+  }
+  if(add.length){duetSeen=[...duetSeen,...add].slice(-400);await put('profile','duet',{ids:duetSeen,updated:now()})}
+  toast(add.length?'Duet에서 '+add.length+'건 가져왔어요.':'새로 가져올 글이 없어요.');if(add.length)setTimeout(()=>runDuetAi(true),600);
+}
+document.addEventListener('paste',e=>{
+  const t=(e.clipboardData&&e.clipboardData.getData('text'))||'';if(!t.startsWith('DUETQ1'))return;
+  e.preventDefault();e.stopPropagation();
+  try{const arr=JSON.parse(t.slice(t.indexOf('\n')+1));if(Array.isArray(arr))importDuet(arr)}catch(err){toast('Duet 데이터를 읽지 못했어요.')}
+},true);
+async function pullClipboard(){
+  try{
+    if(!db||!navigator.clipboard||!navigator.clipboard.readText)return;
+    const t=await navigator.clipboard.readText();if(!t||!t.startsWith('DUETQ1')||t===pullClipboard.last)return;
+    pullClipboard.last=t;const arr=JSON.parse(t.slice(t.indexOf('\n')+1));if(Array.isArray(arr))importDuet(arr);
+  }catch(e){}
+}
+addEventListener('focus',pullClipboard);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullClipboard()});
+function renderDuet(){
+  const list=S.tasks.filter(t=>t.from==='duet'&&t.review).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+  $('duetBox').hidden=!list.length;
+  $('duetList').innerHTML=list.map(t=>'<li data-id="'+esc(t.id)+'" style="grid-template-columns:minmax(0,1fr)"><div class="t">'+esc(t.text)+'</div><div class="row" style="margin-top:6px">'+workSelect(t.work,'dq-work')+'<button class="ghost dq-ok">맞아요</button><button class="ghost dq-del" aria-label="지우기">×</button></div></li>').join('');
+}
+$('duetList').addEventListener('change',e=>{if(!e.target.classList.contains('dq-work'))return;const w=e.target.value;patch('tasks',e.target.closest('li').dataset.id,{work:w,cat:catOfWork(w),review:false})});
+$('duetList').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;const t=S.tasks.find(x=>x.id===li.dataset.id);if(!t)return;
+  if(e.target.classList.contains('dq-ok'))patch('tasks',t.id,{review:false});
+  if(e.target.classList.contains('dq-del'))del('tasks',t,'Duet 글을')});
+$('duetOk').addEventListener('click',()=>S.tasks.filter(t=>t.from==='duet'&&t.review).forEach(t=>patch('tasks',t.id,{review:false})));
+let duetAiBusy=false;
+async function runDuetAi(auto){
+  const list=S.tasks.filter(t=>t.from==='duet'&&t.review);if(!list.length||duetAiBusy)return;
+  if(!sample){if(!auto)toast('Claude 연결이 없어요. 직접 골라 주세요.');return}
+  duetAiBusy=true;const btn=$('duetAi');btn.disabled=true;btn.textContent='분류 중…';
+  const works=WORK.map(c=>'['+c[0]+'] '+c[1].join(' / ')).join('\n');
+  const prompt='아래 글들을 프로젝트 목록 중 하나로 분류해. 맞는 게 없으면 work를 빈 문자열로.\n프로젝트(카테고리별):\n'+works+'\n\n글:\n'+list.map((t,i)=>i+'. '+t.text.slice(0,160)).join('\n')+'\n\nJSON만: {"r":[{"i":0,"work":"프로젝트 이름 그대로"}]}';
+  try{const r=await sample.json(prompt,{modelTier:'quick'});
+    let n=0;(r&&Array.isArray(r.r)?r.r:[]).forEach(x=>{const t=list[x.i];if(t&&catOfWork(x.work)){n++;patch('tasks',t.id,{work:x.work,cat:catOfWork(x.work),review:false})}});
+    toast(auto?'Duet 글 '+n+'건을 자동으로 분류했어요.':'분류했어요. 남은 건 직접 골라 주세요.')}
+  catch(e){if(!auto)toast(e&&e.code==='rate_limited'?'잠시 뒤 다시 해 주세요.':'Claude가 답하지 못했어요.')}
+  duetAiBusy=false;btn.disabled=false;btn.textContent='Claude로 분류';
+}
+$('duetAi').addEventListener('click',()=>runDuetAi(false));
+
 
 /* ---------- 커리어 ---------- */
 $('saveProfile').addEventListener('click',async()=>{await put('profile','main',{title:$('pTitle').value.trim(),line:$('pLine').value.trim().replace(/^\(|\)$/g,''),updated:now()});$('profileNote').textContent='저장했어요.'});
@@ -744,12 +856,13 @@ render();
   const timer=setTimeout(()=>banner('데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요.'),10000);
   db=await C.use('db').catch(()=>null);
   if(!db){clearTimeout(timer);banner('로그인한 상태에서만 저장돼요.');return}
-  const settle=()=>{if(loaded.size>=9){clearTimeout(timer);banner('')}};
-  ['goals','tasks','works','projects','assets','holdings','treasure','archive'].forEach(c=>{
+  const settle=()=>{if(loaded.size>=10){clearTimeout(timer);banner('')}};
+  ['goals','tasks','works','inbox','projects','assets','holdings','treasure','archive'].forEach(c=>{
     db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(c==='works'&&!s.metadata.fromCache&&!s.docs.length)seedWorks();if(!s.metadata.fromCache){loaded.add(c);settle()}render()},e=>{clearTimeout(timer);banner('데이터 연결이 끊겼어요. 페이지를 다시 열어 주세요.');console.error(e)});
   });
+  db.doc('profile/duet').onSnapshot(s=>{duetSeen=s.exists?(s.data().ids||[]):[]},e=>console.error(e));
   db.doc('profile/main').onSnapshot(s=>{S.profile=s.exists?s.data():null;if(!s.metadata.fromCache){loaded.add('profile');settle()}render()},e=>console.error(e));
-  sample=await C.use('sample').catch(()=>null);
+  sample=await C.use('sample').catch(()=>null);processInbox();runDuetAi(true);
 })();
 }
 </script>
