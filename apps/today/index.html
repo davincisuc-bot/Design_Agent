@@ -46,6 +46,14 @@ section.view{display:none}section.view.on{display:block}
 .banner{background:var(--redbg);color:var(--red);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:15px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.plan-mode.on,.cat-f.on{background:var(--tealbg);color:var(--teal)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk .d{border:1px solid var(--line,#ddd);border-radius:6px;padding:4px;min-height:84px;cursor:pointer;font-size:13px;overflow:hidden}
+.wk .d.sel{outline:2px solid var(--teal)}.wk .d.td{background:var(--tealbg)}.wk .d.dim{opacity:.45}
+.wk .d b{display:block;font-size:13px}.wk .d .it{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.wk .d .it.done{text-decoration:line-through;opacity:.55}
+.wk .h{font-size:12px;text-align:center;color:var(--mute)}
+@media(max-width:600px){.wk .d{min-height:60px;font-size:11px}.wk .d .it{font-size:11px}}
 .box{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 140px}.row>button{flex:0 0 auto}
@@ -137,7 +145,22 @@ body.company .private{display:none!important}
         </div>
         <div class="box">
           <h2>오늘 할 일</h2>
+          <div id="catBar" class="row" style="margin-bottom:8px"></div>
           <ul class="list" id="taskList" data-dyn></ul>
+        </div>
+        <div class="box" id="planBox">
+          <h2>일정</h2>
+          <div class="row" style="margin-bottom:8px">
+            <button class="ghost plan-mode" data-mode="week">주간</button>
+            <button class="ghost plan-mode" data-mode="month">달력</button>
+            <span style="flex:1"></span>
+            <button class="ghost" id="planPrev" aria-label="이전">◀</button>
+            <b id="planLabel"></b>
+            <button class="ghost" id="planNext" aria-label="다음">▶</button>
+            <button class="ghost" id="planNow">오늘</button>
+          </div>
+          <div id="planGrid" data-dyn></div>
+          <div id="planDay" data-dyn></div>
         </div>
         <div class="box" id="carryBox">
           <h3>지난 날 못 끝낸 일</h3>
@@ -299,6 +322,17 @@ const won=n=>(Math.round(Number(n)||0)).toLocaleString('ko-KR')+'원';
 const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(/[^\d.-]/g,''));return isFinite(n)?n:null};
 const TAGS=['실측','기억','계산','목표','빈칸'];
 const tagCls={'실측':'chip','기억':'chip o','계산':'chip g','목표':'chip go','빈칸':'chip r'};
+const WORK=[
+ ['본업 · 팜베이',['요리엔 리옹','리빙디자인페어 2027','크몽']],
+ ['제품·브랜드 사업',['플라스틱 베이커리 리뉴얼','햄버거 병뚜껑 키링','부처님 말씀 무드등','D 테이블','사출기 이전','집 단기 렌탈']],
+ ['부업 · 의뢰',['동네형 부업','촬영 알바','촬영 포트폴리오','촬영용 계정·프로필']],
+ ['서비스·프로그램 런칭',['헤어스타일 프로그램','TCI 해석 서비스','기사 비교 프로그램']],
+ ['AI 에이전트·도구',['오늘에서 커리어로','마케팅 에이전트','콘텐츠 기획자 에이전트','디자인 DB → 감식안 → 시안 수정','얼굴 없는 인스타']],
+ ['개인 도구·정리',['자산 관리 프로그램','포장지 일본어 공부','자격증 3개','풍납동의 현인','플라스틱 베이커리 장부','토스 키링 성과 정리']]
+];
+const catOfWork=w=>{const c=WORK.find(c=>c[1].includes(w));return c?c[0]:''};
+function workSelect(sel,cls){return '<select class="'+(cls||'')+'" aria-label="진행 중인 프로젝트"><option value="">프로젝트 없음</option>'+WORK.map(c=>'<optgroup label="'+esc(c[0])+'">'+c[1].map(w=>'<option value="'+esc(w)+'"'+(w===sel?' selected':'')+'>'+esc(w)+'</option>').join('')+'</optgroup>').join('')+'</select>'}
+let catFilter='',planMode='week',planBase=new Date(),planSel=null;
 const goalOf=id=>S.goals.find(g=>g.id===id);
 const projOf=id=>S.projects.find(p=>p.id===id);
 const sortedGoals=()=>[...S.goals].sort((a,b)=>(a.order??99)-(b.order??99));
@@ -337,7 +371,7 @@ function editingNow(){const a=document.activeElement;return a&&a.closest&&a.clos
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!editingNow()){pending=false;render()}},0));
 function render(){
   if(editingNow()){pending=true;return}
-  renderCompass();renderToday();renderCareer();renderRecords();renderAssets();renderTreasure();
+  renderCompass();renderToday();renderPlan();renderCareer();renderRecords();renderAssets();renderTreasure();
 }
 function renderCompass(){
   const p=S.profile||{};
@@ -352,7 +386,7 @@ function taskLi(t,carry){
   return '<li data-id="'+esc(t.id)+'" class="'+(t.done?'done':'')+'">'+
     '<input type="checkbox" class="chk" aria-label="끝냄"'+(t.done?' checked':'')+'>'+
     '<div><div class="t">'+esc(t.text)+'</div>'+
-    '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'<span class="chip g">연결 없음</span>')+(p?'<span class="chip o">'+esc(p.name)+'</span>':'')+(carry?'<span class="chip g">'+esc(t.date)+'</span>':'')+'</div>'+
+    '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'<span class="chip g">연결 없음</span>')+(p?'<span class="chip o">'+esc(p.name)+'</span>':'')+(t.work?'<span class="chip go">'+esc((t.cat||catOfWork(t.work))+' · '+t.work)+'</span>':'')+(carry?'<span class="chip g">'+esc(t.date)+'</span>':'')+'</div>'+
     (g?'<div class="gives">→ '+esc(gives)+'</div>':'<div class="gives none">커리어 연결 없음. 해야 하는 일이면 그대로 두세요.</div>')+'</div>'+
     '<div class="row" style="flex-wrap:nowrap">'+(carry?'<button class="ghost act-today">오늘로</button>':'')+'<button class="ghost act-del" aria-label="지우기">×</button></div>'+
     (carry?'':'<textarea class="tnote" rows="1" placeholder="결과·숫자 메모 (예: 수정 2회, 3시간 걸림)">'+esc(t.note||'')+'</textarea>')+
@@ -362,7 +396,12 @@ function renderToday(){
   const d=new Date();$('todayTitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일';
   const T=today();
   const mine=S.tasks.filter(t=>t.date===T).sort((a,b)=>(a.done-b.done)||String(a.created).localeCompare(String(b.created)));
-  $('taskList').innerHTML=mine.length?mine.map(t=>taskLi(t)).join(''):'<li class="empty" style="display:block">아직 없어요. 위에 오늘 할 일을 적어 보세요.</li>';
+  const catOf=t=>t.cat||catOfWork(t.work)||'';
+  const cats=WORK.map(c=>c[0]).concat(['프로젝트 없음']);
+  const cnt=c=>mine.filter(t=>(catOf(t)||'프로젝트 없음')===c).length;
+  $('catBar').innerHTML=mine.length?['전체'].concat(cats.filter(c=>cnt(c))).map(c=>'<button class="ghost cat-f'+((c==='전체'&&!catFilter)||c===catFilter?' on':'')+'" data-cat="'+esc(c==='전체'?'':c)+'"'+((c==='전체'&&!catFilter)||c===catFilter?' style="background:var(--tealbg);color:var(--teal)"':'')+'>'+esc(c)+(c==='전체'?' '+mine.length:' '+cnt(c))+'</button>').join(''):'';
+  const shown=catFilter?mine.filter(t=>(catOf(t)||'프로젝트 없음')===catFilter):mine;
+  $('taskList').innerHTML=shown.length?shown.map(t=>taskLi(t)).join(''):'<li class="empty" style="display:block">아직 없어요. 위에 오늘 할 일을 적어 보세요.</li>';
   const carry=S.tasks.filter(t=>!t.done&&t.date<T).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   $('carryBox').hidden=!carry.length;$('carryList').innerHTML=carry.map(t=>taskLi(t,true)).join('');
   const done=mine.filter(t=>t.done).length,linked=mine.filter(t=>goalOf(t.goal)).length;
@@ -410,20 +449,60 @@ function renderCareer(){
 }
 
 /* ---------- 오늘: 나누기 ---------- */
+$('catBar').addEventListener('click',e=>{const b=e.target.closest('.cat-f');if(!b)return;catFilter=b.dataset.cat;renderToday()});
+function renderPlan(){
+  if(!$('planGrid'))return;
+  const T=today();if(!planSel)planSel=T;
+  document.querySelectorAll('.plan-mode').forEach(b=>b.classList.toggle('on',b.dataset.mode===planMode));
+  const by={};S.tasks.forEach(t=>{(by[t.date]=by[t.date]||[]).push(t)});
+  const mk=(dt,dim)=>{const k=ymd(dt),a=(by[k]||[]).slice().sort((x,y)=>(x.done-y.done)||String(x.created).localeCompare(String(y.created)));
+    return '<div class="d'+(k===planSel?' sel':'')+(k===T?' td':'')+(dim?' dim':'')+'" data-date="'+k+'"><b>'+dt.getDate()+'</b>'+a.slice(0,planMode==='week'?6:3).map(t=>'<span class="it'+(t.done?' done':'')+'">'+esc(t.text)+'</span>').join('')+(a.length>(planMode==='week'?6:3)?'<span class="it">+'+(a.length-(planMode==='week'?6:3))+'</span>':'')+'</div>'};
+  const head='<div class="wk">'+'일월화수목금토'.split('').map(x=>'<div class="h">'+x+'</div>').join('')+'</div>';
+  let cells=[],label='';
+  if(planMode==='week'){
+    const st=new Date(planBase);st.setDate(st.getDate()-st.getDay());
+    for(let i=0;i<7;i++){const d=new Date(st);d.setDate(st.getDate()+i);cells.push(mk(d))}
+    const en=new Date(st);en.setDate(st.getDate()+6);label=(st.getMonth()+1)+'/'+st.getDate()+' – '+(en.getMonth()+1)+'/'+en.getDate();
+  }else{
+    const f=new Date(planBase.getFullYear(),planBase.getMonth(),1),st=new Date(f);st.setDate(1-f.getDay());
+    const last=new Date(planBase.getFullYear(),planBase.getMonth()+1,0),n=Math.ceil((f.getDay()+last.getDate())/7)*7;
+    for(let i=0;i<n;i++){const d=new Date(st);d.setDate(st.getDate()+i);cells.push(mk(d,d.getMonth()!==planBase.getMonth()))}
+    label=planBase.getFullYear()+'년 '+(planBase.getMonth()+1)+'월';
+  }
+  $('planLabel').textContent=label;
+  $('planGrid').innerHTML=head+'<div class="wk">'+cells.join('')+'</div>';
+  const day=(by[planSel]||[]).slice().sort((x,y)=>(x.done-y.done)||String(x.created).localeCompare(String(y.created)));
+  const dd=new Date(planSel+'T00:00:00');
+  $('planDay').innerHTML='<h3 style="margin-top:12px">'+(dd.getMonth()+1)+'월 '+dd.getDate()+'일 '+'일월화수목금토'[dd.getDay()]+'요일</h3>'+
+    '<div class="row" style="margin:6px 0"><input id="planText" placeholder="이 날 할 일 (Enter)" style="flex:1;min-width:140px">'+workSelect('', 'plan-work')+'<button class="pri" id="planAdd">넣기</button></div>'+
+    '<ul class="list">'+(day.length?day.map(t=>taskLi(t)).join(''):'<li class="empty" style="display:block">이 날은 비어 있어요.</li>')+'</ul>';
+}
+$('planBox').addEventListener('click',async e=>{
+  const m=e.target.closest('.plan-mode');if(m){planMode=m.dataset.mode;renderPlan();return}
+  const dcell=e.target.closest('.d[data-date]');if(dcell){planSel=dcell.dataset.date;renderPlan();return}
+  const step=e.target.id==='planPrev'?-1:e.target.id==='planNext'?1:0;
+  if(step){if(planMode==='week')planBase.setDate(planBase.getDate()+7*step);else planBase=new Date(planBase.getFullYear(),planBase.getMonth()+step,1);renderPlan();return}
+  if(e.target.id==='planNow'){planBase=new Date();planSel=today();renderPlan();return}
+  if(e.target.id==='planAdd')addPlan();
+});
+async function addPlan(){const i=$('planText'),t=i.value.trim();if(!t)return i.focus();const w=document.querySelector('.plan-work').value;
+  await put('tasks',null,{date:planSel,text:t.slice(0,120),goal:'',project:'',work:w,cat:catOfWork(w),gives:'',done:false,note:'',created:now()});i.value='';toast('넣었어요.');setTimeout(()=>{renderPlan();const n=$('planText');if(n)n.focus()},400)}
+$('planBox').addEventListener('keydown',e=>{if(e.target.id==='planText'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();addPlan()}});
+taskEvents($('planDay'));
 function plainSplit(text){return text.split(/\n|(?:,|，|그리고|그 다음에|다음엔|하고 나서)\s*/).map(s=>s.trim().replace(/[.。]$/,'')).filter(s=>s.length>1)}
 function renderDraft(){
   if(!draft.length){$('draft').innerHTML='';return}
   $('draft').innerHTML='<div style="margin-top:14px"><p class="note">이렇게 나눴어요. 고치고 저장하세요.</p>'+draft.map((d,i)=>
-   '<div class="row" data-i="'+i+'" style="margin:6px 0"><input class="d-text" value="'+esc(d.text)+'" aria-label="할 일">'+goalSelect(d.goal,'d-goal')+'<button class="ghost d-del" aria-label="빼기">×</button>'+(d.gives?'<div class="gives" style="flex-basis:100%">→ '+esc(d.gives)+'</div>':'')+'</div>').join('')+
+   '<div class="row" data-i="'+i+'" style="margin:6px 0"><input class="d-text" value="'+esc(d.text)+'" aria-label="할 일">'+goalSelect(d.goal,'d-goal')+workSelect(d.work,'d-work')+'<button class="ghost d-del" aria-label="빼기">×</button>'+(d.gives?'<div class="gives" style="flex-basis:100%">→ '+esc(d.gives)+'</div>':'')+'</div>').join('')+
    '<div class="row"><button class="pri" id="saveDraft">오늘 할 일로 저장</button><button id="clearDraft">취소</button></div></div>';
 }
 $('draft').addEventListener('input',e=>{const r=e.target.closest('[data-i]');if(!r)return;const d=draft[+r.dataset.i];if(e.target.classList.contains('d-text'))d.text=e.target.value});
-$('draft').addEventListener('change',e=>{const r=e.target.closest('[data-i]');if(r&&e.target.classList.contains('d-goal')){const d=draft[+r.dataset.i];d.goal=e.target.value;d.gives=''}});
+$('draft').addEventListener('change',e=>{const r=e.target.closest('[data-i]');if(!r)return;const d=draft[+r.dataset.i];if(e.target.classList.contains('d-goal')){d.goal=e.target.value;d.gives=''}if(e.target.classList.contains('d-work')){d.work=e.target.value;d.cat=catOfWork(d.work)}});
 $('draft').addEventListener('click',async e=>{
   if(e.target.classList.contains('d-del')){draft.splice(+e.target.closest('[data-i]').dataset.i,1);renderDraft()}
   if(e.target.id==='clearDraft'){draft=[];renderDraft()}
   if(e.target.id==='saveDraft'){e.target.disabled=true;const T=today();
-    for(const d of draft.filter(d=>d.text.trim())){await put('tasks',null,{date:T,text:d.text.trim(),goal:d.goal||'',project:d.project||'',gives:d.gives||'',done:false,note:'',created:now()})}
+    for(const d of draft.filter(d=>d.text.trim())){await put('tasks',null,{date:T,text:d.text.trim(),goal:d.goal||'',project:d.project||'',work:d.work||'',cat:d.cat||catOfWork(d.work)||'',gives:d.gives||'',done:false,note:'',created:now()})}
     draft=[];renderDraft();$('dump').value='';$('dump').dispatchEvent(new Event('input',{bubbles:true}));toast('오늘 할 일에 넣었어요.')}
 });
 $('plainBtn').addEventListener('click',()=>{const t=$('dump').value.trim();if(!t)return;draft=plainSplit(t).map(text=>({text,goal:'',gives:''}));renderDraft()});
@@ -433,14 +512,15 @@ $('splitBtn').addEventListener('click',async()=>{
   const btn=$('splitBtn');btn.disabled=true;$('splitNote').textContent='나누는 중…';
   const goals=sortedGoals().map(g=>'- id "'+g.id+'": '+g.name+' (주는 것: '+(g.gives||'')+')').join('\n');
   const projs=S.projects.map(p=>'- id "'+p.id+'": '+p.name+' ('+(p.org||'')+')').join('\n');
+  const works=WORK.map(c=>'['+c[0]+'] '+c[1].join(' / ')).join('\n');
   const prompt='너는 한 사람의 하루 할 일을 정리하는 도우미야. 이 사람은 제품·브랜드 디자이너이고, 1줄 요약(가는 방향)은 "'+((S.profile&&S.profile.title)||'')+' ('+((S.profile&&S.profile.line)||'')+')"이야.\n'+
    '아래 입력은 오늘 할 일을 말하듯 쓴 글이야. 이것을 하나씩 실행할 수 있는 짧은 할 일로 나눠.\n'+
-   '규칙:\n1. 할 일 문장은 한국어로, 20자 안팎, 동사로 끝내기.\n2. 각 할 일을 아래 목표 중 가장 맞는 하나에 연결해. 억지로 연결하지 말고, 커리어와 상관없는 일(장보기, 병원, 잡무)은 goal을 빈 문자열로.\n3. 관련 프로젝트가 분명하면 project에 그 id, 아니면 빈 문자열.\n4. gives는 이 일이 끝나면 커리어에 무엇이 남는지 한 줄(25자 안팎, 구체적으로, 과장 금지). goal이 비면 gives도 빈 문자열.\n5. 입력에 없는 일을 만들지 마.\n\n목표:\n'+goals+'\n\n프로젝트:\n'+(projs||'(없음)')+
-   '\n\n입력:\n"""\n'+text+'\n"""\n\nJSON만 답해: {"tasks":[{"text":"","goal":"","project":"","gives":""}]}';
+   '규칙:\n1. 할 일 문장은 한국어로, 20자 안팎, 동사로 끝내기.\n2. 각 할 일을 아래 목표 중 가장 맞는 하나에 연결해. 억지로 연결하지 말고, 커리어와 상관없는 일(장보기, 병원, 잡무)은 goal을 빈 문자열로.\n3. 관련 프로젝트가 분명하면 project에 그 id, 아니면 빈 문자열.\n4. gives는 이 일이 끝나면 커리어에 무엇이 남는지 한 줄(25자 안팎, 구체적으로, 과장 금지). goal이 비면 gives도 빈 문자열.\n5. 지금 진행 중인 프로젝트 중 해당하는 게 있으면 work에 아래 항목 이름을 글자 그대로 적어. 없으면 빈 문자열.\n6. 입력에 없는 일을 만들지 마.\n\n진행 중인 프로젝트(카테고리별):\n'+works+'\n\n목표:\n'+goals+'\n\n프로젝트:\n'+(projs||'(없음)')+
+   '\n\n입력:\n"""\n'+text+'\n"""\n\nJSON만 답해: {"tasks":[{"text":"","goal":"","project":"","work":"","gives":""}]}';
   try{
     const r=await sample.json(prompt,{modelTier:'default'});
     const ids=new Set(S.goals.map(g=>g.id)),pids=new Set(S.projects.map(p=>p.id));
-    draft=(r&&Array.isArray(r.tasks)?r.tasks:[]).map(t=>({text:String(t.text||'').slice(0,200),goal:ids.has(t.goal)?t.goal:'',project:pids.has(t.project)?t.project:'',gives:ids.has(t.goal)?String(t.gives||'').slice(0,120):''})).filter(t=>t.text);
+    draft=(r&&Array.isArray(r.tasks)?r.tasks:[]).map(t=>({text:String(t.text||'').slice(0,200),goal:ids.has(t.goal)?t.goal:'',project:pids.has(t.project)?t.project:'',work:catOfWork(t.work)?t.work:'',cat:catOfWork(t.work),gives:ids.has(t.goal)?String(t.gives||'').slice(0,120):''})).filter(t=>t.text);
     if(!draft.length)draft=plainSplit(text).map(t=>({text:t,goal:'',gives:''}));
     $('splitNote').textContent='';
   }catch(e){
