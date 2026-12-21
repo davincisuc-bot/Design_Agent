@@ -1,0 +1,112 @@
+package main
+
+import (
+	"bufio"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+)
+
+type Config struct {
+	Hotkey      byte
+	HotkeyLabel string
+	URL         string
+	TitleMatch  string
+	ClickInput  bool
+	ClickXRatio float64
+	ClickYUp    int
+	Browser     string
+	LoadWaitMs  int
+	Theme       string // "auto", "dark", "light"
+}
+
+func defaultConfig() Config {
+	return Config{
+		Hotkey:      'D',
+		HotkeyLabel: "D",
+		URL:         "https://claude.ai/duet",
+		TitleMatch:  "Duet",
+		ClickInput:  true,
+		ClickXRatio: 0.5,
+		ClickYUp:    70,
+		Browser:     "auto",
+		LoadWaitMs:  3500,
+		Theme:       "auto",
+	}
+}
+
+func exeDir() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return "."
+	}
+	return filepath.Dir(exe)
+}
+
+func loadConfig() Config {
+	cfg := defaultConfig()
+	iniPath := filepath.Join(exeDir(), "duet-quick.ini")
+	f, err := os.Open(iniPath)
+	if err != nil {
+		return cfg
+	}
+	defer f.Close()
+
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		line := strings.TrimSpace(sc.Text())
+		if line == "" || strings.HasPrefix(line, ";") || strings.HasPrefix(line, "#") {
+			continue
+		}
+		eq := strings.IndexByte(line, '=')
+		if eq <= 0 {
+			continue
+		}
+		k := strings.ToLower(strings.TrimSpace(line[:eq]))
+		v := strings.TrimSpace(line[eq+1:])
+		switch k {
+		case "hotkey":
+			if len(v) > 0 {
+				ch := strings.ToUpper(v)[0]
+				if ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' {
+					cfg.Hotkey = ch
+					cfg.HotkeyLabel = string(ch)
+				}
+			}
+		case "url":
+			if v != "" {
+				cfg.URL = v
+			}
+		case "title_match":
+			if v != "" {
+				cfg.TitleMatch = v
+			}
+		case "click_input":
+			cfg.ClickInput = v == "1" || strings.EqualFold(v, "true")
+		case "click_x_ratio":
+			if fval, err := strconv.ParseFloat(v, 64); err == nil && fval >= 0.05 && fval <= 0.95 {
+				cfg.ClickXRatio = fval
+			}
+		case "click_y_up":
+			if ival, err := strconv.Atoi(v); err == nil && ival >= 0 {
+				cfg.ClickYUp = ival
+			}
+		case "browser":
+			lv := strings.ToLower(v)
+			if lv == "auto" || lv == "chrome" || lv == "msedge" {
+				cfg.Browser = lv
+			}
+		case "load_wait_ms":
+			if ival, err := strconv.Atoi(v); err == nil && ival >= 500 {
+				cfg.LoadWaitMs = ival
+			}
+		case "theme":
+			lv := strings.ToLower(v)
+			if lv == "auto" || lv == "dark" || lv == "light" {
+				cfg.Theme = lv
+			}
+		}
+	}
+	return cfg
+}
