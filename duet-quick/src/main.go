@@ -23,10 +23,11 @@ type config struct {
 	clickX     float64 // 클릭 위치: 창 가로 비율
 	clickYUp   int     // 클릭 위치: 창 아래에서 위로 px
 	loadWaitMs int     // 새로 열었을 때 로딩 대기
+	browser    string  // auto | chrome | msedge
 }
 
 var cfg = config{hotkey: "D", url: "https://claude.ai/duet", titleMatch: "Duet",
-	clickInput: true, clickX: 0.5, clickYUp: 70, loadWaitMs: 3500}
+	clickInput: true, clickX: 0.5, clickYUp: 70, loadWaitMs: 3500, browser: "auto"}
 
 func loadConfig() {
 	exe, err := os.Executable()
@@ -66,6 +67,8 @@ func loadConfig() {
 			if n, e := strconv.Atoi(v); e == nil {
 				cfg.clickYUp = n
 			}
+		case "browser":
+			cfg.browser = strings.ToLower(v)
 		case "load_wait_ms":
 			if n, e := strconv.Atoi(v); e == nil {
 				cfg.loadWaitMs = n
@@ -517,14 +520,40 @@ func findDuet() uintptr {
 	return found
 }
 
-func launchDuet() {
-	c := exec.Command("cmd", "/c", "start", "", "msedge", "--app="+cfg.url)
-	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
-	if c.Run() != nil {
-		c2 := exec.Command("cmd", "/c", "start", "", cfg.url)
-		c2.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
-		c2.Run()
+func browserPath(name string) string {
+	var rel string
+	if name == "chrome" {
+		rel = `Google\Chrome\Application\chrome.exe`
+	} else {
+		rel = `Microsoft\Edge\Application\msedge.exe`
 	}
+	for _, env := range []string{"ProgramFiles", "ProgramFiles(x86)", "LocalAppData"} {
+		if base := os.Getenv(env); base != "" {
+			p := filepath.Join(base, rel)
+			if _, err := os.Stat(p); err == nil {
+				return p
+			}
+		}
+	}
+	return ""
+}
+
+// Duet을 앱 창으로 연다. 설치된 Chrome → Edge → 기본 브라우저 순서(설정으로 고정 가능).
+func launchDuet() {
+	order := []string{"chrome", "msedge"}
+	if cfg.browser == "chrome" || cfg.browser == "msedge" {
+		order = []string{cfg.browser}
+	}
+	for _, b := range order {
+		if p := browserPath(b); p != "" {
+			if exec.Command(p, "--app="+cfg.url).Start() == nil {
+				return
+			}
+		}
+	}
+	c := exec.Command("cmd", "/c", "start", "", cfg.url)
+	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	c.Run()
 }
 
 func getClipText() (string, bool) {

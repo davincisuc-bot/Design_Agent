@@ -4,7 +4,7 @@
 API 키나 로그인 정보는 쓰지 않고, 이미 로그인된 Duet 창에 붙여넣어 보냅니다. 설치할 프로그램 없이 exe 하나로 실행됩니다.
 
 ## 사용 (한 번만 준비)
-1. Edge로 https://claude.ai/duet 접속 → `···` → 앱 → *이 사이트를 앱으로 설치* → 로그인해 두기.
+1. Chrome(또는 Edge)으로 https://claude.ai/duet 접속 → 메뉴 → *페이지를 앱으로 설치*(Chrome: 저장 및 공유 → 페이지를 앱으로 설치; Edge: 앱 → 이 사이트를 앱으로 설치) → 로그인해 두기. Duet 창이 없으면 프로그램이 Chrome → Edge 순서로 알아서 앱 창을 엽니다.
 2. `duet-quick.exe` 더블클릭. 작업표시줄 트레이(숨겨진 아이콘)에 아이콘이 생깁니다.
 3. 자동 시작: `Win+R` → `shell:startup` 폴더에 `duet-quick.exe` 바로가기를 넣으세요.
 
@@ -17,6 +17,7 @@ API 키나 로그인 정보는 쓰지 않고, 이미 로그인된 Duet 창에 �
 ## 설정
 `duet-quick.exe`와 같은 폴더에 `duet-quick.ini`를 두면 단축키, 입력칸 클릭 위치 등을 바꿀 수 있습니다(파일 안 주석 참고).
 - 글이 입력칸에 안 들어가면 `click_y_up` 조정 또는 `click_input=0`
+- Firefox 등 Chrome/Edge가 아닌 브라우저로 연 창은 찾지 못합니다.
 - Duet 창을 못 찾으면 `title_match`를 실제 창 제목 글자로
 
 ## 참고

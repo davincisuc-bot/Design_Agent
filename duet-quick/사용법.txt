@@ -1,0 +1,9 @@
+Duet Quick 사용법
+1) Chrome으로 https://claude.ai/duet 접속 -> 메뉴(⋮) -> 저장 및 공유 -> 페이지를 앱으로 설치 -> 로그인
+2) 이 폴더 전체를 원하는 곳에 풀기 (예: C:\DuetQuick)
+3) duet-quick.exe 더블클릭 (트레이에 아이콘이 생김)
+4) Ctrl+Alt+D -> 입력창 -> Enter 전송 / Shift+Enter 줄바꿈 / Esc 취소
+5) 자동 시작: Win+R -> shell:startup -> duet-quick.exe 바로가기를 넣기
+종료: 트레이 아이콘 우클릭 -> 종료
+설정: duet-quick.ini (자세한 설명은 README.md)
+"SmartScreen" 경고가 뜨면 [추가 정보] -> [실행]
