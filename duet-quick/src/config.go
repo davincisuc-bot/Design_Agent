@@ -20,6 +20,7 @@ type Config struct {
 	LoadWaitMs  int
 	Theme       string // "auto", "dark", "light"
 	Opacity     int    // 흰 테마 창 불투명도(%)
+	AppShortcut string // Duet 앱 바로가기(.lnk) 경로 (비우면 자동으로 찾음)
 }
 
 func defaultConfig() Config {
@@ -94,6 +95,8 @@ func loadConfig() Config {
 			if ival, err := strconv.Atoi(v); err == nil && ival >= 0 {
 				cfg.ClickYUp = ival
 			}
+		case "app_shortcut":
+			cfg.AppShortcut = strings.Trim(v, `"`)
 		case "browser":
 			lv := strings.ToLower(v)
 			if lv == "auto" || lv == "chrome" || lv == "msedge" {

@@ -88,13 +88,22 @@ func browserPath(pref string) string {
 }
 
 func launchDuet(cfg Config, exclude1, exclude2 uintptr) uintptr {
-	bin := browserPath(cfg.Browser)
-	if bin == "" {
-		return 0
-	}
-	cmd := exec.Command(bin, "--app="+cfg.URL)
-	if err := cmd.Start(); err != nil {
-		return 0
+	if lnk := findDuetShortcut(cfg); lnk != "" {
+		// Chrome에서 만든 Duet 앱 바로가기: 작업 표시줄 고정 시에도 Duet 아이콘 유지
+		c := exec.Command("cmd", "/c", "start", "", lnk)
+		c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+		if c.Run() != nil {
+			return 0
+		}
+	} else {
+		bin := browserPath(cfg.Browser)
+		if bin == "" {
+			return 0
+		}
+		cmd := exec.Command(bin, "--app="+cfg.URL)
+		if err := cmd.Start(); err != nil {
+			return 0
+		}
 	}
 	deadline := time.Now().Add(time.Duration(cfg.LoadWaitMs) * time.Millisecond)
 	for time.Now().Before(deadline) {
@@ -338,4 +347,44 @@ func isBrowserProcess(hwnd uintptr) bool {
 	}
 	name := strings.ToLower(filepath.Base(syscall.UTF16ToString(buf[:n])))
 	return name == "chrome.exe" || name == "msedge.exe"
+}
+
+// findDuetShortcut: Chrome/Edge에서 만든 Duet 앱 바로가기(.lnk)를 찾는다.
+// duet-quick.ini 의 app_shortcut 이 있으면 그것을 쓴다.
+func findDuetShortcut(cfg Config) string {
+	if cfg.AppShortcut != "" {
+		if _, err := os.Stat(cfg.AppShortcut); err == nil {
+			return cfg.AppShortcut
+		}
+	}
+	programs := filepath.Join(os.Getenv("APPDATA"), `Microsoft\Windows\Start Menu\Programs`)
+	dirs := []string{
+		filepath.Join(programs, "Chrome Apps"),
+		filepath.Join(programs, "Chrome 앱"),
+		programs, // Edge 앱 바로가기
+		filepath.Join(os.Getenv("USERPROFILE"), "Desktop"),
+		filepath.Join(os.Getenv("OneDrive"), "Desktop"),
+		filepath.Join(os.Getenv("OneDrive"), "바탕 화면"),
+	}
+	needle := strings.ToLower(cfg.TitleMatch)
+	for _, d := range dirs {
+		if !filepath.IsAbs(d) { // 환경 변수가 비어 있으면 건너뜀
+			continue
+		}
+		entries, err := os.ReadDir(d)
+		if err != nil {
+			continue
+		}
+		for _, e := range entries {
+			name := strings.ToLower(e.Name())
+			if e.IsDir() || !strings.HasSuffix(name, ".lnk") {
+				continue
+			}
+			// 이 프로그램(Duet Quick) 바로가기는 제외
+			if strings.Contains(name, needle) && !strings.Contains(name, "quick") {
+				return filepath.Join(d, e.Name())
+			}
+		}
+	}
+	return ""
 }

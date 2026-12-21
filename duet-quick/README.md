@@ -8,6 +8,17 @@ API 키나 로그인 정보는 쓰지 않고, 이미 로그인된 Duet 창에 �
 2. `duet-quick.exe` 더블클릭. 작업표시줄 트레이(숨겨진 아이콘)에 아이콘이 생깁니다.
 3. 자동 시작: `Win+R` → `shell:startup` 폴더에 `duet-quick.exe` 바로가기를 넣으세요.
 
+## 작업 표시줄에 Duet 고정하기 (Duet 아이콘 유지)
+프로그램이 자동으로 연 Duet 창을 그대로 고정하면 Chrome 아이콘으로 바뀝니다(Chrome이 그 창을 자기 창으로 취급).
+한 번만 아래처럼 Duet 앱 바로가기를 만들어 두세요.
+1. 지금 고정된 Chrome 모양 아이콘은 *작업 표시줄에서 제거*
+2. Chrome에서 https://claude.ai/duet 열기 → 메뉴(⋮) → *전송, 저장, 공유* → *바로가기 만들기…*
+3. 이름을 `Claude Duet`로 하고 *창으로 열기* 체크 → 만들기
+4. 바탕 화면(또는 시작 메뉴)의 `Claude Duet` 아이콘을 실행 → 작업 표시줄 아이콘 우클릭 → *작업 표시줄에 고정*
+
+이후 Duet Quick은 Duet 창이 없을 때 이 바로가기를 찾아 엽니다(이름에 "Duet"이 들어간 바로가기를 시작 메뉴·바탕 화면에서 자동으로 찾음).
+다른 위치에 두었다면 `duet-quick.ini`에 `app_shortcut=C:\경로\Claude Duet.lnk`로 지정하세요.
+
 ## 조작
 - `Ctrl+Alt+D` (또는 트레이 아이콘 왼쪽 클릭): 오른쪽 아래에 입력창
 - `Enter` 전송 · `Shift+Enter` 줄바꿈 · `Esc` 취소
