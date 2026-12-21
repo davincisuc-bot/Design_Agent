@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘에서 커리어로</title>
+<meta name="claude:search" content="개인용 하루 관리 앱. 구어체로 오늘 할 일을 적으면 할 일로 나누고, 각 일이 커리어 목표에 무엇을 주는지 보여 준다. 프로젝트별 기준선과 결과 숫자 장부, 수입·지출·자산 기록, 아이디어를 막 담는 보물상자 탭이 있다. 흰 바탕에 짙은 청록 강조색의 차분한 업무 도구.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7edef);--mute:light-dark(#5d656d,#93a1a8);
+--teal:light-dark(#0b5d63,#6cc0c6);--tealbg:light-dark(#e6f1f1,#12302f);--rule:light-dark(#dde2e4,#25343a);
+--soft:light-dark(#f4f7f7,#121e21);--red:light-dark(#b3261e,#ff8f86);--redbg:light-dark(#fbeceb,#3a1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0}
+h2{font-size:24px;margin:0 0 12px}h3{font-size:18px}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0d1416);font-weight:700}
+button.ghost{border-color:transparent;background:transparent;color:var(--mute);padding:0 10px}
+button:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header.top{background:var(--teal);color:light-dark(#fff,#0d1416)}
+header.top .wrap{padding-top:18px;padding-bottom:0}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:20px}
+.mode{display:flex;align-items:center;gap:8px;font-size:14px}
+.mode input{width:22px;min-height:22px;height:22px;accent-color:#fff}
+.compass{margin:18px 0 16px}
+.compass b{display:block;font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,44px);line-height:1.08}
+.compass span{display:block;margin-top:8px;font-size:17px;opacity:.9;max-width:62ch}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;color:inherit;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;opacity:.85}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:24px 0 60px}
+section.view{display:none}section.view.on{display:block}
+.note{font-size:14px;color:var(--mute)}
+.banner{background:var(--redbg);color:var(--red);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}.row>button{flex:0 0 auto}
+.dump textarea{min-height:110px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{border-bottom:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+ul.list li .chk{width:24px;height:24px;min-height:24px;margin-top:2px;accent-color:var(--teal)}
+ul.list li.done .t{text-decoration:line-through;color:var(--mute)}
+.t{font-weight:500}
+.gives{font-size:14px;color:var(--teal);margin-top:2px}
+.gives.none{color:var(--mute)}
+.chip{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--tealbg);color:var(--teal);margin-right:4px;white-space:nowrap}
+.chip.o{background:transparent;border:1px solid var(--teal)}
+.chip.g{background:var(--soft);color:var(--mute)}
+.chip.go{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.chip.r{background:var(--redbg);color:var(--red)}
+.tnote{grid-column:2/4;margin-top:6px;font-size:14px;min-height:36px;padding:6px 10px}
+.bars .b{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars .track{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex}
+.bars .fill{background:var(--teal)}.bars .plan{background:var(--tealbg)}
+.big{font-family:"Noto Serif KR",serif;font-size:34px;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin:8px 0 20px}
+.stats div span{display:block;font-size:14px;color:var(--mute)}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:16px}
+.pcard header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pcard .meta{font-size:14px;color:var(--mute)}
+.pcard dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}
+.pcard dt{color:var(--mute)}.pcard dd{margin:0;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.imp{font-weight:700;color:var(--teal);white-space:nowrap}
+td.imp.blank,.blank{color:var(--red)}
+.resume{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.editor{border:2px solid var(--teal);border-radius:12px;padding:16px;margin-bottom:24px}
+.editor label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:6px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:10px;border-bottom:1px solid var(--rule)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{display:flex}.toast button{min-height:36px;background:transparent;color:inherit;border-color:currentColor}
+.resurf{background:var(--tealbg);border-radius:12px;padding:16px;margin-bottom:20px}
+.resurf p{font-size:18px;margin:6px 0 12px;white-space:pre-wrap}
+.tre li{grid-template-columns:minmax(0,1fr) auto}
+.tre .txt{white-space:pre-wrap}
+.empty{color:var(--mute);padding:12px 0}
+body.company .private{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>오늘에서 커리어로</h1>
+      <label class="mode"><input type="checkbox" id="companyMode"> 회사 모드 (자산·보물상자 숨김)</label>
+    </div>
+    <div class="compass" id="compass"><b>제품·브랜드 디자인 리드</b><span>불러오는 중…</span></div>
+    <nav class="tabs" id="tabs">
+      <a href="#today">오늘</a>
+      <a href="#career">커리어</a>
+      <a href="#assets" class="private">자산</a>
+      <a href="#treasure" class="private">보물상자</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner" hidden></div>
+
+  <!-- 오늘 -->
+  <section class="view" id="v-today">
+    <div class="grid2">
+      <div>
+        <div class="box dump">
+          <h2 id="todayTitle">오늘</h2>
+          <label for="dump" class="note">오늘 할 일을 말하듯 적어 주세요. 할 일로 나누고 커리어 목표에 연결해요.</label>
+          <textarea id="dump" placeholder="예: 오전에 리옹 12월 주문 엑셀 받고, 오후엔 아나모픽 송출 전후 판매량 정리. 저녁엔 포트폴리오 키링 페이지 사진 고르기"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button class="pri" id="splitBtn">할 일로 나누기</button>
+            <button id="plainBtn">그대로 한 줄씩 추가</button>
+            <span class="note" id="splitNote"></span>
+          </div>
+          <div id="draft"></div>
+        </div>
+        <div class="box">
+          <h2>오늘 할 일</h2>
+          <ul class="list" id="taskList" data-dyn></ul>
+        </div>
+        <div class="box" id="carryBox">
+          <h3>지난 날 못 끝낸 일</h3>
+          <ul class="list" id="carryList" data-dyn></ul>
+        </div>
+      </div>
+      <aside>
+        <div class="box">
+          <h2>오늘이 주는 것</h2>
+          <div class="stats" id="todayStats"></div>
+          <div class="bars" id="todayBars"></div>
+          <p class="note">진한 칸은 끝낸 일, 옅은 칸은 남은 일이에요.</p>
+        </div>
+        <div class="box">
+          <h3>최근 7일, 끝낸 일</h3>
+          <div class="bars" id="weekBars"></div>
+        </div>
+        <div class="box">
+          <h3>채워야 할 숫자</h3>
+          <p class="note">프로젝트 장부에서 비어 있는 칸이에요. 하나씩 오늘 할 일로 옮기세요.</p>
+          <ul class="list" id="blankMini" data-dyn></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 커리어 -->
+  <section class="view" id="v-career">
+    <div class="box">
+      <h2>1줄 요약 (가는 방향)</h2>
+      <label for="pTitle" class="note">직함</label>
+      <input id="pTitle">
+      <label for="pLine" class="note">괄호 안 한 줄</label>
+      <input id="pLine">
+      <div class="row" style="margin-top:8px"><button class="pri" id="saveProfile">저장</button><span class="note" id="profileNote"></span></div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between">
+            <h2 style="flex:1 1 auto">프로젝트 장부</h2>
+            <select id="orgFilter" style="flex:0 1 160px"><option value="">전체 소속</option></select>
+            <button class="pri" id="newProject">새 프로젝트</button>
+          </div>
+          <p class="note">기준선 → 결과로 적어요. 꼬리표: 실측(기록 있음) · 기억(확실하지만 기록 없음) · 계산 · 목표 · 빈칸.</p>
+          <div id="editorSlot"></div>
+          <div id="projectList" data-dyn></div>
+        </div>
+      </div>
+      <aside>
+        <div class="box">
+          <h2>커리어 목표</h2>
+          <p class="note">오늘 할 일이 연결되는 곳이에요. 숫자는 최근 30일 동안 끝낸 일이에요.</p>
+          <div class="bars" id="goalBars"></div>
+          <ul class="list" id="goalList" data-dyn></ul>
+          <div class="row" style="margin-top:10px">
+            <input id="gName" placeholder="새 목표 이름">
+            <input id="gGives" placeholder="이 목표가 주는 것">
+            <button id="addGoal">추가</button>
+          </div>
+        </div>
+        <div class="box">
+          <h3>전체 빈칸</h3>
+          <ul class="list" id="blankList" data-dyn></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 자산 -->
+  <section class="view private" id="v-assets">
+    <div class="grid2">
+      <div>
+        <div class="box">
+          <div class="row"><h2 style="flex:1 1 auto">수입 · 지출</h2><input type="month" id="month" style="flex:0 1 180px"></div>
+          <div class="stats" id="moneyStats"></div>
+          <div class="row">
+            <input type="date" id="aDate" style="flex:0 1 160px">
+            <select id="aKind" style="flex:0 1 130px"><option>수입</option><option>지출</option><option>부업 청구</option></select>
+            <input id="aAmount" inputmode="numeric" placeholder="금액 (원)">
+            <input id="aLabel" placeholder="내용 (예: 동네형 3월 디자인)">
+            <button class="pri" id="addAsset">기록</button>
+          </div>
+          <table class="stack"><thead><tr><th>날짜</th><th>구분</th><th>내용</th><th>금액</th><th></th></tr></thead><tbody id="assetRows" data-dyn></tbody></table>
+        </div>
+      </div>
+      <aside>
+        <div class="box">
+          <h2>자산 현황</h2>
+          <div class="big" id="holdTotal">0원</div>
+          <p class="note">계좌·투자·현금처럼 가진 것을 적고, 바뀔 때 금액만 고쳐요.</p>
+          <ul class="list tre" id="holdList" data-dyn></ul>
+          <div class="row" style="margin-top:10px">
+            <input id="hName" placeholder="이름 (예: 비상금 통장)">
+            <input id="hAmount" inputmode="numeric" placeholder="금액">
+            <button id="addHold">추가</button>
+          </div>
+        </div>
+        <div class="box">
+          <h3>받을 돈 (부업 미입금)</h3>
+          <ul class="list tre" id="unpaidList" data-dyn></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 보물상자 -->
+  <section class="view private" id="v-treasure">
+    <div class="grid2">
+      <div>
+        <div class="box">
+          <h2>보물상자</h2>
+          <label for="tInput" class="note">제목도 분류도 필요 없어요. 생각나는 대로 던져 두세요. (Ctrl+Enter로 담기)</label>
+          <textarea id="tInput" style="min-height:90px"></textarea>
+          <div class="row" style="margin-top:8px"><button class="pri" id="addTreasure">담기</button></div>
+        </div>
+        <div class="box">
+          <div class="row"><h3 style="flex:1 1 auto">담아 둔 생각</h3><input id="tSearch" placeholder="찾기" style="flex:0 1 220px"></div>
+          <ul class="list tre" id="treList" data-dyn></ul>
+        </div>
+      </div>
+      <aside>
+        <div class="resurf" id="resurf"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="undoBtn">되돌리기</button></div>
+
+<script>
+{
+const S={profile:null,goals:[],tasks:[],projects:[],assets:[],holdings:[],treasure:[]};
+const loaded=new Set();
+let db=null,sample=null,draft=[],editing=null,pending=false,undoFn=null,toastT=null,resurfId=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};
+const won=n=>(Math.round(Number(n)||0)).toLocaleString('ko-KR')+'원';
+const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(/[^\d.-]/g,''));return isFinite(n)?n:null};
+const TAGS=['실측','기억','계산','목표','빈칸'];
+const tagCls={'실측':'chip','기억':'chip o','계산':'chip g','목표':'chip go','빈칸':'chip r'};
+const goalOf=id=>S.goals.find(g=>g.id===id);
+const projOf=id=>S.projects.find(p=>p.id===id);
+const sortedGoals=()=>[...S.goals].sort((a,b)=>(a.order??99)-(b.order??99));
+
+/* ---------- 라우팅 · 회사 모드 ---------- */
+const VIEWS=['today','career','assets','treasure'];
+function route(){
+  let v=location.hash.slice(1);
+  if(!VIEWS.includes(v))v='today';
+  if(document.body.classList.contains('company')&&(v==='assets'||v==='treasure'))v='today';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',route);
+function setCompany(on){document.body.classList.toggle('company',on);$('companyMode').checked=on;try{localStorage.setItem('today_company_mode',on?'1':'0')}catch(e){}route()}
+$('companyMode').addEventListener('change',e=>setCompany(e.target.checked));
+try{setCompany(localStorage.getItem('today_company_mode')==='1')}catch(e){route()}
+
+/* ---------- 알림 · 되돌리기 ---------- */
+function toast(msg,undo){$('toastMsg').textContent=msg;undoFn=undo||null;$('undoBtn').hidden=!undo;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),6000)}
+$('undoBtn').addEventListener('click',async()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('on');if(f)await f()});
+function banner(msg){const b=$('banner');b.textContent=msg||'';b.hidden=!msg}
+function fail(e){console.error(e);if(e&&e.code==='quota_exceeded')toast('저장 공간이 찼어요. 오래된 기록을 지워 주세요.');else toast('저장하지 못했어요. 잠시 뒤 다시 해 주세요.')}
+
+/* ---------- DB 도우미 ---------- */
+const now=()=>new Date().toISOString();
+async function put(col,id,data){if(!db)return toast('로그인한 상태에서만 저장돼요.');try{await db.collection(col).doc(id||undefined).set(data)}catch(e){fail(e)}}
+async function patch(col,id,data){if(!db)return;try{await db.collection(col).doc(id).update(data)}catch(e){fail(e)}}
+async function del(col,item,label){
+  if(!db)return;const {id,...data}=item;
+  try{await db.collection(col).doc(id).delete();toast(label+' 지웠어요.',()=>put(col,id,data))}catch(e){fail(e)}
+}
+
+/* ---------- 렌더 ---------- */
+function editingNow(){const a=document.activeElement;return a&&a.closest&&a.closest('[data-dyn]')&&(a.tagName==='TEXTAREA'||a.tagName==='SELECT'||(a.tagName==='INPUT'&&!/checkbox|radio/.test(a.type)))}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!editingNow()){pending=false;render()}},0));
+function render(){
+  if(editingNow()){pending=true;return}
+  renderCompass();renderToday();renderCareer();renderAssets();renderTreasure();
+}
+function renderCompass(){
+  const p=S.profile||{};
+  $('compass').innerHTML='<b>'+esc(p.title||'제품·브랜드 디자인 리드')+'</b><span>'+esc(p.line?'('+p.line+')':'1줄 요약을 커리어 탭에서 적어 주세요.')+'</span>';
+  if(document.activeElement!==$('pTitle'))$('pTitle').value=p.title||'';
+  if(document.activeElement!==$('pLine'))$('pLine').value=p.line||'';
+}
+function goalSelect(sel,cls){return '<select class="'+(cls||'')+'" aria-label="연결할 목표"><option value="">연결 없음</option>'+sortedGoals().map(g=>'<option value="'+esc(g.id)+'"'+(g.id===sel?' selected':'')+'>'+esc(g.name)+'</option>').join('')+'</select>'}
+function taskLi(t,carry){
+  const g=goalOf(t.goal),p=projOf(t.project);
+  const gives=t.gives||(g&&g.gives)||'';
+  return '<li data-id="'+esc(t.id)+'" class="'+(t.done?'done':'')+'">'+
+    '<input type="checkbox" class="chk" aria-label="끝냄"'+(t.done?' checked':'')+'>'+
+    '<div><div class="t">'+esc(t.text)+'</div>'+
+    '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'<span class="chip g">연결 없음</span>')+(p?'<span class="chip o">'+esc(p.name)+'</span>':'')+(carry?'<span class="chip g">'+esc(t.date)+'</span>':'')+'</div>'+
+    (g?'<div class="gives">→ '+esc(gives)+'</div>':'<div class="gives none">커리어 연결 없음. 해야 하는 일이면 그대로 두세요.</div>')+'</div>'+
+    '<div class="row" style="flex-wrap:nowrap">'+(carry?'<button class="ghost act-today">오늘로</button>':'')+'<button class="ghost act-del" aria-label="지우기">×</button></div>'+
+    (carry?'':'<textarea class="tnote" rows="1" placeholder="결과·숫자 메모 (예: 수정 2회, 3시간 걸림)">'+esc(t.note||'')+'</textarea>')+
+  '</li>';
+}
+function renderToday(){
+  const d=new Date();$('todayTitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일';
+  const T=today();
+  const mine=S.tasks.filter(t=>t.date===T).sort((a,b)=>(a.done-b.done)||String(a.created).localeCompare(String(b.created)));
+  $('taskList').innerHTML=mine.length?mine.map(t=>taskLi(t)).join(''):'<li class="empty" style="display:block">아직 없어요. 위에 오늘 할 일을 적어 보세요.</li>';
+  const carry=S.tasks.filter(t=>!t.done&&t.date<T).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+  $('carryBox').hidden=!carry.length;$('carryList').innerHTML=carry.map(t=>taskLi(t,true)).join('');
+  const done=mine.filter(t=>t.done).length,linked=mine.filter(t=>goalOf(t.goal)).length;
+  $('todayStats').innerHTML='<div><span>끝낸 일</span><b class="big">'+done+'</b> / '+mine.length+'</div><div><span>커리어에 연결된 일</span><b class="big">'+linked+'</b></div>';
+  const gs=sortedGoals();const max=Math.max(1,...gs.map(g=>mine.filter(t=>t.goal===g.id).length));
+  $('todayBars').innerHTML=gs.map(g=>{const all=mine.filter(t=>t.goal===g.id),dn=all.filter(t=>t.done).length;
+    return '<div class="b"><span>'+esc(g.name)+'</span><div class="track"><div class="fill" style="width:'+(dn/max*100)+'%"></div><div class="plan" style="width:'+((all.length-dn)/max*100)+'%"></div></div><span>'+dn+'/'+all.length+'</span></div>'}).join('')||'<p class="empty">커리어 탭에서 목표를 먼저 만들어 주세요.</p>';
+  const W=daysAgo(6);const wk=S.tasks.filter(t=>t.done&&t.date>=W&&t.date<=T);
+  const wmax=Math.max(1,...gs.map(g=>wk.filter(t=>t.goal===g.id).length));
+  $('weekBars').innerHTML=gs.map(g=>{const n=wk.filter(t=>t.goal===g.id).length;return '<div class="b"><span>'+esc(g.name)+'</span><div class="track"><div class="fill" style="width:'+(n/wmax*100)+'%"></div></div><span>'+n+'</span></div>'}).join('');
+  const bl=blanks().slice(0,5);
+  $('blankMini').innerHTML=bl.length?bl.map(b=>'<li style="grid-template-columns:minmax(0,1fr) auto" data-blank="'+esc(b.text)+'"><div><div class="t">'+esc(b.m.label||'항목')+'</div><div class="note">'+esc(b.p.name)+'</div></div><button class="ghost act-blank">오늘 할 일로</button></li>').join(''):'<li class="empty" style="display:block">빈칸이 없어요.</li>';
+}
+function imp(m){
+  const b=num(m.before),a=num(m.after);
+  if(m.better!=='up'&&m.better!=='down')return a==null&&m.tag!=='목표'?{t:'□',blank:true}:{t:'—'};
+  if(a==null||b==null||b===0)return {t:'□',blank:true};
+  if(m.better==='up'){const r=a/b;return {t:r>=2?'×'+(Math.round(r*10)/10):'+'+Math.round((r-1)*100)+'%'}}
+  return {t:'−'+Math.round((b-a)/b*100)+'%'};
+}
+function isBlank(m){return m.tag==='빈칸'||imp(m).blank}
+function blanks(){const out=[];S.projects.forEach(p=>(p.metrics||[]).forEach(m=>{if(isBlank(m))out.push({p,m,text:p.name+' · '+(m.label||'숫자')+' 채우기'})}));return out}
+function fmtVal(v,u){return v==null||v===''?'<span class="blank">□</span>':esc(v)+(u?' '+esc(u):'')}
+function projectCard(p){
+  const g=goalOf(p.goal);const ms=p.metrics||[];const nb=ms.filter(isBlank).length;
+  const dl=[['지난 연관',p.related],['기획·목표',p.plan],['투입',p.inputs],['증빙',p.evidence],['개선 포인트',p.improve]].filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+  return '<article class="pcard" data-id="'+esc(p.id)+'"><header><div><h3>'+esc(p.name)+'</h3><div class="meta">'+esc([p.org,p.period,p.role].filter(Boolean).join(' · '))+'</div></div>'+
+   '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'')+(nb?'<span class="chip r">빈칸 '+nb+'</span>':'')+'<button class="ghost act-edit">편집</button></div></header>'+
+   (ms.length?'<table class="stack"><thead><tr><th>항목</th><th>이전</th><th>이후</th><th>개선</th><th>꼬리표</th></tr></thead><tbody>'+ms.map(m=>{const i=imp(m);return '<tr><td>'+esc(m.label)+(m.note?'<div class="note">'+esc(m.note)+'</div>':'')+'</td><td>'+(m.better?fmtVal(m.before,m.unit):'')+'</td><td>'+fmtVal(m.after,m.unit)+'</td><td class="imp'+(i.blank?' blank':'')+'">'+esc(i.t)+'</td><td><span class="'+(tagCls[m.tag]||'chip g')+'">'+esc(m.tag||'—')+'</span></td></tr>'}).join('')+'</tbody></table>':'')+
+   (dl?'<dl>'+dl+'</dl>':'')+
+   (p.resume?'<div class="resume"><span class="note">이력서 한 줄</span><br>'+esc(p.resume)+'</div>':'')+
+  '</article>';
+}
+function renderCareer(){
+  const orgs=[...new Set(S.projects.map(p=>p.org).filter(Boolean))].sort();
+  const f=$('orgFilter'),cur=f.value;f.innerHTML='<option value="">전체 소속</option>'+orgs.map(o=>'<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>').join('');
+  const list=S.projects.filter(p=>!cur||p.org===cur).sort((a,b)=>String(b.period||'').localeCompare(String(a.period||''))||String(a.name).localeCompare(String(b.name)));
+  $('projectList').innerHTML=list.length?list.map(projectCard).join(''):'<p class="empty">프로젝트가 없어요. 새 프로젝트를 만들어 주세요.</p>';
+  const T30=daysAgo(29);const gs=sortedGoals();
+  const cnt=g=>S.tasks.filter(t=>t.done&&t.goal===g.id&&t.date>=T30).length;const mx=Math.max(1,...gs.map(cnt));
+  $('goalBars').innerHTML=gs.map(g=>'<div class="b"><span>'+esc(g.name)+'</span><div class="track"><div class="fill" style="width:'+(cnt(g)/mx*100)+'%"></div></div><span>'+cnt(g)+'</span></div>').join('');
+  $('goalList').innerHTML=gs.map(g=>'<li style="grid-template-columns:minmax(0,1fr) auto" data-id="'+esc(g.id)+'"><div><div class="t">'+esc(g.name)+'</div><div class="gives">→ '+esc(g.gives||'')+'</div></div><button class="ghost act-gdel" aria-label="목표 지우기">×</button></li>').join('');
+  const bl=blanks();
+  $('blankList').innerHTML=bl.length?bl.map(b=>'<li style="grid-template-columns:minmax(0,1fr) auto" data-blank="'+esc(b.text)+'"><div><div class="t">'+esc(b.m.label||'항목')+'</div><div class="note">'+esc(b.p.name)+'</div></div><button class="ghost act-blank">오늘 할 일로</button></li>').join(''):'<li class="empty" style="display:block">빈칸이 없어요.</li>';
+}
+
+/* ---------- 오늘: 나누기 ---------- */
+function plainSplit(text){return text.split(/\n|(?:,|，|그리고|그 다음에|다음엔|하고 나서)\s*/).map(s=>s.trim().replace(/[.。]$/,'')).filter(s=>s.length>1)}
+function renderDraft(){
+  if(!draft.length){$('draft').innerHTML='';return}
+  $('draft').innerHTML='<div style="margin-top:14px"><p class="note">이렇게 나눴어요. 고치고 저장하세요.</p>'+draft.map((d,i)=>
+   '<div class="row" data-i="'+i+'" style="margin:6px 0"><input class="d-text" value="'+esc(d.text)+'" aria-label="할 일">'+goalSelect(d.goal,'d-goal')+'<button class="ghost d-del" aria-label="빼기">×</button>'+(d.gives?'<div class="gives" style="flex-basis:100%">→ '+esc(d.gives)+'</div>':'')+'</div>').join('')+
+   '<div class="row"><button class="pri" id="saveDraft">오늘 할 일로 저장</button><button id="clearDraft">취소</button></div></div>';
+}
+$('draft').addEventListener('input',e=>{const r=e.target.closest('[data-i]');if(!r)return;const d=draft[+r.dataset.i];if(e.target.classList.contains('d-text'))d.text=e.target.value});
+$('draft').addEventListener('change',e=>{const r=e.target.closest('[data-i]');if(r&&e.target.classList.contains('d-goal')){const d=draft[+r.dataset.i];d.goal=e.target.value;d.gives=''}});
+$('draft').addEventListener('click',async e=>{
+  if(e.target.classList.contains('d-del')){draft.splice(+e.target.closest('[data-i]').dataset.i,1);renderDraft()}
+  if(e.target.id==='clearDraft'){draft=[];renderDraft()}
+  if(e.target.id==='saveDraft'){e.target.disabled=true;const T=today();
+    for(const d of draft.filter(d=>d.text.trim())){await put('tasks',null,{date:T,text:d.text.trim(),goal:d.goal||'',project:d.project||'',gives:d.gives||'',done:false,note:'',created:now()})}
+    draft=[];renderDraft();$('dump').value='';$('dump').dispatchEvent(new Event('input',{bubbles:true}));toast('오늘 할 일에 넣었어요.')}
+});
+$('plainBtn').addEventListener('click',()=>{const t=$('dump').value.trim();if(!t)return;draft=plainSplit(t).map(text=>({text,goal:'',gives:''}));renderDraft()});
+$('splitBtn').addEventListener('click',async()=>{
+  const text=$('dump').value.trim();if(!text)return $('dump').focus();
+  if(!sample){draft=plainSplit(text).map(t=>({text:t,goal:'',gives:''}));renderDraft();$('splitNote').textContent='Claude 연결이 없어 줄 단위로 나눴어요. 목표는 직접 골라 주세요.';return}
+  const btn=$('splitBtn');btn.disabled=true;$('splitNote').textContent='나누는 중…';
+  const goals=sortedGoals().map(g=>'- id "'+g.id+'": '+g.name+' (주는 것: '+(g.gives||'')+')').join('\n');
+  const projs=S.projects.map(p=>'- id "'+p.id+'": '+p.name+' ('+(p.org||'')+')').join('\n');
+  const prompt='너는 한 사람의 하루 할 일을 정리하는 도우미야. 이 사람은 제품·브랜드 디자이너이고, 1줄 요약(가는 방향)은 "'+((S.profile&&S.profile.title)||'')+' ('+((S.profile&&S.profile.line)||'')+')"이야.\n'+
+   '아래 입력은 오늘 할 일을 말하듯 쓴 글이야. 이것을 하나씩 실행할 수 있는 짧은 할 일로 나눠.\n'+
+   '규칙:\n1. 할 일 문장은 한국어로, 20자 안팎, 동사로 끝내기.\n2. 각 할 일을 아래 목표 중 가장 맞는 하나에 연결해. 억지로 연결하지 말고, 커리어와 상관없는 일(장보기, 병원, 잡무)은 goal을 빈 문자열로.\n3. 관련 프로젝트가 분명하면 project에 그 id, 아니면 빈 문자열.\n4. gives는 이 일이 끝나면 커리어에 무엇이 남는지 한 줄(25자 안팎, 구체적으로, 과장 금지). goal이 비면 gives도 빈 문자열.\n5. 입력에 없는 일을 만들지 마.\n\n목표:\n'+goals+'\n\n프로젝트:\n'+(projs||'(없음)')+
+   '\n\n입력:\n"""\n'+text+'\n"""\n\nJSON만 답해: {"tasks":[{"text":"","goal":"","project":"","gives":""}]}';
+  try{
+    const r=await sample.json(prompt,{modelTier:'default'});
+    const ids=new Set(S.goals.map(g=>g.id)),pids=new Set(S.projects.map(p=>p.id));
+    draft=(r&&Array.isArray(r.tasks)?r.tasks:[]).map(t=>({text:String(t.text||'').slice(0,200),goal:ids.has(t.goal)?t.goal:'',project:pids.has(t.project)?t.project:'',gives:ids.has(t.goal)?String(t.gives||'').slice(0,120):''})).filter(t=>t.text);
+    if(!draft.length)draft=plainSplit(text).map(t=>({text:t,goal:'',gives:''}));
+    $('splitNote').textContent='';
+  }catch(e){
+    draft=plainSplit(text).map(t=>({text:t,goal:'',gives:''}));
+    $('splitNote').textContent=e&&e.code==='rate_limited'?'잠시 쉬었다가 다시 해 주세요. 우선 줄 단위로 나눴어요.':'Claude가 답하지 못해 줄 단위로 나눴어요.';
+  }
+  btn.disabled=false;renderDraft();
+});
+
+/* ---------- 오늘: 목록 동작 ---------- */
+function taskEvents(el){
+  el.addEventListener('change',e=>{const li=e.target.closest('li[data-id]');if(!li)return;const t=S.tasks.find(x=>x.id===li.dataset.id);if(!t)return;
+    if(e.target.classList.contains('chk'))patch('tasks',t.id,{done:e.target.checked,doneAt:e.target.checked?now():''});
+    if(e.target.classList.contains('tnote')&&e.target.value!==(t.note||''))patch('tasks',t.id,{note:e.target.value});
+  });
+  el.addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;const t=S.tasks.find(x=>x.id===li.dataset.id);if(!t)return;
+    if(e.target.classList.contains('act-del'))del('tasks',t,'할 일을');
+    if(e.target.classList.contains('act-today'))patch('tasks',t.id,{date:today()});
+  });
+}
+taskEvents($('taskList'));taskEvents($('carryList'));
+function blankEvents(el){el.addEventListener('click',e=>{if(!e.target.classList.contains('act-blank'))return;const li=e.target.closest('[data-blank]');
+  put('tasks',null,{date:today(),text:li.dataset.blank,goal:S.goals.some(g=>g.id==='g-proof')?'g-proof':'',project:'',gives:'',done:false,note:'',created:now()});toast('오늘 할 일에 넣었어요.')})}
+blankEvents($('blankMini'));blankEvents($('blankList'));
+addEventListener('claude:export',e=>{const T=today();e.detail.setRows('#taskList',S.tasks.filter(t=>t.date===T).map(t=>({'할 일':t.text,'목표':goalOf(t.goal)?.name||'연결 없음','주는 것':t.gives||goalOf(t.goal)?.gives||'','끝냄':t.done?'예':'아니오','메모':t.note||''})))});
+
+/* ---------- 커리어 ---------- */
+$('saveProfile').addEventListener('click',async()=>{await put('profile','main',{title:$('pTitle').value.trim(),line:$('pLine').value.trim().replace(/^\(|\)$/g,''),updated:now()});$('profileNote').textContent='저장했어요.'});
+$('addGoal').addEventListener('click',async()=>{const n=$('gName').value.trim();if(!n)return;await put('goals',null,{name:n,gives:$('gGives').value.trim(),order:S.goals.length+1});$('gName').value='';$('gGives').value=''});
+$('goalList').addEventListener('click',e=>{if(!e.target.classList.contains('act-gdel'))return;const g=goalOf(e.target.closest('li').dataset.id);if(g)del('goals',g,'목표를')});
+$('orgFilter').addEventListener('change',renderCareer);
+$('newProject').addEventListener('click',()=>openEditor(null));
+$('projectList').addEventListener('click',e=>{if(e.target.classList.contains('act-edit'))openEditor(projOf(e.target.closest('[data-id]').dataset.id))});
+const FIELDS=[['name','프로젝트 이름'],['org','소속 (예: 팜베이, 개인사업)'],['period','기간 (예: 2026-07)'],['role','내 역할'],['related','지난 연관 프로젝트'],['plan','기획·목표',1],['inputs','투입 (시간·비용·사람·도구)',1],['evidence','증빙 (파일·사진·메신저 위치)',1],['improve','개선 포인트',1],['resume','이력서 한 줄',1]];
+function openEditor(p){
+  editing=p?JSON.parse(JSON.stringify(p)):{metrics:[]};
+  if(!editing.metrics)editing.metrics=[];
+  const v=k=>esc(editing[k]||'');
+  $('editorSlot').innerHTML='<div class="editor" id="editor"><h3>'+(p?'프로젝트 편집':'새 프로젝트')+'</h3>'+
+   FIELDS.map(([k,l,ta])=>'<label for="e-'+k+'">'+l+'</label>'+(ta?'<textarea id="e-'+k+'" rows="2">'+v(k)+'</textarea>':'<input id="e-'+k+'" value="'+v(k)+'">')).join('')+
+   '<label for="e-goal">연결할 커리어 목표</label>'+goalSelect(editing.goal,'').replace('<select','<select id="e-goal"')+
+   '<label>성과 (기준선 → 결과). 좋아지는 방향을 고르면 개선이 자동 계산돼요.</label><div id="mrows"></div>'+
+   '<div class="row" style="margin-top:8px"><button id="addM">항목 추가</button></div>'+
+   '<div class="row" style="margin-top:14px"><button class="pri" id="saveP">저장</button><button id="cancelP">닫기</button>'+(p?'<button class="ghost" id="delP" style="color:var(--red)">프로젝트 지우기</button>':'')+'</div></div>';
+  renderMrows();$('editor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderMrows(){
+  $('mrows').innerHTML=editing.metrics.map((m,i)=>'<div class="mrow" data-i="'+i+'">'+
+   '<input data-k="label" placeholder="항목" value="'+esc(m.label||'')+'" aria-label="항목">'+
+   '<input data-k="before" placeholder="이전" value="'+esc(m.before??'')+'" aria-label="이전">'+
+   '<input data-k="after" placeholder="이후" value="'+esc(m.after??'')+'" aria-label="이후">'+
+   '<input data-k="unit" placeholder="단위" value="'+esc(m.unit||'')+'" aria-label="단위">'+
+   '<select data-k="better" aria-label="좋아지는 방향"><option value="">방향 없음</option><option value="up"'+(m.better==='up'?' selected':'')+'>클수록 좋음</option><option value="down"'+(m.better==='down'?' selected':'')+'>작을수록 좋음</option></select>'+
+   '<select data-k="tag" aria-label="꼬리표">'+TAGS.map(t=>'<option'+(m.tag===t?' selected':'')+'>'+t+'</option>').join('')+'</select>'+
+   '<button class="ghost m-del" aria-label="항목 빼기">×</button>'+
+   '<input data-k="note" placeholder="메모 (예: 3% 미만, 11/16 기준)" value="'+esc(m.note||'')+'" style="grid-column:1/-1" aria-label="메모"></div>').join('');
+}
+$('editorSlot').addEventListener('input',e=>{const r=e.target.closest('.mrow');if(r&&e.target.dataset.k){const m=editing.metrics[+r.dataset.i],k=e.target.dataset.k;m[k]=(k==='before'||k==='after')?(num(e.target.value)??(e.target.value.trim()||null)):e.target.value}});
+$('editorSlot').addEventListener('click',async e=>{
+  const id=e.target.id;
+  if(id==='addM'){editing.metrics.push({label:'',before:null,after:null,unit:'',better:'',tag:'빈칸',note:''});renderMrows()}
+  if(e.target.classList.contains('m-del')){editing.metrics.splice(+e.target.closest('.mrow').dataset.i,1);renderMrows()}
+  if(id==='cancelP'){editing=null;$('editorSlot').innerHTML=''}
+  if(id==='delP'){const p=projOf(editing.id);editing=null;$('editorSlot').innerHTML='';if(p)del('projects',p,'프로젝트를')}
+  if(id==='saveP'){
+    FIELDS.forEach(([k])=>editing[k]=$('e-'+k).value.trim());editing.goal=$('e-goal').value;
+    if(!editing.name)return $('e-name').focus();
+    const {id:pid,...data}=editing;data.updated=now();e.target.disabled=true;
+    await put('projects',pid||null,data);editing=null;$('editorSlot').innerHTML='';toast('프로젝트를 저장했어요.');
+  }
+});
+
+/* ---------- 자산 ---------- */
+$('month').value=today().slice(0,7);$('aDate').value=today();
+$('month').addEventListener('change',renderAssets);
+$('addAsset').addEventListener('click',async()=>{const a=num($('aAmount').value);if(a==null)return $('aAmount').focus();
+  const kind=$('aKind').value;await put('assets',null,{date:$('aDate').value||today(),kind,amount:a,label:$('aLabel').value.trim(),paid:kind==='부업 청구'?false:null,created:now()});$('aAmount').value='';$('aLabel').value=''});
+function renderAssets(){
+  const M=$('month').value||today().slice(0,7);
+  const rows=S.assets.filter(a=>String(a.date).startsWith(M)).sort((a,b)=>b.date.localeCompare(a.date));
+  const inc=rows.filter(a=>a.kind==='수입'||(a.kind==='부업 청구'&&a.paid)).reduce((s,a)=>s+(+a.amount||0),0);
+  const out=rows.filter(a=>a.kind==='지출').reduce((s,a)=>s+(+a.amount||0),0);
+  const unpaid=S.assets.filter(a=>a.kind==='부업 청구'&&!a.paid);
+  $('moneyStats').innerHTML='<div><span>수입 (입금된 부업 포함)</span><b class="big">'+won(inc)+'</b></div><div><span>지출</span><b class="big">'+won(out)+'</b></div><div><span>남은 돈</span><b class="big">'+won(inc-out)+'</b></div>';
+  $('assetRows').innerHTML=rows.length?rows.map(a=>'<tr data-id="'+esc(a.id)+'"><td>'+esc(a.date)+'</td><td>'+esc(a.kind)+(a.kind==='부업 청구'?' <label class="note"><input type="checkbox" class="paid" style="width:18px;min-height:18px;height:18px"'+(a.paid?' checked':'')+'> 입금</label>':'')+'</td><td>'+esc(a.label||'')+'</td><td>'+won(a.amount)+'</td><td><button class="ghost a-del" aria-label="지우기">×</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">이 달 기록이 없어요.</td></tr>';
+  $('unpaidList').innerHTML=unpaid.length?unpaid.map(a=>'<li><div><div class="t">'+esc(a.label||'부업')+'</div><div class="note">'+esc(a.date)+'</div></div><b>'+won(a.amount)+'</b></li>').join(''):'<li class="empty" style="display:block">받을 돈이 없어요.</li>';
+  const ht=S.holdings.reduce((s,h)=>s+(+h.amount||0),0);$('holdTotal').textContent=won(ht);
+  $('holdList').innerHTML=[...S.holdings].sort((a,b)=>(+b.amount||0)-(+a.amount||0)).map(h=>'<li data-id="'+esc(h.id)+'"><div><div class="t">'+esc(h.name)+'</div><div class="note">'+esc(String(h.updated||'').slice(0,10))+' 기준</div></div><div class="row" style="flex-wrap:nowrap"><input class="h-amt" inputmode="numeric" value="'+esc(h.amount)+'" aria-label="'+esc(h.name)+' 금액" style="width:9em"><button class="ghost h-del" aria-label="지우기">×</button></div></li>').join('');
+}
+$('assetRows').addEventListener('change',e=>{if(!e.target.classList.contains('paid'))return;const a=S.assets.find(x=>x.id===e.target.closest('tr').dataset.id);if(a)patch('assets',a.id,{paid:e.target.checked})});
+$('assetRows').addEventListener('click',e=>{if(!e.target.classList.contains('a-del'))return;const a=S.assets.find(x=>x.id===e.target.closest('tr').dataset.id);if(a)del('assets',a,'기록을')});
+$('addHold').addEventListener('click',async()=>{const n=$('hName').value.trim(),a=num($('hAmount').value);if(!n||a==null)return;await put('holdings',null,{name:n,amount:a,updated:now()});$('hName').value='';$('hAmount').value=''});
+$('holdList').addEventListener('change',e=>{if(!e.target.classList.contains('h-amt'))return;const h=S.holdings.find(x=>x.id===e.target.closest('li').dataset.id);const a=num(e.target.value);if(h&&a!=null&&a!==+h.amount)patch('holdings',h.id,{amount:a,updated:now()})});
+$('holdList').addEventListener('click',e=>{if(!e.target.classList.contains('h-del'))return;const h=S.holdings.find(x=>x.id===e.target.closest('li').dataset.id);if(h)del('holdings',h,'자산을')});
+
+/* ---------- 보물상자 ---------- */
+async function addTreasure(){const t=$('tInput').value.trim();if(!t)return;await put('treasure',null,{text:t,created:now(),seen:now()});$('tInput').value='';$('tInput').dispatchEvent(new Event('input',{bubbles:true}));toast('보물상자에 담았어요.')}
+$('addTreasure').addEventListener('click',addTreasure);
+$('tInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();addTreasure()}});
+$('tSearch').addEventListener('input',renderTreasure);
+function renderTreasure(){
+  const q=$('tSearch').value.trim().toLowerCase();
+  const list=[...S.treasure].sort((a,b)=>String(b.created).localeCompare(String(a.created))).filter(t=>!q||String(t.text).toLowerCase().includes(q));
+  $('treList').innerHTML=list.length?list.map(t=>'<li data-id="'+esc(t.id)+'"><div><div class="txt">'+esc(t.text)+'</div><div class="note">'+esc(String(t.created).slice(0,10))+'</div></div><div class="row" style="flex-wrap:nowrap"><button class="ghost t-task">할 일로</button><button class="ghost t-del" aria-label="지우기">×</button></div></li>').join(''):'<li class="empty" style="display:block">'+(q?'찾는 생각이 없어요.':'아직 비어 있어요.')+'</li>';
+  const wk=new Date(Date.now()-7*864e5).toISOString();
+  const old=S.treasure.filter(t=>String(t.seen||t.created)<wk);
+  if(!old.some(t=>t.id===resurfId))resurfId=old.length?old.sort((a,b)=>String(a.seen||a.created).localeCompare(String(b.seen||b.created)))[0].id:null;
+  const r=S.treasure.find(t=>t.id===resurfId);
+  $('resurf').innerHTML=r?'<h3>다시 꺼내 본 생각</h3><p class="note">'+esc(String(r.created).slice(0,10))+'에 담은 생각이에요. 아직 유효한가요?</p><p>'+esc(r.text)+'</p><div class="row" data-id="'+esc(r.id)+'"><button class="pri t-task">오늘 할 일로</button><button class="t-keep">계속 보관</button><button class="ghost t-del">버리기</button></div>'
+   :'<h3>다시 꺼내 본 생각</h3><p class="note">담은 지 일주일이 지난 생각이 여기 하나씩 올라와요. 버릴지, 할 일로 옮길지 고르면 돼요.</p>';
+}
+function treEvents(el){el.addEventListener('click',e=>{const h=e.target.closest('[data-id]');if(!h)return;const t=S.treasure.find(x=>x.id===h.dataset.id);if(!t)return;
+  if(e.target.classList.contains('t-del'))del('treasure',t,'생각을');
+  if(e.target.classList.contains('t-keep'))patch('treasure',t.id,{seen:now()});
+  if(e.target.classList.contains('t-task')){put('tasks',null,{date:today(),text:String(t.text).slice(0,120),goal:'',project:'',gives:'',done:false,note:'',created:now(),from:'treasure'});patch('treasure',t.id,{seen:now()});toast('오늘 할 일에 넣었어요. 목표 연결은 직접 골라 주세요.')}
+})}
+treEvents($('treList'));treEvents($('resurf'));
+
+/* ---------- 시작 ---------- */
+render();
+(async()=>{
+  const C=window.claude;
+  if(!C||!C.use){banner('claude.ai에서 열어야 저장돼요. 지금은 보기만 할 수 있어요.');return}
+  const timer=setTimeout(()=>banner('데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요.'),10000);
+  db=await C.use('db').catch(()=>null);
+  if(!db){clearTimeout(timer);banner('로그인한 상태에서만 저장돼요.');return}
+  const settle=()=>{if(loaded.size>=7){clearTimeout(timer);banner('')}};
+  ['goals','tasks','projects','assets','holdings','treasure'].forEach(c=>{
+    db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){loaded.add(c);settle()}render()},e=>{clearTimeout(timer);banner('데이터 연결이 끊겼어요. 페이지를 다시 열어 주세요.');console.error(e)});
+  });
+  db.doc('profile/main').onSnapshot(s=>{S.profile=s.exists?s.data():null;if(!s.metadata.fromCache){loaded.add('profile');settle()}render()},e=>console.error(e));
+  sample=await C.use('sample').catch(()=>null);
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
