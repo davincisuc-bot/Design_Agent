@@ -266,6 +266,7 @@ func sendToDuet(cfg Config, text string, prevHwnd, popupHwnd, mainHwnd uintptr) 
 		return
 	}
 
+	stampDuetWindow(cfg, duet)
 	oldClip, hadClip := getClipText()
 	if !setClipText(text) {
 		return

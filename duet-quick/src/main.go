@@ -16,6 +16,8 @@ const (
 
 	WM_SHOW_POPUP = WM_APP + 2
 	WM_DO_SEND    = WM_APP + 3
+
+	stampTimerID = 7
 )
 
 var (
@@ -99,6 +101,12 @@ func mainWndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 		}
 		return 0
 
+	case WM_TIMER:
+		if wParam == stampTimerID && globalUI != nil {
+			stampOpenDuetWindows(globalUI.cfg, globalUI.hwnd, mainHwnd)
+		}
+		return 0
+
 	case WM_DO_SEND:
 		if globalUI != nil {
 			u := globalUI
@@ -155,6 +163,7 @@ func main() {
 	}
 
 	loadEmbeddedFonts()
+	comInit()
 	gpToken := gdiplusStartup()
 
 	cfg := loadConfig()
@@ -185,6 +194,8 @@ func main() {
 
 	addTray(mainHwnd, cfg)
 	pRegisterHotKey.Call(mainHwnd, hotkeyID, MOD_CONTROL|MOD_ALT|MOD_NOREPEAT, uintptr(cfg.Hotkey))
+	pSetTimer.Call(mainHwnd, stampTimerID, 2000, 0) // Duet 창 작업 표시줄 정체성 붙이기
+	stampOpenDuetWindows(cfg, globalUI.hwnd, mainHwnd)
 
 	var m MSG
 	for {
