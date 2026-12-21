@@ -91,6 +91,8 @@ var (
 	pCloseHandle                   = kernel32.NewProc("CloseHandle")
 	pDrawTextW                     = user32.NewProc("DrawTextW")
 	pSetWindowRgn                  = user32.NewProc("SetWindowRgn")
+	pSetLayeredWindowAttributes    = user32.NewProc("SetLayeredWindowAttributes")
+	pSetTextCharacterExtra         = gdi32.NewProc("SetTextCharacterExtra")
 	pCreateRoundRectRgn            = gdi32.NewProc("CreateRoundRectRgn")
 	pGetTextExtentPoint32W         = gdi32.NewProc("GetTextExtentPoint32W")
 	pAddFontMemResourceEx          = gdi32.NewProc("AddFontMemResourceEx")
@@ -178,6 +180,8 @@ const (
 
 	WS_EX_TOPMOST    = 0x00000008
 	WS_EX_TOOLWINDOW = 0x00000080
+	WS_EX_LAYERED    = 0x00080000
+	LWA_ALPHA        = 0x00000002
 
 	ES_LEFT        = 0x0000
 	ES_MULTILINE   = 0x0004

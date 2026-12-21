@@ -165,6 +165,23 @@ func (u *PopupUI) cleanupFontsAndBrushes() {
 
 const cornerRadius = 16
 
+// 자간: 글자 사이를 살짝 좁힘 (음수 = 좁게)
+func (u *PopupUI) letterSpacing() int32 {
+	v := -int32(math.Round(0.6 * float64(u.dpi) / 96.0))
+	if v == 0 {
+		v = -1
+	}
+	return v
+}
+
+func lerpARGB(a, b uint32, t float64) uint32 {
+	ch := func(sh uint) uint32 {
+		x := float64((a>>sh)&0xFF)*(1-t) + float64((b>>sh)&0xFF)*t
+		return uint32(math.Round(x)) << sh
+	}
+	return ch(24) | ch(16) | ch(8) | ch(0)
+}
+
 // 창 자체를 둥근 사각형 모양으로 (Windows 10/11 공통)
 func (u *PopupUI) applyRoundRegion() {
 	if u.hwnd == 0 {
@@ -219,14 +236,23 @@ func (u *PopupUI) create(hInst uintptr) {
 	u.pal = getPalette(u.cfg)
 	u.layout()
 
+	exStyle := uintptr(WS_EX_TOPMOST | WS_EX_TOOLWINDOW)
+	if !u.pal.Dark {
+		exStyle |= WS_EX_LAYERED
+	}
 	u.hwnd, _, _ = pCreateWindowExW.Call(
-		WS_EX_TOPMOST|WS_EX_TOOLWINDOW,
+		exStyle,
 		uintptr(unsafe.Pointer(className)),
 		uintptr(unsafe.Pointer(utf16Ptr("Claude Duet"))),
 		WS_POPUP|WS_CLIPCHILDREN|WS_CLIPSIBLINGS,
 		0, 0, uintptr(u.width), uintptr(u.height),
 		u.mainHwnd, 0, hInst, 0,
 	)
+
+	if !u.pal.Dark {
+		alpha := u.cfg.Opacity * 255 / 100
+		pSetLayeredWindowAttributes.Call(u.hwnd, 0, uintptr(alpha), LWA_ALPHA)
+	}
 
 	u.dpi = getWindowDpi(u.hwnd)
 	u.layout()
@@ -348,13 +374,27 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	if g != 0 {
 		pGdipSetSmoothingMode.Call(g, SmoothingModeAntiAlias)
 
-		// 둥근 창 배경: 1px 테두리 + 면
-		edge := uint32(0xFFE3E3E3)
+		// 둥근 창 배경
+		cr := u.scale(cornerRadius)
 		if u.pal.Dark {
-			edge = 0xFF3A3633
+			gdipFillRoundRectSolid(g, 0xFF3A3633, 0, 0, w, h, cr)
+			gdipFillRoundRectSolid(g, u.pal.GlassFillARGB, 1, 1, w-2, h-2, cr-1)
+		} else {
+			// 가장자리로 갈수록 살짝 어두워지는 음영(안쪽 그림자) → 가운데는 흰색
+			n := u.scale(9)
+			for i := 0; i < n; i++ {
+				t := float64(i) / float64(n) // 0=가장 바깥
+				k := 1 - (1-t)*(1-t)         // 바깥에서 빠르게 밝아짐
+				var c uint32
+				if i == 0 {
+					c = 0xFFC9CACF // 바깥 1px 테두리
+				} else {
+					c = lerpARGB(0xFFDCDDE2, 0xFFFFFFFF, k)
+				}
+				gdipFillRoundRectSolid(g, c, i, i, w-2*i, h-2*i, cr-i)
+			}
+			gdipFillRoundRectSolid(g, 0xFFFFFFFF, n, n, w-2*n, h-2*n, cr-n)
 		}
-		gdipFillRoundRectSolid(g, edge, 0, 0, w, h, u.scale(cornerRadius))
-		gdipFillRoundRectSolid(g, u.pal.GlassFillARGB, 1, 1, w-2, h-2, u.scale(cornerRadius)-1)
 
 		// Claude Sparkle badge in header
 		badgeSize := u.scale(24)
@@ -416,25 +456,31 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	}
 
 	// Composited Text Rendering (DrawThemeTextEx preserves 32-bit alpha!)
+	pSetTextCharacterExtra.Call(memDC, uintptr(u.letterSpacing()))
+	defer pSetTextCharacterExtra.Call(memDC, 0)
+	theme := u.hTheme
+	if !u.pal.Dark {
+		theme = 0
+	}
 	titleW := textWidth(memDC, u.fontTitle, "Duet")
 	titleRc := RECT{int32(u.scale(48)), int32(u.scale(11)), int32(u.scale(48)) + titleW + 2, int32(u.scale(37))}
-	drawCompositedText(memDC, u.hTheme, u.fontTitle, "Duet", &titleRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.TextBGR)
+	drawCompositedText(memDC, theme, u.fontTitle, "Duet", &titleRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.TextBGR)
 
 	badgeRc := RECT{titleRc.Right + int32(u.scale(6)), int32(u.scale(12)), int32(u.width - u.scale(44)), int32(u.scale(37))}
-	drawCompositedText(memDC, u.hTheme, u.fontBadge, "(Ctrl + Alt + "+u.cfg.HotkeyLabel+")", &badgeRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
+	drawCompositedText(memDC, theme, u.fontBadge, "(Ctrl + Alt + "+u.cfg.HotkeyLabel+")", &badgeRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	closeRc := u.closeRect
-	drawCompositedText(memDC, u.hTheme, u.fontTitle, "×", &closeRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
+	drawCompositedText(memDC, theme, u.fontTitle, "×", &closeRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	hintRc := RECT{int32(u.scale(58)), int32(u.height - u.scale(42)), int32(u.width - u.scale(116)), int32(u.height - u.scale(16))}
-	drawCompositedText(memDC, u.hTheme, u.fontHint, "Enter 전송 · Shift+Enter 줄바꿈 · Esc 닫기", &hintRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
+	drawCompositedText(memDC, theme, u.fontHint, "Enter 전송 · Shift+Enter 줄바꿈 · Esc 닫기", &hintRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	btnTextBGR := uint32(0x00FFFFFF)
 	if !u.hasText {
 		btnTextBGR = u.pal.AccentMutedText
 	}
 	btnRc := u.btnRect
-	drawCompositedText(memDC, u.hTheme, u.fontBtn, "↑ 보내기", &btnRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, btnTextBGR)
+	drawCompositedText(memDC, theme, u.fontBtn, "↑ 보내기", &btnRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, btnTextBGR)
 
 	pBitBlt.Call(hdcDest, 0, 0, uintptr(w), uintptr(h), memDC, 0, 0, SRCCOPY)
 }
@@ -636,6 +682,7 @@ func editSubclassProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 				oldFont, _, _ := pSelectObject.Call(hdc, u.fontEdit)
 				pSetBkMode.Call(hdc, TRANSPARENT)
 				pSetTextColor.Call(hdc, uintptr(u.pal.PlaceholderBGR))
+				pSetTextCharacterExtra.Call(hdc, uintptr(u.letterSpacing()))
 				ph := utf16Slice("Claude Duet에게 무엇이든 물어보세요...")
 				pDrawTextWProc.Call(hdc, uintptr(unsafe.Pointer(&ph[0])), uintptr(len(ph)-1), uintptr(unsafe.Pointer(&rc)), DT_LEFT|DT_NOPREFIX)
 				pSelectObject.Call(hdc, oldFont)

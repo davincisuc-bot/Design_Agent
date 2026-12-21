@@ -19,6 +19,7 @@ type Config struct {
 	Browser     string
 	LoadWaitMs  int
 	Theme       string // "auto", "dark", "light"
+	Opacity     int    // 흰 테마 창 불투명도(%)
 }
 
 func defaultConfig() Config {
@@ -33,6 +34,7 @@ func defaultConfig() Config {
 		Browser:     "auto",
 		LoadWaitMs:  3500,
 		Theme:       "light",
+		Opacity:     90,
 	}
 }
 
@@ -100,6 +102,10 @@ func loadConfig() Config {
 		case "load_wait_ms":
 			if ival, err := strconv.Atoi(v); err == nil && ival >= 500 {
 				cfg.LoadWaitMs = ival
+			}
+		case "opacity":
+			if ival, err := strconv.Atoi(v); err == nil && ival >= 40 && ival <= 100 {
+				cfg.Opacity = ival
 			}
 		case "theme":
 			lv := strings.ToLower(v)
