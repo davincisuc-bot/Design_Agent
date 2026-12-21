@@ -154,6 +154,7 @@ func main() {
 		return
 	}
 
+	loadEmbeddedFonts()
 	gpToken := gdiplusStartup()
 
 	cfg := loadConfig()

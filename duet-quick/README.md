@@ -19,10 +19,10 @@ API 키나 로그인 정보는 쓰지 않고, 이미 로그인된 Duet 창에 �
 - 글이 입력칸에 안 들어가면 `click_y_up` 조정 또는 `click_input=0`
 - Firefox 등 Chrome/Edge가 아닌 브라우저로 연 창은 찾지 못합니다.
 - Duet 창을 못 찾으면 `title_match`를 실제 창 제목 글자로
-- 테마를 고정하려면 `theme=dark` 또는 `theme=light` (`auto`는 Windows 설정 자동 추적)
+- 기본은 흰색(`theme=light`). 어두운 유리 테마는 `theme=dark`, Windows 설정을 따르려면 `theme=auto`
 
 ## 디자인
-Claude 주황 포인트, 둥근 유리 패널, 보내기 버튼(↑ 보내기)과 닫기(×) 버튼. 위쪽 머리 부분을 끌면 창을 옮길 수 있습니다.
+흰 배경의 둥근 창, Claude 주황 포인트, 보내기 버튼(↑ 보내기)과 닫기(×) 버튼. 영문·숫자는 Poppins(프로그램에 내장, 설치 불필요), 한글은 맑은 고딕. 위쪽 머리 부분을 끌면 창을 옮길 수 있습니다.
 
 ## 참고
 - Windows SmartScreen이 "알 수 없는 게시자"라고 경고하면 *추가 정보 → 실행*을 누르세요(서명되지 않은 exe라서 나옵니다).

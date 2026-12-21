@@ -72,16 +72,16 @@ func getPalette(cfg Config) ThemePalette {
 	// Warm cream frosted glass + glossy orange-coral accent (matching reference images)
 	return ThemePalette{
 		Dark:            false,
-		AcrylicTintABGR: 0xDCF2F7FC, // warm cream frosted acrylic (#FCF7F2 in ABGR)
-		GlassFillARGB:   0x55FFFBF7,
+		AcrylicTintABGR: 0xFFFFFFFF,
+		GlassFillARGB:   0xFFFFFFFF, // 흰 배경
 		GlassRimARGB:    0xD8FFFFFF,
 		InputBgARGB:     0xFFFFFFFF,
 		InputBgBGR:      0x00FFFFFF,
 		InputBorderARGB: 0xFFE8DFD5,
 		InputFocusARGB:  0xE8FF843D,
-		TextBGR:         0x00202326, // #262320
-		MutedBGR:        0x006F767D, // #7D766F
-		PlaceholderBGR:  0x0097A0A8, // #A8A097
+		TextBGR:         0x001F1F1F,
+		MutedBGR:        0x008A8A8A,
+		PlaceholderBGR:  0x00A0A0A0,
 		PillBgARGB:      0xFFEFE3D4, // warm beige pill like "Button"
 		PillTextBGR:     0x002C5FD9, // #D95F2C
 		CloseHoverARGB:  0x18000000,
@@ -142,8 +142,8 @@ func (u *PopupUI) scale(px int) int {
 
 func (u *PopupUI) initFontsAndBrushes() {
 	u.cleanupFontsAndBrushes()
-	u.fontTitle = makeFont("Segoe UI Variable Text", u.scale(15), 600)
-	u.fontBadge = makeFont("Segoe UI Variable Text", u.scale(11), 600)
+	u.fontTitle = makeFont("Poppins SemiBold", u.scale(16), 600)
+	u.fontBadge = makeFont("Poppins", u.scale(12), 400)
 	u.fontEdit = makeFont("Malgun Gothic", u.scale(15), 400)
 	u.fontHint = makeFont("Malgun Gothic", u.scale(11), 400)
 	u.fontBtn = makeFont("Malgun Gothic", u.scale(13), 600)
@@ -163,9 +163,22 @@ func (u *PopupUI) cleanupFontsAndBrushes() {
 	}
 }
 
+const cornerRadius = 16
+
+// 창 자체를 둥근 사각형 모양으로 (Windows 10/11 공통)
+func (u *PopupUI) applyRoundRegion() {
+	if u.hwnd == 0 {
+		return
+	}
+	d := u.scale(cornerRadius) * 2
+	rgn, _, _ := pCreateRoundRectRgn.Call(0, 0, uintptr(u.width+1), uintptr(u.height+1), uintptr(d), uintptr(d))
+	pSetWindowRgn.Call(u.hwnd, rgn, 1)
+}
+
 func (u *PopupUI) layout() {
 	u.width = u.scale(420)
-	u.height = u.scale(196)
+	u.height = u.scale(176)
+	defer u.applyRoundRegion()
 
 	u.headerRect = RECT{0, 0, int32(u.width), int32(u.scale(48))}
 	u.closeRect = RECT{
@@ -182,9 +195,9 @@ func (u *PopupUI) layout() {
 	}
 
 	if u.editHwnd != 0 {
-		ex := u.scale(28)
-		ey := u.scale(62)
-		ew := u.width - u.scale(56)
+		ex := u.scale(20)
+		ey := u.scale(54)
+		ew := u.width - u.scale(40)
 		eh := u.scale(64)
 		pMoveWindow.Call(u.editHwnd, uintptr(ex), uintptr(ey), uintptr(ew), uintptr(eh), 1)
 	}
@@ -225,8 +238,8 @@ func (u *PopupUI) create(hInst uintptr) {
 		uintptr(unsafe.Pointer(utf16Ptr("EDIT"))),
 		0,
 		WS_CHILD|WS_VISIBLE|ES_LEFT|ES_MULTILINE|ES_AUTOVSCROLL|ES_WANTRETURN,
-		uintptr(u.scale(28)), uintptr(u.scale(62)),
-		uintptr(u.width-u.scale(56)), uintptr(u.scale(64)),
+		uintptr(u.scale(20)), uintptr(u.scale(54)),
+		uintptr(u.width-u.scale(40)), uintptr(u.scale(64)),
 		u.hwnd, idEditCtrl, hInst, 0,
 	)
 	u.origEditProc, _, _ = pSetWindowLongPtrW.Call(u.editHwnd, ^uintptr(3), syscall.NewCallback(editSubclassProc)) // GWLP_WNDPROC = -4
@@ -335,8 +348,13 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	if g != 0 {
 		pGdipSetSmoothingMode.Call(g, SmoothingModeAntiAlias)
 
-		// Subtle glass tint & 1px specular border
-		gdipFillRoundRectSolid(g, u.pal.GlassFillARGB, 0, 0, w, h, u.scale(14))
+		// 둥근 창 배경: 1px 테두리 + 면
+		edge := uint32(0xFFE3E3E3)
+		if u.pal.Dark {
+			edge = 0xFF3A3633
+		}
+		gdipFillRoundRectSolid(g, edge, 0, 0, w, h, u.scale(cornerRadius))
+		gdipFillRoundRectSolid(g, u.pal.GlassFillARGB, 1, 1, w-2, h-2, u.scale(cornerRadius)-1)
 
 		// Claude Sparkle badge in header
 		badgeSize := u.scale(24)
@@ -350,7 +368,7 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 		pillY := u.scale(14)
 		pillW := u.scale(72)
 		pillH := u.scale(20)
-		gdipFillRoundRectSolid(g, u.pal.PillBgARGB, pillX, pillY, pillW, pillH, u.scale(6))
+		_, _, _, _ = pillX, pillY, pillW, pillH // 배지 배경 없음: 글자만
 
 		// Close button hover circle
 		if u.hoverClose || u.pressClose {
@@ -360,25 +378,6 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 			ch := int(u.closeRect.Bottom - u.closeRect.Top)
 			gdipFillRoundRectSolid(g, u.pal.CloseHoverARGB, cx, cy, cw, ch, cw/2)
 		}
-
-		// Input Well: outer focus ring + inner solid surface
-		ix := u.scale(16)
-		iy := u.scale(50)
-		iw := w - u.scale(32)
-		ih := u.scale(88)
-		ir := u.scale(14)
-
-		borderColor := u.pal.InputBorderARGB
-		focused, _, _ := pGetFocus.Call()
-		if focused == u.editHwnd || focused == u.hwnd {
-			borderColor = u.pal.InputFocusARGB
-		}
-		gdipFillRoundRectSolid(g, borderColor, ix, iy, iw, ih, ir)
-		pad := u.scale(2)
-		if pad < 1 {
-			pad = 1
-		}
-		gdipFillRoundRectSolid(g, u.pal.InputBgARGB, ix+pad, iy+pad, iw-pad*2, ih-pad*2, ir-pad)
 
 		// Send Pill Button
 		sx := int(u.btnRect.Left)
@@ -417,17 +416,18 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	}
 
 	// Composited Text Rendering (DrawThemeTextEx preserves 32-bit alpha!)
-	titleRc := RECT{int32(u.scale(48)), int32(u.scale(11)), int32(u.scale(138)), int32(u.scale(37))}
-	drawCompositedText(memDC, u.hTheme, u.fontTitle, "Claude Duet", &titleRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.TextBGR)
+	titleW := textWidth(memDC, u.fontTitle, "Duet")
+	titleRc := RECT{int32(u.scale(48)), int32(u.scale(11)), int32(u.scale(48)) + titleW + 2, int32(u.scale(37))}
+	drawCompositedText(memDC, u.hTheme, u.fontTitle, "Duet", &titleRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.TextBGR)
 
-	badgeRc := RECT{int32(u.scale(138)), int32(u.scale(14)), int32(u.scale(210)), int32(u.scale(34))}
-	drawCompositedText(memDC, u.hTheme, u.fontBadge, "Ctrl+Alt+"+u.cfg.HotkeyLabel, &badgeRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.PillTextBGR)
+	badgeRc := RECT{titleRc.Right + int32(u.scale(6)), int32(u.scale(12)), int32(u.width - u.scale(44)), int32(u.scale(37))}
+	drawCompositedText(memDC, u.hTheme, u.fontBadge, "(Ctrl + Alt + "+u.cfg.HotkeyLabel+")", &badgeRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	closeRc := u.closeRect
 	drawCompositedText(memDC, u.hTheme, u.fontTitle, "×", &closeRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	hintRc := RECT{int32(u.scale(58)), int32(u.height - u.scale(42)), int32(u.width - u.scale(116)), int32(u.height - u.scale(16))}
-	drawCompositedText(memDC, u.hTheme, u.fontHint, "↵ 전송 · ⇧↵ 줄바꿈 · Esc 닫기", &hintRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
+	drawCompositedText(memDC, u.hTheme, u.fontHint, "Enter 전송 · Shift+Enter 줄바꿈 · Esc 닫기", &hintRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	btnTextBGR := uint32(0x00FFFFFF)
 	if !u.hasText {

@@ -32,7 +32,7 @@ func defaultConfig() Config {
 		ClickYUp:    70,
 		Browser:     "auto",
 		LoadWaitMs:  3500,
-		Theme:       "auto",
+		Theme:       "light",
 	}
 }
 

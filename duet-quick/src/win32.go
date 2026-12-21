@@ -90,6 +90,10 @@ var (
 	pDestroyIcon                   = user32.NewProc("DestroyIcon")
 	pCloseHandle                   = kernel32.NewProc("CloseHandle")
 	pDrawTextW                     = user32.NewProc("DrawTextW")
+	pSetWindowRgn                  = user32.NewProc("SetWindowRgn")
+	pCreateRoundRectRgn            = gdi32.NewProc("CreateRoundRectRgn")
+	pGetTextExtentPoint32W         = gdi32.NewProc("GetTextExtentPoint32W")
+	pAddFontMemResourceEx          = gdi32.NewProc("AddFontMemResourceEx")
 	pKeybdEvent                    = user32.NewProc("keybd_event")
 	pGetClassNameW                 = user32.NewProc("GetClassNameW")
 
@@ -468,6 +472,15 @@ func isSystemDarkMode() bool {
 	return val == 0
 }
 
+func textWidth(hdc, font uintptr, text string) int32 {
+	old, _, _ := pSelectObject.Call(hdc, font)
+	defer pSelectObject.Call(hdc, old)
+	u := utf16Slice(text)
+	var sz struct{ CX, CY int32 }
+	pGetTextExtentPoint32W.Call(hdc, uintptr(unsafe.Pointer(&u[0])), uintptr(len(u)-1), uintptr(unsafe.Pointer(&sz)))
+	return sz.CX
+}
+
 func applyGlassEffect(hwnd uintptr, dark bool, tintABGR uint32) {
 	// Windows 11 rounded corners + borderless frame
 	cornerPref := uint32(DWMWCP_ROUND)
@@ -488,8 +501,8 @@ func applyGlassEffect(hwnd uintptr, dark bool, tintABGR uint32) {
 	}
 	pDwmSetWindowAttribute.Call(hwnd, DWMWA_BORDER_COLOR, uintptr(unsafe.Pointer(&borderColor)), 4)
 
-	// Windows 10/11 Acrylic Blur Behind
-	if pSetWindowCompositionAttribute.Find() == nil {
+	// Windows 10/11 Acrylic Blur Behind (흰 테마는 불투명 흰색이라 사용 안 함)
+	if dark && pSetWindowCompositionAttribute.Find() == nil {
 		policy := ACCENT_POLICY{
 			AccentState:   ACCENT_ENABLE_ACRYLICBLURBEHIND,
 			AccentFlags:   2,
