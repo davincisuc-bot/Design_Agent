@@ -645,7 +645,10 @@ func editSubclassProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 		if wParam == 'A' {
 			ctrl, _, _ := pGetKeyState.Call(VK_CONTROL)
 			if ctrl&0x8000 != 0 { // Ctrl+A: 전체 선택
-				pSendMessageW.Call(hwnd, 0x00B1, 0, ^uintptr(0)) // EM_SETSEL(0, -1)
+				// 끝→처음 방향으로 전체 선택: 커서(캐럿)가 맨 앞에 위치
+				n, _, _ := pGetWindowTextLengthW.Call(hwnd)
+				pSendMessageW.Call(hwnd, 0x00B1, n, 0)  // EM_SETSEL(len, 0)
+				pSendMessageW.Call(hwnd, 0x00B7, 0, 0) // EM_SCROLLCARET
 				return 0
 			}
 		}
