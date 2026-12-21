@@ -24,10 +24,12 @@ type config struct {
 	clickYUp   int     // 클릭 위치: 창 아래에서 위로 px
 	loadWaitMs int     // 새로 열었을 때 로딩 대기
 	browser    string  // auto | chrome | msedge
+	glass      bool    // 유리(아크릴) 효과
+	accent     string  // 포인트 색 RRGGBB
 }
 
 var cfg = config{hotkey: "D", url: "https://claude.ai/duet", titleMatch: "Duet",
-	clickInput: true, clickX: 0.5, clickYUp: 70, loadWaitMs: 3500, browser: "auto"}
+	clickInput: true, clickX: 0.5, clickYUp: 70, loadWaitMs: 3500, browser: "auto", glass: true, accent: "D97757"}
 
 func loadConfig() {
 	exe, err := os.Executable()
@@ -67,6 +69,10 @@ func loadConfig() {
 			if n, e := strconv.Atoi(v); e == nil {
 				cfg.clickYUp = n
 			}
+		case "glass":
+			cfg.glass = v == "1" || strings.EqualFold(v, "true")
+		case "accent":
+			cfg.accent = strings.TrimPrefix(v, "#")
 		case "browser":
 			cfg.browser = strings.ToLower(v)
 		case "load_wait_ms":
@@ -142,24 +148,46 @@ var (
 	pSetBkColor       = gdi32.NewProc("SetBkColor")
 
 	pShellNotifyIcon = shell32.NewProc("Shell_NotifyIconW")
+
+	dwmapi                         = syscall.NewLazyDLL("dwmapi.dll")
+	pDwmSetWindowAttribute         = dwmapi.NewProc("DwmSetWindowAttribute")
+	pSetWindowCompositionAttribute = user32.NewProc("SetWindowCompositionAttribute")
+	pSetWindowRgn                  = user32.NewProc("SetWindowRgn")
+	pFillRect                      = user32.NewProc("FillRect")
+	pGetClientRect                 = user32.NewProc("GetClientRect")
+	pBeginPaint                    = user32.NewProc("BeginPaint")
+	pEndPaint                      = user32.NewProc("EndPaint")
+	pDrawText                      = user32.NewProc("DrawTextW")
+	pInvalidateRect                = user32.NewProc("InvalidateRect")
+	pCreateRoundRectRgn            = gdi32.NewProc("CreateRoundRectRgn")
+	pRoundRect                     = gdi32.NewProc("RoundRect")
+	pEllipse                       = gdi32.NewProc("Ellipse")
+	pCreatePen                     = gdi32.NewProc("CreatePen")
+	pSelectObject                  = gdi32.NewProc("SelectObject")
+	pDeleteObject                  = gdi32.NewProc("DeleteObject")
+	pGetStockObject                = gdi32.NewProc("GetStockObject")
+	pSetBkMode                     = gdi32.NewProc("SetBkMode")
 )
 
 const (
-	wmNull       = 0x0000
-	wmActivate   = 0x0006
-	wmClose      = 0x0010
-	wmSetFont    = 0x0030
-	wmKeyDown    = 0x0100
-	wmChar       = 0x0102
-	wmCommand    = 0x0111
-	wmHotkey     = 0x0312
-	wmCtlColorEd = 0x0133
-	wmCtlColorSt = 0x0138
-	wmLButtonUp  = 0x0202
-	wmRButtonUp  = 0x0205
-	wmApp        = 0x8000
-	wmTray       = wmApp + 1
-	wmDoSend     = wmApp + 2
+	wmNull        = 0x0000
+	wmActivate    = 0x0006
+	wmClose       = 0x0010
+	wmPaint       = 0x000F
+	wmEraseBkgnd  = 0x0014
+	wmLButtonDown = 0x0201
+	wmSetFont     = 0x0030
+	wmKeyDown     = 0x0100
+	wmChar        = 0x0102
+	wmCommand     = 0x0111
+	wmHotkey      = 0x0312
+	wmCtlColorEd  = 0x0133
+	wmCtlColorSt  = 0x0138
+	wmLButtonUp   = 0x0202
+	wmRButtonUp   = 0x0205
+	wmApp         = 0x8000
+	wmTray        = wmApp + 1
+	wmDoSend      = wmApp + 2
 
 	wsPopup       = 0x80000000
 	wsChild       = 0x40000000
@@ -203,6 +231,25 @@ type wndClassEx struct {
 	MenuName   *uint16
 	ClassName  *uint16
 	IconSm     uintptr
+}
+
+type paintStruct struct {
+	Hdc         uintptr
+	FErase      int32
+	RcPaint     rect
+	FRestore    int32
+	FIncUpdate  int32
+	RgbReserved [32]byte
+}
+
+type accentPolicy struct {
+	State, Flags, Color, AnimID uint32
+}
+
+type winCompAttrData struct {
+	Attr uint32
+	Data uintptr
+	Size uintptr
 }
 
 type point struct{ X, Y int32 }
@@ -250,6 +297,21 @@ var (
 	popReady   bool // 한 번이라도 활성화됐는지(바로 닫히는 것 방지)
 	pendingTxt string
 	prevFG     uintptr
+	fontTitle  uintptr
+	fontHint   uintptr
+	titleHwnd  uintptr
+	hintHwnd   uintptr
+	accentRef  uintptr // COLORREF
+	glassOK    bool
+)
+
+// 입력창 레이아웃 (96dpi 기준 px)
+const (
+	popW, popH       = 420, 128
+	pillX, pillY     = 16, 46
+	pillW, pillH     = 336, 60
+	btnX, btnY, btnD = 362, 56, 40
+	pillRadius       = 20
 )
 
 func sc(n int) int32 { return int32(float64(n)*scale + 0.5) }
@@ -278,12 +340,20 @@ func main() {
 	}
 	hInst, _, _ = pGetModuleHandle.Call(0)
 	brushBG, _, _ = pCreateSolidBrush.Call(rgb(0x1F, 0x1E, 0x1D))
-	brushEdit, _, _ = pCreateSolidBrush.Call(rgb(0x2B, 0x2A, 0x28))
-	font, _, _ = pCreateFont.Call(uintptr(^uint(sc(18))+1), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0,
-		uintptr(unsafe.Pointer(utf16("Segoe UI"))))
+	brushEdit, _, _ = pCreateSolidBrush.Call(rgb(0x2E, 0x2B, 0x29))
+
+	accentRef = parseAccent(cfg.accent)
+	mk := func(px int, weight int) uintptr {
+		f, _, _ := pCreateFont.Call(uintptr(^uint(sc(px))+1), 0, 0, 0, uintptr(weight), 0, 0, 0, 1, 0, 0, 5, 0,
+			uintptr(unsafe.Pointer(utf16("Segoe UI"))))
+		return f
+	}
+	font = mk(18, 400)
+	fontTitle = mk(19, 700)
+	fontHint = mk(14, 400)
 
 	registerClass("DuetQuickMain", syscall.NewCallback(mainProc), 0)
-	registerClass("DuetQuickPopup", syscall.NewCallback(popProc), brushBG)
+	registerClass("DuetQuickPopup", syscall.NewCallback(popProc), 0)
 
 	mainHwnd, _, _ = pCreateWindowEx.Call(0, uintptr(unsafe.Pointer(utf16("DuetQuickMain"))),
 		uintptr(unsafe.Pointer(utf16("Duet Quick"))), 0, 0, 0, 0, 0, 0, 0, hInst, 0)
@@ -367,6 +437,15 @@ func trayMenu(hwnd uintptr) {
 }
 
 // ---------- 입력창 ----------
+func parseAccent(h string) uintptr {
+	if len(h) == 6 {
+		if v, err := strconv.ParseUint(h, 16, 32); err == nil {
+			return rgb(uint32(v>>16)&0xFF, uint32(v>>8)&0xFF, uint32(v)&0xFF)
+		}
+	}
+	return rgb(0xD9, 0x77, 0x57)
+}
+
 func togglePopup() {
 	if popHwnd != 0 {
 		if v, _, _ := pIsWindowVisible.Call(popHwnd); v != 0 {
@@ -377,32 +456,66 @@ func togglePopup() {
 	showPopup()
 }
 
+// 둥근 모서리 + 유리(아크릴) 효과
+func applyChrome(h uintptr, w, hh int32) {
+	dark := int32(1)
+	pDwmSetWindowAttribute.Call(h, 20, uintptr(unsafe.Pointer(&dark)), 4) // 다크 모드
+	pref := int32(2)                                                      // DWMWCP_ROUND
+	hr, _, _ := pDwmSetWindowAttribute.Call(h, 33, uintptr(unsafe.Pointer(&pref)), 4)
+	if int32(hr) != 0 { // Windows 10: 직접 둥근 영역으로 자르기
+		rgn, _, _ := pCreateRoundRectRgn.Call(0, 0, uintptr(w+1), uintptr(hh+1), uintptr(sc(36)), uintptr(sc(36)))
+		pSetWindowRgn.Call(h, rgn, 1)
+	} else { // Windows 11: 테두리를 포인트 색으로
+		bc := uint32(accentRef)
+		pDwmSetWindowAttribute.Call(h, 34, uintptr(unsafe.Pointer(&bc)), 4)
+	}
+	glassOK = false
+	if cfg.glass && pSetWindowCompositionAttribute.Find() == nil {
+		ap := accentPolicy{State: 4, Flags: 2, Color: 0xB8<<24 | 0x17<<16 | 0x19<<8 | 0x1B} // ACRYLICBLURBEHIND + 어두운 틴트
+		d := winCompAttrData{Attr: 19, Data: uintptr(unsafe.Pointer(&ap)), Size: unsafe.Sizeof(ap)}
+		r, _, _ := pSetWindowCompositionAttribute.Call(h, uintptr(unsafe.Pointer(&d)))
+		glassOK = r != 0
+	}
+}
+
 func showPopup() {
 	prevFG, _, _ = pGetForeground.Call()
-	w, h := sc(400), sc(134)
+	w, h := sc(popW), sc(popH)
 	if popHwnd == 0 {
 		popHwnd, _, _ = pCreateWindowEx.Call(wsExTopmost|wsExToolWin,
 			uintptr(unsafe.Pointer(utf16("DuetQuickPopup"))), uintptr(unsafe.Pointer(utf16("Duet Quick"))),
-			wsPopup|wsBorder, 0, 0, uintptr(w), uintptr(h), 0, 0, hInst, 0)
+			wsPopup|0x02000000, 0, 0, uintptr(w), uintptr(h), 0, 0, hInst, 0) // WS_CLIPCHILDREN
+		applyChrome(popHwnd, w, h)
 
-		hint, _, _ := pCreateWindowEx.Call(0, uintptr(unsafe.Pointer(utf16("STATIC"))),
-			uintptr(unsafe.Pointer(utf16("Duet에게 보내기  ·  Enter 전송  ·  Shift+Enter 줄바꿈  ·  Esc 취소"))),
-			wsChild|wsVisible, uintptr(sc(12)), uintptr(sc(8)), uintptr(sc(376)), uintptr(sc(20)), popHwnd, 0, hInst, 0)
-		pSendMessage.Call(hint, wmSetFont, font, 1)
+		titleHwnd, _, _ = pCreateWindowEx.Call(0, uintptr(unsafe.Pointer(utf16("STATIC"))),
+			uintptr(unsafe.Pointer(utf16("●  Duet"))), wsChild|wsVisible,
+			uintptr(sc(20)), uintptr(sc(14)), uintptr(sc(120)), uintptr(sc(26)), popHwnd, 0, hInst, 0)
+		pSendMessage.Call(titleHwnd, wmSetFont, fontTitle, 1)
+
+		hintHwnd, _, _ = pCreateWindowEx.Call(0, uintptr(unsafe.Pointer(utf16("STATIC"))),
+			uintptr(unsafe.Pointer(utf16("Enter 전송 · Shift+Enter 줄바꿈 · Esc 닫기"))), wsChild|wsVisible|0x2, // SS_RIGHT
+			uintptr(sc(140)), uintptr(sc(18)), uintptr(sc(264)), uintptr(sc(22)), popHwnd, 0, hInst, 0)
+		pSendMessage.Call(hintHwnd, wmSetFont, fontHint, 1)
 
 		editHwnd, _, _ = pCreateWindowEx.Call(0, uintptr(unsafe.Pointer(utf16("EDIT"))), 0,
-			wsChild|wsVisible|wsVScroll|esMultiline|esAutoVScroll,
-			uintptr(sc(12)), uintptr(sc(32)), uintptr(sc(376)), uintptr(sc(90)), popHwnd, 0, hInst, 0)
+			wsChild|wsVisible|esMultiline|esAutoVScroll,
+			uintptr(sc(pillX)), uintptr(sc(pillY)), uintptr(sc(pillW)), uintptr(sc(pillH)), popHwnd, 0, hInst, 0)
 		pSendMessage.Call(editHwnd, wmSetFont, font, 1)
+		// 글자가 둥근 모서리에 붙지 않게 안쪽 여백
+		in := rect{Left: sc(16), Top: sc(9), Right: sc(pillW) - sc(16), Bottom: sc(pillH) - sc(6)}
+		pSendMessage.Call(editHwnd, 0x00B3, 0, uintptr(unsafe.Pointer(&in))) // EM_SETRECT
+		rgn, _, _ := pCreateRoundRectRgn.Call(0, 0, uintptr(sc(pillW)+1), uintptr(sc(pillH)+1), uintptr(sc(pillRadius)*2), uintptr(sc(pillRadius)*2))
+		pSetWindowRgn.Call(editHwnd, rgn, 1)
 		origEdit, _, _ = pSetWindowLongPtr.Call(editHwnd, ^uintptr(3), syscall.NewCallback(editProc)) // GWLP_WNDPROC=-4
 	}
 	var wa rect
 	pSystemParamsInfo.Call(0x0030, 0, uintptr(unsafe.Pointer(&wa)), 0) // SPI_GETWORKAREA
-	x, y := wa.Right-w-sc(12), wa.Bottom-h-sc(12)
-	empty, _ := syscall.UTF16PtrFromString("")
-	pSendMessage.Call(editHwnd, 0x000C, 0, uintptr(unsafe.Pointer(empty))) // WM_SETTEXT
+	x, y := wa.Right-w-sc(14), wa.Bottom-h-sc(14)
+	empty, _ := syscall.UTF16FromString("")
+	pSendMessage.Call(editHwnd, 0x000C, 0, uintptr(unsafe.Pointer(&empty[0]))) // WM_SETTEXT
 	popReady = false
 	pSetWindowPos.Call(popHwnd, ^uintptr(0), uintptr(x), uintptr(y), uintptr(w), uintptr(h), 0x0040) // TOPMOST, SHOWWINDOW
+	pInvalidateRect.Call(popHwnd, 0, 1)
 	forceForeground(popHwnd)
 	pSetFocus.Call(editHwnd)
 }
@@ -413,17 +526,77 @@ func hidePopup() {
 	}
 }
 
+func submit() {
+	pendingTxt = editText()
+	hidePopup()
+	pPostMessage.Call(mainHwnd, wmDoSend, 0, 0)
+}
+
+func paintPopup(hwnd uintptr) {
+	var ps paintStruct
+	hdc, _, _ := pBeginPaint.Call(hwnd, uintptr(unsafe.Pointer(&ps)))
+	nullBr, _, _ := pGetStockObject.Call(5)
+
+	// 입력칸 테두리(포인트 색)
+	pen, _, _ := pCreatePen.Call(0, 1, accentRef)
+	oldPen, _, _ := pSelectObject.Call(hdc, pen)
+	oldBr, _, _ := pSelectObject.Call(hdc, nullBr)
+	rr := uintptr(sc(pillRadius+1) * 2)
+	pRoundRect.Call(hdc, uintptr(sc(pillX)-1), uintptr(sc(pillY)-1), uintptr(sc(pillX+pillW)+1), uintptr(sc(pillY+pillH)+1), rr, rr)
+
+	// 보내기 버튼(주황 원 + 화살표)
+	br, _, _ := pCreateSolidBrush.Call(accentRef)
+	pSelectObject.Call(hdc, br)
+	pEllipse.Call(hdc, uintptr(sc(btnX)), uintptr(sc(btnY)), uintptr(sc(btnX+btnD)), uintptr(sc(btnY+btnD)))
+	pSetBkMode.Call(hdc, 1)
+	pSetTextColor.Call(hdc, rgb(0xFF, 0xFF, 0xFF))
+	oldFont, _, _ := pSelectObject.Call(hdc, fontTitle)
+	r := rect{Left: sc(btnX), Top: sc(btnY), Right: sc(btnX + btnD), Bottom: sc(btnY + btnD)}
+	pDrawText.Call(hdc, uintptr(unsafe.Pointer(utf16("↑"))), ^uintptr(0), uintptr(unsafe.Pointer(&r)), 0x25) // CENTER|VCENTER|SINGLELINE
+
+	pSelectObject.Call(hdc, oldFont)
+	pSelectObject.Call(hdc, oldBr)
+	pSelectObject.Call(hdc, oldPen)
+	pDeleteObject.Call(pen)
+	pDeleteObject.Call(br)
+	pEndPaint.Call(hwnd, uintptr(unsafe.Pointer(&ps)))
+}
+
 func popProc(hwnd, m, wp, lp uintptr) uintptr {
 	switch m {
-	case wmCtlColorEd, wmCtlColorSt:
-		pSetTextColor.Call(wp, rgb(0xF5, 0xF4, 0xEE))
-		if m == wmCtlColorSt {
-			pSetTextColor.Call(wp, rgb(0x9A, 0x98, 0x90))
-			pSetBkColor.Call(wp, rgb(0x1F, 0x1E, 0x1D))
-			return brushBG
+	case wmEraseBkgnd:
+		var rc rect
+		pGetClientRect.Call(hwnd, uintptr(unsafe.Pointer(&rc)))
+		var b uintptr
+		if glassOK {
+			b, _, _ = pGetStockObject.Call(4) // 검정 = 유리가 비쳐 보이는 부분
+		} else {
+			b = brushBG
 		}
-		pSetBkColor.Call(wp, rgb(0x2B, 0x2A, 0x28))
+		pFillRect.Call(wp, uintptr(unsafe.Pointer(&rc)), b)
+		return 1
+	case wmPaint:
+		paintPopup(hwnd)
+		return 0
+	case wmCtlColorEd:
+		pSetTextColor.Call(wp, rgb(0xF7, 0xF5, 0xF0))
+		pSetBkColor.Call(wp, rgb(0x2E, 0x2B, 0x29))
 		return brushEdit
+	case wmCtlColorSt:
+		pSetBkMode.Call(wp, 1)
+		if lp == titleHwnd {
+			pSetTextColor.Call(wp, accentRef)
+		} else {
+			pSetTextColor.Call(wp, rgb(0xA8, 0xA3, 0x9A))
+		}
+		nb, _, _ := pGetStockObject.Call(5)
+		return nb
+	case wmLButtonDown:
+		x, y := int32(int16(lp&0xFFFF)), int32(int16((lp>>16)&0xFFFF))
+		if x >= sc(btnX) && x <= sc(btnX+btnD) && y >= sc(btnY) && y <= sc(btnY+btnD) {
+			submit()
+		}
+		return 0
 	case wmActivate:
 		if wp&0xFFFF == 0 { // WA_INACTIVE
 			if popReady {
@@ -451,9 +624,7 @@ func editProc(hwnd, m, wp, lp uintptr) uintptr {
 	switch m {
 	case wmKeyDown:
 		if wp == vkReturn && !shiftDown() {
-			pendingTxt = editText()
-			hidePopup()
-			pPostMessage.Call(mainHwnd, wmDoSend, 0, 0)
+			submit()
 			return 0
 		}
 		if wp == vkEscape {
