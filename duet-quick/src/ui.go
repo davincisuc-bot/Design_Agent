@@ -642,6 +642,13 @@ func editSubclassProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 	u := globalUI
 	switch msg {
 	case WM_KEYDOWN:
+		if wParam == 'A' {
+			ctrl, _, _ := pGetKeyState.Call(VK_CONTROL)
+			if ctrl&0x8000 != 0 { // Ctrl+A: 전체 선택
+				pSendMessageW.Call(hwnd, 0x00B1, 0, ^uintptr(0)) // EM_SETSEL(0, -1)
+				return 0
+			}
+		}
 		if wParam == VK_ESCAPE {
 			if u != nil {
 				u.hide()
@@ -659,6 +666,9 @@ func editSubclassProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 		}
 
 	case WM_CHAR:
+		if wParam == 0x01 { // Ctrl+A 가 만드는 문자: 삑 소리 없이 무시
+			return 0
+		}
 		if wParam == VK_RETURN {
 			shiftState, _, _ := pGetKeyState.Call(VK_SHIFT)
 			if (shiftState & 0x8000) == 0 {
