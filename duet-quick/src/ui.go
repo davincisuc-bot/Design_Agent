@@ -79,7 +79,7 @@ func getPalette(cfg Config) ThemePalette {
 		InputBgBGR:      0x00FFFFFF,
 		InputBorderARGB: 0xFFE8DFD5,
 		InputFocusARGB:  0xE8FF843D,
-		TextBGR:         0x001F1F1F,
+		TextBGR:         0x00333333, // 80% 검정
 		MutedBGR:        0x008A8A8A,
 		PlaceholderBGR:  0x00A0A0A0,
 		PillBgARGB:      0xFFEFE3D4, // warm beige pill like "Button"
@@ -470,6 +470,9 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	drawCompositedText(memDC, theme, u.fontTitle, "×", &closeRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	btnTextBGR := uint32(0x00FFFFFF)
+	if !u.pal.Dark {
+		btnTextBGR = u.pal.TextBGR // 흰 테마: 80% 검정
+	}
 	if !u.hasText {
 		btnTextBGR = u.pal.AccentMutedText
 	}
