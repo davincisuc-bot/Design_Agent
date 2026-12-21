@@ -91,6 +91,9 @@ td.imp.blank,.blank{color:var(--red)}
 .tre li{grid-template-columns:minmax(0,1fr) auto}
 .tre .txt{white-space:pre-wrap}
 .empty{color:var(--mute);padding:12px 0}
+.rec li{grid-template-columns:6.5em minmax(0,1fr);padding:8px 0}
+.rec .d{font-size:14px;color:var(--mute)}
+#orphans button{margin:0 6px 6px 0;min-height:36px;padding:0 12px;font-size:14px}
 body.company .private{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -203,6 +206,21 @@ body.company .private{display:none!important}
         </div>
       </aside>
     </div>
+    <div class="box">
+      <h2>업무 기록</h2>
+      <p class="note">노션에서 옮긴 기록과 이 앱에서 끝낸 일을 같이 보여 줘요.</p>
+      <div class="row">
+        <input id="recQ" placeholder="찾기 (예: 금형, 견적)">
+        <select id="recOrg" style="flex:0 1 150px"><option value="">전체 소속</option></select>
+        <select id="recProj" style="flex:0 1 220px"><option value="">전체 프로젝트</option></select>
+      </div>
+      <p class="note" id="recCount"></p>
+      <ul class="list rec" id="recList"></ul>
+      <div class="row"><button id="recMore" hidden>더 보기</button></div>
+      <h3 style="margin-top:20px">장부에 아직 없는 프로젝트</h3>
+      <p class="note">기록이 많은 순서예요. 누르면 장부에 새 프로젝트로 만들고 기록을 연결해요.</p>
+      <div id="orphans"></div>
+    </div>
   </section>
 
   <!-- 자산 -->
@@ -267,7 +285,8 @@ body.company .private{display:none!important}
 
 <script>
 {
-const S={profile:null,goals:[],tasks:[],projects:[],assets:[],holdings:[],treasure:[]};
+const S={profile:null,goals:[],tasks:[],projects:[],assets:[],holdings:[],treasure:[],archive:[]};
+let recLimit=100;
 const loaded=new Set();
 let db=null,sample=null,draft=[],editing=null,pending=false,undoFn=null,toastT=null,resurfId=null;
 const $=id=>document.getElementById(id);
@@ -318,7 +337,7 @@ function editingNow(){const a=document.activeElement;return a&&a.closest&&a.clos
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!editingNow()){pending=false;render()}},0));
 function render(){
   if(editingNow()){pending=true;return}
-  renderCompass();renderToday();renderCareer();renderAssets();renderTreasure();
+  renderCompass();renderToday();renderCareer();renderRecords();renderAssets();renderTreasure();
 }
 function renderCompass(){
   const p=S.profile||{};
@@ -368,10 +387,10 @@ function isBlank(m){return m.tag==='빈칸'||imp(m).blank}
 function blanks(){const out=[];S.projects.forEach(p=>(p.metrics||[]).forEach(m=>{if(isBlank(m))out.push({p,m,text:p.name+' · '+(m.label||'숫자')+' 채우기'})}));return out}
 function fmtVal(v,u){return v==null||v===''?'<span class="blank">□</span>':esc(v)+(u?' '+esc(u):'')}
 function projectCard(p){
-  const g=goalOf(p.goal);const ms=p.metrics||[];const nb=ms.filter(isBlank).length;
+  const g=goalOf(p.goal);const ms=p.metrics||[];const nb=ms.filter(isBlank).length;const nr=records().filter(r=>r.pid===p.id).length;
   const dl=[['지난 연관',p.related],['기획·목표',p.plan],['투입',p.inputs],['증빙',p.evidence],['개선 포인트',p.improve]].filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('');
   return '<article class="pcard" data-id="'+esc(p.id)+'"><header><div><h3>'+esc(p.name)+'</h3><div class="meta">'+esc([p.org,p.period,p.role].filter(Boolean).join(' · '))+'</div></div>'+
-   '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'')+(nb?'<span class="chip r">빈칸 '+nb+'</span>':'')+'<button class="ghost act-edit">편집</button></div></header>'+
+   '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'')+(nb?'<span class="chip r">빈칸 '+nb+'</span>':'')+(nr?'<button class="ghost act-rec">기록 '+nr+'건</button>':'')+'<button class="ghost act-edit">편집</button></div></header>'+
    (ms.length?'<table class="stack"><thead><tr><th>항목</th><th>이전</th><th>이후</th><th>개선</th><th>꼬리표</th></tr></thead><tbody>'+ms.map(m=>{const i=imp(m);return '<tr><td>'+esc(m.label)+(m.note?'<div class="note">'+esc(m.note)+'</div>':'')+'</td><td>'+(m.better?fmtVal(m.before,m.unit):'')+'</td><td>'+fmtVal(m.after,m.unit)+'</td><td class="imp'+(i.blank?' blank':'')+'">'+esc(i.t)+'</td><td><span class="'+(tagCls[m.tag]||'chip g')+'">'+esc(m.tag||'—')+'</span></td></tr>'}).join('')+'</tbody></table>':'')+
    (dl?'<dl>'+dl+'</dl>':'')+
    (p.resume?'<div class="resume"><span class="note">이력서 한 줄</span><br>'+esc(p.resume)+'</div>':'')+
@@ -454,12 +473,13 @@ $('addGoal').addEventListener('click',async()=>{const n=$('gName').value.trim();
 $('goalList').addEventListener('click',e=>{if(!e.target.classList.contains('act-gdel'))return;const g=goalOf(e.target.closest('li').dataset.id);if(g)del('goals',g,'목표를')});
 $('orgFilter').addEventListener('change',renderCareer);
 $('newProject').addEventListener('click',()=>openEditor(null));
-$('projectList').addEventListener('click',e=>{if(e.target.classList.contains('act-edit'))openEditor(projOf(e.target.closest('[data-id]').dataset.id))});
-const FIELDS=[['name','프로젝트 이름'],['org','소속 (예: 팜베이, 개인사업)'],['period','기간 (예: 2026-07)'],['role','내 역할'],['related','지난 연관 프로젝트'],['plan','기획·목표',1],['inputs','투입 (시간·비용·사람·도구)',1],['evidence','증빙 (파일·사진·메신저 위치)',1],['improve','개선 포인트',1],['resume','이력서 한 줄',1]];
+$('projectList').addEventListener('click',e=>{const id=e.target.closest('[data-id]')?.dataset.id;if(e.target.classList.contains('act-edit'))openEditor(projOf(id));
+  if(e.target.classList.contains('act-rec')){renderRecords();$('recProj').value='@'+id;$('recQ').value='';$('recOrg').value='';recLimit=100;renderRecords();$('recList').scrollIntoView({behavior:'smooth',block:'start'})}});
+const FIELDS=[['name','프로젝트 이름'],['org','소속 (예: 팜베이, 개인사업)'],['period','기간 (예: 2026-07)'],['role','내 역할'],['related','지난 연관 프로젝트'],['aliases','노션 프로젝트 이름 (쉼표로 여러 개, 기록 연결용)'],['plan','기획·목표',1],['inputs','투입 (시간·비용·사람·도구)',1],['evidence','증빙 (파일·사진·메신저 위치)',1],['improve','개선 포인트',1],['resume','이력서 한 줄',1]];
 function openEditor(p){
   editing=p?JSON.parse(JSON.stringify(p)):{metrics:[]};
   if(!editing.metrics)editing.metrics=[];
-  const v=k=>esc(editing[k]||'');
+  const v=k=>esc(Array.isArray(editing[k])?editing[k].join(', '):editing[k]||'');
   $('editorSlot').innerHTML='<div class="editor" id="editor"><h3>'+(p?'프로젝트 편집':'새 프로젝트')+'</h3>'+
    FIELDS.map(([k,l,ta])=>'<label for="e-'+k+'">'+l+'</label>'+(ta?'<textarea id="e-'+k+'" rows="2">'+v(k)+'</textarea>':'<input id="e-'+k+'" value="'+v(k)+'">')).join('')+
    '<label for="e-goal">연결할 커리어 목표</label>'+goalSelect(editing.goal,'').replace('<select','<select id="e-goal"')+
@@ -487,11 +507,45 @@ $('editorSlot').addEventListener('click',async e=>{
   if(id==='cancelP'){editing=null;$('editorSlot').innerHTML=''}
   if(id==='delP'){const p=projOf(editing.id);editing=null;$('editorSlot').innerHTML='';if(p)del('projects',p,'프로젝트를')}
   if(id==='saveP'){
-    FIELDS.forEach(([k])=>editing[k]=$('e-'+k).value.trim());editing.goal=$('e-goal').value;
+    FIELDS.forEach(([k])=>editing[k]=$('e-'+k).value.trim());editing.aliases=editing.aliases.split(/[,，]/).map(x=>x.trim()).filter(Boolean);editing.goal=$('e-goal').value;
     if(!editing.name)return $('e-name').focus();
     const {id:pid,...data}=editing;data.updated=now();e.target.disabled=true;
     await put('projects',pid||null,data);editing=null;$('editorSlot').innerHTML='';toast('프로젝트를 저장했어요.');
   }
+});
+
+/* ---------- 업무 기록 ---------- */
+function aliasMap(){const m=new Map();S.projects.forEach(p=>{[p.name,...(p.aliases||[])].forEach(a=>{if(a)m.set(a,p.id)})});return m}
+function records(){
+  const am=aliasMap(),out=[];
+  S.archive.forEach(doc=>(doc.items||[]).forEach(it=>{const [d,o,pn,c,t,k]=it;const names=String(pn||'').split(/\s*\/\s*/).filter(Boolean);
+    out.push({d,o,pn:pn||'',names,c,t,k:!!k,pid:names.map(n=>am.get(n)).find(Boolean)||''})}));
+  S.tasks.filter(t=>t.done).forEach(t=>{const p=projOf(t.project);out.push({d:t.date,o:p?.org||'',pn:p?.name||'',names:p?[p.name]:[],c:goalOf(t.goal)?.name||'',t:t.text+(t.note?' · '+t.note:''),k:false,pid:t.project||''})});
+  return out.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+}
+function renderRecords(){
+  const all=records();
+  const orgs=[...new Set(all.map(r=>r.o).filter(Boolean))].sort();
+  const ro=$('recOrg'),cv=ro.value;ro.innerHTML='<option value="">전체 소속</option>'+orgs.map(o=>'<option'+(o===cv?' selected':'')+'>'+esc(o)+'</option>').join('');
+  const cnt={};all.filter(r=>!r.pid).forEach(r=>r.names.forEach(n=>cnt[n]=(cnt[n]||0)+1));
+  const orph=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const rp=$('recProj'),pv=rp.value;
+  rp.innerHTML='<option value="">전체 프로젝트</option><optgroup label="장부 프로젝트">'+S.projects.map(p=>'<option value="@'+esc(p.id)+'"'+('@'+p.id===pv?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</optgroup><optgroup label="노션 프로젝트">'+orph.map(([n])=>'<option value="'+esc(n)+'"'+(n===pv?' selected':'')+'>'+esc(n)+'</option>').join('')+'</optgroup>';
+  const q=$('recQ').value.trim().toLowerCase(),o=ro.value,pj=rp.value;
+  const f=all.filter(r=>(!o||r.o===o)&&(!pj||(pj[0]==='@'?r.pid===pj.slice(1):r.names.includes(pj)))&&(!q||(r.t+' '+r.pn+' '+r.c).toLowerCase().includes(q)));
+  $('recCount').textContent=f.length+'건'+(all.length!==f.length?' (전체 '+all.length+'건)':'');
+  $('recList').innerHTML=f.slice(0,recLimit).map(r=>'<li><span class="d">'+esc(r.d)+'</span><div><div>'+esc(r.t)+'</div><div>'+(r.o?'<span class="chip g">'+esc(r.o)+'</span>':'')+(r.pn?'<span class="chip o">'+esc(r.pn)+'</span>':'')+(r.c?'<span class="chip go">'+esc(r.c)+'</span>':'')+(r.k?'<span class="chip r">확인 필요</span>':'')+'</div></div></li>').join('')||'<li class="empty" style="display:block">기록이 없어요.</li>';
+  $('recMore').hidden=f.length<=recLimit;
+  $('orphans').innerHTML=orph.length?orph.slice(0,40).map(([n,c])=>'<button data-n="'+esc(n)+'">'+esc(n)+' '+c+'</button>').join(''):'<p class="empty">모든 기록이 장부 프로젝트에 연결됐어요.</p>';
+}
+['recQ','recOrg','recProj'].forEach(id=>$(id).addEventListener(id==='recQ'?'input':'change',()=>{recLimit=100;renderRecords()}));
+$('recMore').addEventListener('click',()=>{recLimit+=200;renderRecords()});
+$('orphans').addEventListener('click',async e=>{const n=e.target.dataset.n;if(!n)return;
+  const rs=records().filter(r=>r.names.includes(n));const orgs=[...new Set(rs.map(r=>r.o))];const ds=rs.map(r=>r.d).sort();
+  const period=ds.length?(ds[0].slice(0,7)===ds[ds.length-1].slice(0,7)?ds[0].slice(0,7):ds[0].slice(0,7)+' ~ '+ds[ds.length-1].slice(0,7)):'';
+  const id='p-'+Date.now().toString(36);
+  await put('projects',id,{name:n,aliases:[n],org:orgs.join(', '),period,role:'',related:'',plan:'',inputs:'',evidence:'',improve:'',goal:'',resume:'',metrics:[{label:'',before:null,after:null,unit:'',better:'',tag:'빈칸',note:''}],updated:now()});
+  toast('장부에 "'+n+'"을 만들었어요. 편집에서 내용을 채워 주세요.');
 });
 
 /* ---------- 자산 ---------- */
@@ -548,8 +602,8 @@ render();
   const timer=setTimeout(()=>banner('데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요.'),10000);
   db=await C.use('db').catch(()=>null);
   if(!db){clearTimeout(timer);banner('로그인한 상태에서만 저장돼요.');return}
-  const settle=()=>{if(loaded.size>=7){clearTimeout(timer);banner('')}};
-  ['goals','tasks','projects','assets','holdings','treasure'].forEach(c=>{
+  const settle=()=>{if(loaded.size>=8){clearTimeout(timer);banner('')}};
+  ['goals','tasks','projects','assets','holdings','treasure','archive'].forEach(c=>{
     db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){loaded.add(c);settle()}render()},e=>{clearTimeout(timer);banner('데이터 연결이 끊겼어요. 페이지를 다시 열어 주세요.');console.error(e)});
   });
   db.doc('profile/main').onSnapshot(s=>{S.profile=s.exists?s.data():null;if(!s.metadata.fromCache){loaded.add('profile');settle()}render()},e=>console.error(e));
