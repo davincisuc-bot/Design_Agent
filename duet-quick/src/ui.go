@@ -466,21 +466,15 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	titleRc := RECT{int32(u.scale(48)), int32(u.scale(11)), int32(u.scale(48)) + titleW + 2, int32(u.scale(37))}
 	drawCompositedText(memDC, theme, u.fontTitle, "Duet", &titleRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.TextBGR)
 
-	badgeRc := RECT{titleRc.Right + int32(u.scale(6)), int32(u.scale(12)), int32(u.width - u.scale(44)), int32(u.scale(37))}
-	drawCompositedText(memDC, theme, u.fontBadge, "(Ctrl + Alt + "+u.cfg.HotkeyLabel+")", &badgeRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
-
 	closeRc := u.closeRect
 	drawCompositedText(memDC, theme, u.fontTitle, "×", &closeRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
-
-	hintRc := RECT{int32(u.scale(58)), int32(u.height - u.scale(42)), int32(u.width - u.scale(116)), int32(u.height - u.scale(16))}
-	drawCompositedText(memDC, theme, u.fontHint, "Enter 전송 · Shift+Enter 줄바꿈 · Esc 닫기", &hintRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
 
 	btnTextBGR := uint32(0x00FFFFFF)
 	if !u.hasText {
 		btnTextBGR = u.pal.AccentMutedText
 	}
 	btnRc := u.btnRect
-	drawCompositedText(memDC, theme, u.fontBtn, "↑ 보내기", &btnRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, btnTextBGR)
+	drawCompositedText(memDC, theme, u.fontBtn, "보내기", &btnRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, btnTextBGR)
 
 	pBitBlt.Call(hdcDest, 0, 0, uintptr(w), uintptr(h), memDC, 0, 0, SRCCOPY)
 }
