@@ -46,7 +46,7 @@ section.view{display:none}section.view.on{display:block}
 .banner{background:var(--redbg);color:var(--red);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:15px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.plan-mode.on,.cat-f.on{background:var(--tealbg);color:var(--teal)}
+.plan-mode.on,.cat-f.on,.w-f.on{background:var(--tealbg);color:var(--teal)}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wk .d{border:1px solid var(--line,#ddd);border-radius:6px;padding:4px;min-height:84px;cursor:pointer;font-size:13px;overflow:hidden}
 .wk .d.sel{outline:2px solid var(--teal)}.wk .d.td{background:var(--tealbg)}.wk .d.dim{opacity:.45}
@@ -119,6 +119,7 @@ body.company .private{display:none!important}
     <nav class="tabs" id="tabs">
       <a href="#today">오늘</a>
       <a href="#career">커리어</a>
+      <a href="#projects" class="private">프로젝트</a>
       <a href="#assets" class="private">자산</a>
       <a href="#treasure" class="private">보물상자</a>
     </nav>
@@ -188,6 +189,24 @@ body.company .private{display:none!important}
   </section>
 
   <!-- 커리어 -->
+  <section class="view private" id="v-projects">
+    <div class="box">
+      <h2>프로젝트 보기</h2>
+      <p class="note">진행 중인지, 끝났는지, 지금 어떤 상황인지 여기서 고쳐요. 바꾸면 오늘 탭의 프로젝트 선택에도 바로 반영돼요. 끝낸 프로젝트는 선택 목록에서 빠지지만 기록은 남아요.</p>
+      <div class="row" id="wFilter" style="margin:10px 0"></div>
+      <div id="wList" data-dyn></div>
+    </div>
+    <div class="box">
+      <h3>프로젝트 추가</h3>
+      <div class="row">
+        <input id="wName" placeholder="프로젝트 이름" style="flex:1;min-width:160px">
+        <select id="wCat" aria-label="카테고리"></select>
+        <input id="wCatNew" placeholder="새 카테고리 (선택)" style="min-width:140px">
+        <button class="pri" id="wAdd">추가</button>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="v-career">
     <div class="box">
       <h2>1줄 요약 (가는 방향)</h2>
@@ -308,7 +327,7 @@ body.company .private{display:none!important}
 
 <script>
 {
-const S={profile:null,goals:[],tasks:[],projects:[],assets:[],holdings:[],treasure:[],archive:[]};
+const S={profile:null,goals:[],tasks:[],works:[],projects:[],assets:[],holdings:[],treasure:[],archive:[]};
 let recLimit=100;
 const loaded=new Set();
 let db=null,sample=null,draft=[],editing=null,pending=false,undoFn=null,toastT=null,resurfId=null;
@@ -322,7 +341,7 @@ const won=n=>(Math.round(Number(n)||0)).toLocaleString('ko-KR')+'원';
 const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(/[^\d.-]/g,''));return isFinite(n)?n:null};
 const TAGS=['실측','기억','계산','목표','빈칸'];
 const tagCls={'실측':'chip','기억':'chip o','계산':'chip g','목표':'chip go','빈칸':'chip r'};
-const WORK=[
+const WORK0=[
  ['본업 · 팜베이',['요리엔 리옹','리빙디자인페어 2027','크몽']],
  ['제품·브랜드 사업',['플라스틱 베이커리 리뉴얼','햄버거 병뚜껑 키링','부처님 말씀 무드등','D 테이블','사출기 이전','집 단기 렌탈']],
  ['부업 · 의뢰',['동네형 부업','촬영 알바','촬영 포트폴리오','촬영용 계정·프로필']],
@@ -330,7 +349,19 @@ const WORK=[
  ['AI 에이전트·도구',['오늘에서 커리어로','마케팅 에이전트','콘텐츠 기획자 에이전트','디자인 DB → 감식안 → 시안 수정','얼굴 없는 인스타']],
  ['개인 도구·정리',['자산 관리 프로그램','포장지 일본어 공부','자격증 3개','풍납동의 현인','플라스틱 베이커리 장부','토스 키링 성과 정리']]
 ];
-const catOfWork=w=>{const c=WORK.find(c=>c[1].includes(w));return c?c[0]:''};
+const WORK=WORK0.map(c=>[c[0],c[1].slice()]);
+const STATUS=['진행','기획','보류','끝'];
+const DEF_NOTE={'리빙디자인페어 2027':'2월 부스 준비 · 2월은 페어에 집중','플라스틱 베이커리 리뉴얼':'햄버거 라인부터','햄버거 병뚜껑 키링':'테스트 출력 완료 · 런칭 플랜 작성 중','부처님 말씀 무드등':'4월 초 예약판매 목표','D 테이블':'상표 → 홈페이지 → 영업','사출기 이전':'지인 작업실로 옮기는 중','집 단기 렌탈':'3월 이후 시작 · 민박업 등록 필요','촬영 알바':'당근 · 주말에 시작','헤어스타일 프로그램':'1월 런칭 목표 · 목업 새로 만드는 중','TCI 해석 서비스':'1월 판권사 문의 예정','마케팅 에이전트':'학습 데이터 정의 필요','콘텐츠 기획자 에이전트':'스터디 콘텐츠로 학습 예정','얼굴 없는 인스타':'준비 중'};
+const DEF_STATUS={'D 테이블':'기획','집 단기 렌탈':'기획','TCI 해석 서비스':'기획','기사 비교 프로그램':'기획','마케팅 에이전트':'기획','콘텐츠 기획자 에이전트':'기획','얼굴 없는 인스타':'기획','촬영 알바':'기획','촬영 포트폴리오':'기획','촬영용 계정·프로필':'기획','풍납동의 현인':'기획'};
+function seedWorks(){if(seedWorks.done||!db)return;seedWorks.done=true;let i=0;
+  WORK0.forEach(c=>c[1].forEach(n=>{i++;put('works','w'+String(i).padStart(2,'0'),{name:n,cat:c[0],status:DEF_STATUS[n]||'진행',note:DEF_NOTE[n]||'',next:'',order:i})}))}
+function syncWork(){
+  if(!S.works.length)return;
+  const ws=S.works.filter(w=>w.status!=='끝').sort((a,b)=>(a.order??999)-(b.order??999));
+  const cats=[...new Set(S.works.slice().sort((a,b)=>(a.order??999)-(b.order??999)).map(w=>w.cat))];
+  WORK.length=0;cats.forEach(c=>{const n=ws.filter(w=>w.cat===c).map(w=>w.name);if(n.length)WORK.push([c,n])});
+}
+const catOfWork=w=>{const c=WORK.find(c=>c[1].includes(w));if(c)return c[0];const x=S.works.find(x=>x.name===w);return x?x.cat:''};
 function workSelect(sel,cls){return '<select class="'+(cls||'')+'" aria-label="진행 중인 프로젝트"><option value="">프로젝트 없음</option>'+WORK.map(c=>'<optgroup label="'+esc(c[0])+'">'+c[1].map(w=>'<option value="'+esc(w)+'"'+(w===sel?' selected':'')+'>'+esc(w)+'</option>').join('')+'</optgroup>').join('')+'</select>'}
 let catFilter='',planMode='week',planBase=new Date(),planSel=null;
 const goalOf=id=>S.goals.find(g=>g.id===id);
@@ -338,11 +369,11 @@ const projOf=id=>S.projects.find(p=>p.id===id);
 const sortedGoals=()=>[...S.goals].sort((a,b)=>(a.order??99)-(b.order??99));
 
 /* ---------- 라우팅 · 회사 모드 ---------- */
-const VIEWS=['today','career','assets','treasure'];
+const VIEWS=['today','projects','career','assets','treasure'];
 function route(){
   let v=location.hash.slice(1);
   if(!VIEWS.includes(v))v='today';
-  if(document.body.classList.contains('company')&&(v==='assets'||v==='treasure'))v='today';
+  if(document.body.classList.contains('company')&&(v==='assets'||v==='treasure'||v==='projects'))v='today';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
@@ -371,7 +402,7 @@ function editingNow(){const a=document.activeElement;return a&&a.closest&&a.clos
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!editingNow()){pending=false;render()}},0));
 function render(){
   if(editingNow()){pending=true;return}
-  renderCompass();renderToday();renderPlan();renderCareer();renderRecords();renderAssets();renderTreasure();
+  syncWork();renderCompass();renderToday();renderPlan();renderProjects();renderCareer();renderRecords();renderAssets();renderTreasure();
 }
 function renderCompass(){
   const p=S.profile||{};
@@ -489,6 +520,35 @@ async function addPlan(){const i=$('planText'),t=i.value.trim();if(!t)return i.f
   await put('tasks',null,{date:planSel,text:t.slice(0,120),goal:'',project:'',work:w,cat:catOfWork(w),gives:'',done:false,note:'',created:now()});i.value='';toast('넣었어요.');setTimeout(()=>{renderPlan();const n=$('planText');if(n)n.focus()},400)}
 $('planBox').addEventListener('keydown',e=>{if(e.target.id==='planText'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();addPlan()}});
 taskEvents($('planDay'));
+let wFilter='';
+function renderProjects(){
+  if(!$('wList'))return;
+  const ws=S.works.slice().sort((a,b)=>(a.order??999)-(b.order??999));
+  const cnt=k=>ws.filter(w=>(w.status||'진행')===k).length;
+  $('wFilter').innerHTML=['전체'].concat(STATUS).map(k=>'<button class="ghost w-f'+((k==='전체'&&!wFilter)||k===wFilter?' on':'')+'" data-k="'+(k==='전체'?'':k)+'">'+k+' '+(k==='전체'?ws.length:cnt(k))+'</button>').join('');
+  const cats=[...new Set(ws.map(w=>w.cat))];
+  if(document.activeElement!==$('wCat'))$('wCat').innerHTML=cats.map(c=>'<option>'+esc(c)+'</option>').join('');
+  if(!ws.length){$('wList').innerHTML='<p class="empty">불러오는 중이거나 아직 없어요.</p>';return}
+  const open=w=>S.tasks.filter(t=>t.work===w.name&&!t.done).length;
+  $('wList').innerHTML=cats.map(c=>{
+    const items=ws.filter(w=>w.cat===c&&(!wFilter||(w.status||'진행')===wFilter));if(!items.length)return '';
+    return '<h3 style="margin:16px 0 6px">'+esc(c)+'</h3><ul class="list">'+items.map(w=>
+     '<li data-w="'+esc(w.id)+'" style="grid-template-columns:minmax(0,1fr)"><div class="row"><b style="flex:1;min-width:140px'+(w.status==='끝'?';text-decoration:line-through;opacity:.6':'')+'">'+esc(w.name)+'</b>'+
+     '<select class="w-status" aria-label="상태">'+STATUS.map(k=>'<option'+(k===(w.status||'진행')?' selected':'')+'>'+k+'</option>').join('')+'</select>'+
+     (open(w)?'<span class="chip">남은 할 일 '+open(w)+'</span>':'')+'<button class="ghost w-del" aria-label="지우기">×</button></div>'+
+     '<div class="row" style="margin-top:6px"><input class="w-note" value="'+esc(w.note||'')+'" placeholder="지금 어떤 상황인지" style="flex:2;min-width:160px"><input class="w-next" value="'+esc(w.next||'')+'" placeholder="다음 한 걸음" style="flex:1;min-width:120px"></div></li>').join('')+'</ul>'}).join('')||'<p class="empty">이 상태의 프로젝트는 없어요.</p>';
+}
+$('v-projects').addEventListener('change',e=>{const li=e.target.closest('li[data-w]');if(!li)return;const id=li.dataset.w;
+  if(e.target.classList.contains('w-status'))patch('works',id,{status:e.target.value});
+  if(e.target.classList.contains('w-note'))patch('works',id,{note:e.target.value.trim()});
+  if(e.target.classList.contains('w-next'))patch('works',id,{next:e.target.value.trim()})});
+$('v-projects').addEventListener('click',async e=>{
+  const f=e.target.closest('.w-f');if(f){wFilter=f.dataset.k;renderProjects();return}
+  if(e.target.classList.contains('w-del')){const li=e.target.closest('li[data-w]'),w=S.works.find(x=>x.id===li.dataset.w);if(w)del('works',w,'프로젝트를')}
+  if(e.target.id==='wAdd'){const n=$('wName').value.trim();if(!n)return $('wName').focus();const c=$('wCatNew').value.trim()||$('wCat').value||'기타';
+    if(S.works.some(w=>w.name===n)){toast('같은 이름이 이미 있어요.');return}
+    await put('works',null,{name:n,cat:c,status:'진행',note:'',next:'',order:Math.max(0,...S.works.map(w=>w.order||0))+1});$('wName').value='';$('wCatNew').value='';toast('추가했어요.')}
+});
 function plainSplit(text){return text.split(/\n|(?:,|，|그리고|그 다음에|다음엔|하고 나서)\s*/).map(s=>s.trim().replace(/[.。]$/,'')).filter(s=>s.length>1)}
 function renderDraft(){
   if(!draft.length){$('draft').innerHTML='';return}
@@ -682,9 +742,9 @@ render();
   const timer=setTimeout(()=>banner('데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요.'),10000);
   db=await C.use('db').catch(()=>null);
   if(!db){clearTimeout(timer);banner('로그인한 상태에서만 저장돼요.');return}
-  const settle=()=>{if(loaded.size>=8){clearTimeout(timer);banner('')}};
-  ['goals','tasks','projects','assets','holdings','treasure','archive'].forEach(c=>{
-    db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){loaded.add(c);settle()}render()},e=>{clearTimeout(timer);banner('데이터 연결이 끊겼어요. 페이지를 다시 열어 주세요.');console.error(e)});
+  const settle=()=>{if(loaded.size>=9){clearTimeout(timer);banner('')}};
+  ['goals','tasks','works','projects','assets','holdings','treasure','archive'].forEach(c=>{
+    db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(c==='works'&&!s.metadata.fromCache&&!s.docs.length)seedWorks();if(!s.metadata.fromCache){loaded.add(c);settle()}render()},e=>{clearTimeout(timer);banner('데이터 연결이 끊겼어요. 페이지를 다시 열어 주세요.');console.error(e)});
   });
   db.doc('profile/main').onSnapshot(s=>{S.profile=s.exists?s.data():null;if(!s.metadata.fromCache){loaded.add('profile');settle()}render()},e=>console.error(e));
   sample=await C.use('sample').catch(()=>null);
