@@ -21,6 +21,10 @@ type Config struct {
 	Theme       string // "auto", "dark", "light"
 	Opacity     int    // 흰 테마 창 불투명도(%)
 	AppShortcut string // Duet 앱 바로가기(.lnk) 경로 (비우면 자동으로 찾음)
+	CareerSync  bool   // 보낼 때 커리어 프로그램에도 넘기기
+	CareerTitle string // 커리어 프로그램 창(탭) 제목에 들어 있는 글자
+	CareerURL   string // 커리어 프로그램 주소
+	CareerClick bool   // 붙여넣기 전 페이지 오른쪽 여백 클릭
 }
 
 func defaultConfig() Config {
@@ -36,6 +40,10 @@ func defaultConfig() Config {
 		LoadWaitMs:  3500,
 		Theme:       "light",
 		Opacity:     90,
+		CareerSync:  true,
+		CareerClick: true,
+		CareerTitle: "오늘에서 커리어로",
+		CareerURL:   "https://claude.ai/artifact/MeF24dif23gqiZyZtwdZQq",
 	}
 }
 
@@ -95,6 +103,14 @@ func loadConfig() Config {
 			if ival, err := strconv.Atoi(v); err == nil && ival >= 0 {
 				cfg.ClickYUp = ival
 			}
+		case "career_sync":
+			cfg.CareerSync = v == "1" || strings.EqualFold(v, "true")
+		case "career_click":
+			cfg.CareerClick = v == "1" || strings.EqualFold(v, "true")
+		case "career_title":
+			cfg.CareerTitle = v
+		case "career_url":
+			cfg.CareerURL = v
 		case "app_shortcut":
 			cfg.AppShortcut = strings.Trim(v, `"`)
 		case "browser":

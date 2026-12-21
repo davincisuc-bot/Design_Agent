@@ -254,6 +254,7 @@ func sendToDuet(cfg Config, text string, prevHwnd, popupHwnd, mainHwnd uintptr) 
 	if strings.TrimSpace(text) == "" {
 		return
 	}
+	addToInbox(text)
 	duet := findDuet(cfg.TitleMatch, popupHwnd, mainHwnd)
 	if duet == 0 {
 		duet = launchDuet(cfg, popupHwnd, mainHwnd)
@@ -294,6 +295,12 @@ func sendToDuet(cfg Config, text string, prevHwnd, popupHwnd, mainHwnd uintptr) 
 
 	if hadClip {
 		setClipText(oldClip)
+	}
+
+	// 커리어 프로그램이 Chrome에 열려 있으면 바로 넘김 (분류는 페이지가 함)
+	if cfg.CareerSync {
+		time.Sleep(250 * time.Millisecond)
+		syncCareer(cfg, popupHwnd, mainHwnd, false)
 	}
 
 	if prevHwnd != 0 && prevHwnd != popupHwnd && prevHwnd != mainHwnd {

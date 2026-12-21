@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math"
 	"strings"
 	"syscall"
@@ -771,6 +772,7 @@ var (
 const (
 	menuAccountID = 2001
 	menuIniID     = 2002
+	menuCareerID  = 2003
 )
 
 // 설정(톱니) 메뉴
@@ -781,6 +783,7 @@ func (u *PopupUI) showSettingsMenu() {
 	}
 	defer pDestroyMenu.Call(menu)
 	pAppendMenuW.Call(menu, MF_STRING, menuAccountID, uintptr(unsafe.Pointer(utf16Ptr("연결된 Claude 계정 확인 (Chrome에서 열기)"))))
+	pAppendMenuW.Call(menu, MF_STRING, menuCareerID, uintptr(unsafe.Pointer(utf16Ptr(fmt.Sprintf("커리어 프로그램에 넘기기 (최근 %d건)", len(pruneInbox(loadInbox())))))))
 	pAppendMenuW.Call(menu, MF_SEPARATOR, 0, 0)
 	pAppendMenuW.Call(menu, MF_STRING, menuIniID, uintptr(unsafe.Pointer(utf16Ptr("설정 파일 열기 (duet-quick.ini)"))))
 
@@ -793,6 +796,14 @@ func (u *PopupUI) showSettingsMenu() {
 	case menuAccountID:
 		u.hide()
 		openInChrome(u.cfg, "https://claude.ai/settings")
+	case menuCareerID:
+		u.hide()
+		func() {
+			if !syncCareer(u.cfg, u.hwnd, 0, true) {
+				pMessageBoxW.Call(0, uintptr(unsafe.Pointer(utf16Ptr("커리어 프로그램 창을 찾지 못했거나 넘길 글이 없어요.\n\nChrome에서 \"오늘에서 커리어로\" 탭을 앞에 띄워 두고 다시 해 주세요."))),
+					uintptr(unsafe.Pointer(utf16Ptr("Duet Quick"))), 0x40|0x40000)
+			}
+		}()
 	case menuIniID:
 		u.hide()
 		openIniFile()

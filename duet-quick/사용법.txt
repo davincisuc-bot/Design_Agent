@@ -5,6 +5,7 @@ Duet Quick 사용법
 4) Ctrl+Alt+D -> 입력창 -> Enter 전송 / Shift+Enter 줄바꿈 / Esc 취소
 5) 자동 시작: Win+R -> shell:startup -> duet-quick.exe 바로가기를 넣기
 작업 표시줄 고정(Duet 아이콘 유지): Chrome에서 claude.ai/duet -> 메뉴(⋮) -> 전송, 저장, 공유 -> 바로가기 만들기 -> 이름 "Claude Duet", [창으로 열기] 체크 -> 만들기 -> 생긴 아이콘으로 실행한 창을 작업 표시줄에 고정 (자세한 내용은 README.md)
+커리어 연동: Chrome에 "오늘에서 커리어로" 탭을 띄워 두면 보낸 글이 그 페이지의 프로젝트 분류대로 할 일에 자동으로 들어감 (안 들어갔으면 톱니 -> 커리어 프로그램에 넘기기)
 종료: 트레이 아이콘 우클릭 -> 종료
 설정: duet-quick.ini (자세한 설명은 README.md)
 "SmartScreen" 경고가 뜨면 [추가 정보] -> [실행]
