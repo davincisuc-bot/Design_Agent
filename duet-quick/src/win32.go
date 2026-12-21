@@ -91,6 +91,10 @@ var (
 	pCloseHandle                   = kernel32.NewProc("CloseHandle")
 	pDrawTextW                     = user32.NewProc("DrawTextW")
 	pSetWindowRgn                  = user32.NewProc("SetWindowRgn")
+	pClientToScreen                = user32.NewProc("ClientToScreen")
+	pOpenProcess                   = kernel32.NewProc("OpenProcess")
+	pMessageBoxW                   = user32.NewProc("MessageBoxW")
+	pQueryFullProcessImageNameW    = kernel32.NewProc("QueryFullProcessImageNameW")
 	pSetLayeredWindowAttributes    = user32.NewProc("SetLayeredWindowAttributes")
 	pSetTextCharacterExtra         = gdi32.NewProc("SetTextCharacterExtra")
 	pCreateRoundRectRgn            = gdi32.NewProc("CreateRoundRectRgn")
@@ -699,4 +703,39 @@ func drawCompositedText(hdc, hTheme, hFont uintptr, text string, rect *RECT, fla
 	pSetBkMode.Call(hdc, TRANSPARENT)
 	pSetTextColor.Call(hdc, uintptr(colorBGR))
 	pDrawTextW.Call(hdc, uintptr(unsafe.Pointer(&u[0])), uintptr(len(u)-1), uintptr(unsafe.Pointer(rect)), uintptr(flags))
+}
+
+// drawGear: 톱니바퀴 아이콘 (톱니 8개 + 가운데 구멍)
+func drawGear(g uintptr, argb, holeARGB uint32, cx, cy, outerR, innerR, holeR float64) {
+	var brush uintptr
+	pGdipCreateSolidFill.Call(uintptr(argb), uintptr(unsafe.Pointer(&brush)))
+	if brush == 0 {
+		return
+	}
+	defer pGdipDeleteBrush.Call(brush)
+	const teeth = 8
+	const steps = 4 // 톱니 하나당 점 4개: 안-밖-밖-안
+	pts := make([]POINT, 0, teeth*steps)
+	for i := 0; i < teeth; i++ {
+		base := float64(i) * 2 * math.Pi / teeth
+		half := math.Pi / teeth
+		for j, a := range []float64{base - half*0.55, base - half*0.30, base + half*0.30, base + half*0.55} {
+			r := innerR
+			if j == 1 || j == 2 {
+				r = outerR
+			}
+			pts = append(pts, POINT{int32(math.Round(cx + r*math.Cos(a))), int32(math.Round(cy + r*math.Sin(a)))})
+		}
+		// 다음 톱니까지 안쪽 원을 따라 잇기
+		a := base + half
+		pts = append(pts, POINT{int32(math.Round(cx + innerR*math.Cos(a))), int32(math.Round(cy + innerR*math.Sin(a)))})
+	}
+	pGdipFillPolygonI.Call(g, brush, uintptr(unsafe.Pointer(&pts[0])), uintptr(len(pts)), FillModeWinding)
+	var hole uintptr
+	pGdipCreateSolidFill.Call(uintptr(holeARGB), uintptr(unsafe.Pointer(&hole)))
+	if hole != 0 {
+		d := int(math.Round(holeR * 2))
+		pGdipFillEllipseI.Call(g, hole, uintptr(int(math.Round(cx-holeR))), uintptr(int(math.Round(cy-holeR))), uintptr(d), uintptr(d))
+		pGdipDeleteBrush.Call(hole)
+	}
 }

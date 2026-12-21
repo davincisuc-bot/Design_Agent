@@ -36,6 +36,10 @@ func findDuet(titleMatch string, exclude1, exclude2 uintptr) uintptr {
 		if syscall.UTF16ToString(cls) != "Chrome_WidgetWin_1" {
 			return 1
 		}
+		// Claude 데스크톱 앱(Claude Code 등)도 같은 창 종류라서, 실제 프로그램이 Chrome/Edge인지 확인
+		if !isBrowserProcess(hwnd) {
+			return 1
+		}
 		title := getWindowText(hwnd)
 		if title == "" {
 			return 1
@@ -246,6 +250,10 @@ func sendToDuet(cfg Config, text string, prevHwnd, popupHwnd, mainHwnd uintptr) 
 		duet = launchDuet(cfg, popupHwnd, mainHwnd)
 	}
 	if duet == 0 {
+		setClipText(text)
+		pMessageBoxW.Call(0,
+			uintptr(unsafe.Pointer(utf16Ptr("Chrome에서 Duet 창(claude.ai/duet)을 찾지 못했어요.\n\n보내려던 글은 클립보드에 복사해 두었으니 Duet 창에 붙여넣기(Ctrl+V) 해 주세요.\n\nDuet 창 제목에 \""+cfg.TitleMatch+"\"이 없다면 duet-quick.ini의 title_match 값을 창 제목에 맞게 바꿔 주세요."))),
+			uintptr(unsafe.Pointer(utf16Ptr("Duet Quick"))), 0x40|0x40000) // MB_ICONINFORMATION | MB_TOPMOST
 		return
 	}
 
@@ -283,4 +291,51 @@ func sendToDuet(cfg Config, text string, prevHwnd, popupHwnd, mainHwnd uintptr) 
 			forceForeground(prevHwnd)
 		}
 	}
+}
+
+// openInChrome: Chrome의 일반 탭으로 주소를 연다 (없으면 기본 브라우저)
+func openInChrome(cfg Config, url string) {
+	pref := cfg.Browser
+	if pref == "auto" {
+		pref = "chrome"
+	}
+	bin := browserPath(pref)
+	if bin == "" {
+		bin = browserPath("auto")
+	}
+	if bin != "" {
+		if exec.Command(bin, url).Start() == nil {
+			return
+		}
+	}
+	c := exec.Command("cmd", "/c", "start", "", url)
+	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	c.Run()
+}
+
+// openIniFile: 설정 파일을 메모장으로 연다
+func openIniFile() {
+	exec.Command("notepad.exe", filepath.Join(exeDir(), "duet-quick.ini")).Start()
+}
+
+// isBrowserProcess: 창을 만든 프로그램이 chrome.exe 또는 msedge.exe 인지
+func isBrowserProcess(hwnd uintptr) bool {
+	var pid uint32
+	pGetWindowThreadProcessId.Call(hwnd, uintptr(unsafe.Pointer(&pid)))
+	if pid == 0 {
+		return false
+	}
+	h, _, _ := pOpenProcess.Call(0x1000, 0, uintptr(pid)) // PROCESS_QUERY_LIMITED_INFORMATION
+	if h == 0 {
+		return false
+	}
+	defer pCloseHandle.Call(h)
+	buf := make([]uint16, 1024)
+	n := uint32(len(buf))
+	r, _, _ := pQueryFullProcessImageNameW.Call(h, 0, uintptr(unsafe.Pointer(&buf[0])), uintptr(unsafe.Pointer(&n)))
+	if r == 0 {
+		return false
+	}
+	name := strings.ToLower(filepath.Base(syscall.UTF16ToString(buf[:n])))
+	return name == "chrome.exe" || name == "msedge.exe"
 }

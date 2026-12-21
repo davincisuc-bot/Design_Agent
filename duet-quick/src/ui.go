@@ -128,6 +128,11 @@ type PopupUI struct {
 	hoverSend   bool
 	pressSend   bool
 	hoverClose  bool
+	hoverGear   bool
+	pressGear   bool
+	pressBadge  bool
+	gearRect    RECT
+	badgeRect   RECT
 	pressClose  bool
 	tracking    bool
 	hasText     bool
@@ -198,6 +203,13 @@ func (u *PopupUI) layout() {
 	defer u.applyRoundRegion()
 
 	u.headerRect = RECT{0, 0, int32(u.width), int32(u.scale(48))}
+	u.badgeRect = RECT{int32(u.scale(12)), int32(u.scale(8)), int32(u.scale(44)), int32(u.scale(40))}
+	u.gearRect = RECT{
+		Left:   int32(u.width - u.scale(66)),
+		Top:    int32(u.scale(12)),
+		Right:  int32(u.width - u.scale(42)),
+		Bottom: int32(u.scale(36)),
+	}
 	u.closeRect = RECT{
 		Left:   int32(u.width - u.scale(38)),
 		Top:    int32(u.scale(12)),
@@ -295,6 +307,7 @@ func (u *PopupUI) show() {
 
 	u.hoverSend, u.pressSend = false, false
 	u.hoverClose, u.pressClose = false, false
+	u.hoverGear, u.pressGear, u.pressBadge = false, false, false
 	u.hasText = strings.TrimSpace(getWindowText(u.editHwnd)) != ""
 
 	startY := u.targetY + u.scale(14)
@@ -410,6 +423,26 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 		pillH := u.scale(20)
 		_, _, _, _ = pillX, pillY, pillW, pillH // 배지 배경 없음: 글자만
 
+		// 설정(톱니) 아이콘
+		if u.hoverGear || u.pressGear {
+			gx, gy := int(u.gearRect.Left), int(u.gearRect.Top)
+			gw, gh := int(u.gearRect.Right-u.gearRect.Left), int(u.gearRect.Bottom-u.gearRect.Top)
+			gdipFillRoundRectSolid(g, u.pal.CloseHoverARGB, gx, gy, gw, gh, gw/2)
+		}
+		{
+			cx := float64(u.gearRect.Left+u.gearRect.Right) / 2
+			cy := float64(u.gearRect.Top+u.gearRect.Bottom) / 2
+			gearColor := uint32(0xFF8A8A8A)
+			bgColor := uint32(0xFFFFFFFF)
+			if u.hoverGear || u.pressGear {
+				bgColor = 0xFFE7E7E7
+			}
+			if u.pal.Dark {
+				bgColor = 0xFF1A1715
+			}
+			drawGear(g, gearColor, bgColor, cx, cy, float64(u.scale(8)), float64(u.scale(6)), float64(u.scale(3)))
+		}
+
 		// Close button hover circle
 		if u.hoverClose || u.pressClose {
 			cx := int(u.closeRect.Left)
@@ -462,9 +495,11 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	if !u.pal.Dark {
 		theme = 0
 	}
+	pSetTextCharacterExtra.Call(memDC, 0) // 제목은 기본 자간(조금 넓게)
 	titleW := textWidth(memDC, u.fontTitle, "Duet")
 	titleRc := RECT{int32(u.scale(48)), int32(u.scale(11)), int32(u.scale(48)) + titleW + 2, int32(u.scale(37))}
 	drawCompositedText(memDC, theme, u.fontTitle, "Duet", &titleRc, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.TextBGR)
+	pSetTextCharacterExtra.Call(memDC, uintptr(u.letterSpacing()))
 
 	closeRc := u.closeRect
 	drawCompositedText(memDC, theme, u.fontTitle, "×", &closeRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, u.pal.MutedBGR)
@@ -554,12 +589,15 @@ func popupWndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 		}
 		hs := ptInRect(u.btnRect, x, y)
 		hc := ptInRect(u.closeRect, x, y)
-		if hs != u.hoverSend || hc != u.hoverClose {
+		hg := ptInRect(u.gearRect, x, y)
+		hb := ptInRect(u.badgeRect, x, y)
+		if hs != u.hoverSend || hc != u.hoverClose || hg != u.hoverGear {
 			u.hoverSend = hs
 			u.hoverClose = hc
+			u.hoverGear = hg
 			pInvalidateRect.Call(hwnd, 0, 0)
 		}
-		if hs || hc {
+		if hs || hc || hg || hb {
 			cur, _, _ := pLoadCursorW.Call(0, IDC_HAND)
 			pSetCursor.Call(cur)
 		} else {
@@ -570,9 +608,10 @@ func popupWndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 
 	case WM_MOUSELEAVE:
 		u.tracking = false
-		if u.hoverSend || u.hoverClose || u.pressSend || u.pressClose {
+		if u.hoverSend || u.hoverClose || u.pressSend || u.pressClose || u.hoverGear || u.pressGear {
 			u.hoverSend, u.pressSend = false, false
 			u.hoverClose, u.pressClose = false, false
+			u.hoverGear, u.pressGear, u.pressBadge = false, false, false
 			pInvalidateRect.Call(hwnd, 0, 0)
 		}
 		return 0
@@ -590,6 +629,15 @@ func popupWndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 			pInvalidateRect.Call(hwnd, uintptr(unsafe.Pointer(&u.closeRect)), 0)
 			return 0
 		}
+		if ptInRect(u.gearRect, x, y) {
+			u.pressGear = true
+			pInvalidateRect.Call(hwnd, 0, 0)
+			return 0
+		}
+		if ptInRect(u.badgeRect, x, y) {
+			u.pressBadge = true
+			return 0
+		}
 		if ptInRect(u.headerRect, x, y) {
 			pReleaseCapture.Call()
 			pSendMessageW.Call(hwnd, WM_NCLBUTTONDOWN, HTCAPTION, 0)
@@ -603,8 +651,10 @@ func popupWndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 		y := int32(int16((lParam >> 16) & 0xFFFF))
 		wasSend := u.pressSend
 		wasClose := u.pressClose
+		wasGear, wasBadge := u.pressGear, u.pressBadge
 		u.pressSend = false
 		u.pressClose = false
+		u.pressGear, u.pressBadge = false, false
 		pInvalidateRect.Call(hwnd, 0, 0)
 		if wasSend && ptInRect(u.btnRect, x, y) {
 			u.triggerSend()
@@ -612,6 +662,15 @@ func popupWndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 		}
 		if wasClose && ptInRect(u.closeRect, x, y) {
 			u.hide()
+			return 0
+		}
+		if wasBadge && ptInRect(u.badgeRect, x, y) {
+			u.hide()
+			openInChrome(u.cfg, "https://claude.ai/new")
+			return 0
+		}
+		if wasGear && ptInRect(u.gearRect, x, y) {
+			u.showSettingsMenu()
 			return 0
 		}
 		return 0
@@ -647,7 +706,7 @@ func editSubclassProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 			if ctrl&0x8000 != 0 { // Ctrl+A: 전체 선택
 				// 끝→처음 방향으로 전체 선택: 커서(캐럿)가 맨 앞에 위치
 				n, _, _ := pGetWindowTextLengthW.Call(hwnd)
-				pSendMessageW.Call(hwnd, 0x00B1, n, 0)  // EM_SETSEL(len, 0)
+				pSendMessageW.Call(hwnd, 0x00B1, n, 0) // EM_SETSEL(len, 0)
 				pSendMessageW.Call(hwnd, 0x00B7, 0, 0) // EM_SCROLLCARET
 				return 0
 			}
@@ -708,3 +767,34 @@ var (
 	pReleaseDCProc = user32.NewProc("ReleaseDC")
 	pDrawTextWProc = user32.NewProc("DrawTextW")
 )
+
+const (
+	menuAccountID = 2001
+	menuIniID     = 2002
+)
+
+// 설정(톱니) 메뉴
+func (u *PopupUI) showSettingsMenu() {
+	menu, _, _ := pCreatePopupMenu.Call()
+	if menu == 0 {
+		return
+	}
+	defer pDestroyMenu.Call(menu)
+	pAppendMenuW.Call(menu, MF_STRING, menuAccountID, uintptr(unsafe.Pointer(utf16Ptr("연결된 Claude 계정 확인 (Chrome에서 열기)"))))
+	pAppendMenuW.Call(menu, MF_SEPARATOR, 0, 0)
+	pAppendMenuW.Call(menu, MF_STRING, menuIniID, uintptr(unsafe.Pointer(utf16Ptr("설정 파일 열기 (duet-quick.ini)"))))
+
+	pt := POINT{X: u.gearRect.Left, Y: u.gearRect.Bottom}
+	pClientToScreen.Call(u.hwnd, uintptr(unsafe.Pointer(&pt)))
+	u.sending = true // 메뉴가 떠 있는 동안 창이 닫히지 않게
+	cmd, _, _ := pTrackPopupMenu.Call(menu, TPM_RETURNCMD, uintptr(pt.X), uintptr(pt.Y), 0, u.hwnd, 0)
+	u.sending = false
+	switch cmd {
+	case menuAccountID:
+		u.hide()
+		openInChrome(u.cfg, "https://claude.ai/settings")
+	case menuIniID:
+		u.hide()
+		openIniFile()
+	}
+}

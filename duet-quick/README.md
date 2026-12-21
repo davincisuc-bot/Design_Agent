@@ -14,6 +14,11 @@ API 키나 로그인 정보는 쓰지 않고, 이미 로그인된 Duet 창에 �
 - 전송하면 Duet 창에 붙여넣고 보낸 뒤 하던 창으로 돌아옵니다. 답변은 Duet 창에서 보세요.
 - 종료: 트레이 아이콘 우클릭 → 종료
 
+## 버튼
+- 좌측 상단 로고 클릭: Chrome에서 claude.ai 새 대화 열기
+- 우측 상단 톱니: 연결된 Claude 계정 확인(Chrome에서 claude.ai 설정 페이지 열기), 설정 파일 열기
+- 메시지는 Chrome/Edge에서 열린 Duet 창(claude.ai/duet)으로만 보냅니다. Claude 데스크톱 앱 창은 건너뜁니다.
+
 ## 설정
 `duet-quick.exe`와 같은 폴더에 `duet-quick.ini`를 두면 단축키, 입력칸 클릭 위치 등을 바꿀 수 있습니다(파일 안 주석 참고).
 - 글이 입력칸에 안 들어가면 `click_y_up` 조정 또는 `click_input=0`
