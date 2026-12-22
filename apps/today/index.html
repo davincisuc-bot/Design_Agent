@@ -158,6 +158,17 @@ body.company .private{display:none!important}
           <h3>듀엣에서 가져온 것</h3>
           <ul class="list" id="inboxList"></ul>
         </div>
+        <div class="box" id="pbBox">
+          <details>
+            <summary><b>디자인실 업무 가져오기</b> <span class="note" id="pbLast"></span></summary>
+            <p class="note">처음 한 번만: 아래 버튼을 브라우저 즐겨찾기 막대로 끌어다 놓으세요. 안 끌리면 코드를 복사해 새 즐겨찾기의 주소(URL) 칸에 붙여넣으세요.</p>
+            <div class="row"><a class="btnlike" id="pbLink" href="#" draggable="true" style="display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:8px;text-decoration:none;color:inherit">업무 가져오기</a><button class="ghost" id="pbCopy">코드 복사</button></div>
+            <textarea id="pbCode" rows="3" readonly hidden aria-label="즐겨찾기 코드"></textarea>
+            <p class="note">그다음부터: 디자인실에 로그인한 화면에서 즐겨찾기를 누르고 → '복사'를 누른 뒤 → 이 페이지의 아래 칸에 붙여넣으면 돼요.</p>
+            <textarea id="pbPaste" rows="2" placeholder="여기에 붙여넣기" aria-label="디자인실 업무 붙여넣기"></textarea>
+            <p class="note">내 업무의 제목·날짜·프로젝트·완료 여부만 가져와요. 다시 가져와도 겹치지 않아요.</p>
+          </details>
+        </div>
         <div class="box" id="planBox">
           <h2>일정</h2>
           <div class="row" style="margin-bottom:8px">
@@ -428,7 +439,7 @@ function taskLi(t,carry){
   return '<li data-id="'+esc(t.id)+'" class="'+(t.done?'done':'')+'">'+
     '<input type="checkbox" class="chk" aria-label="끝냄"'+(t.done?' checked':'')+'>'+
     '<div><div class="t">'+esc(t.text)+'</div>'+
-    '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'<span class="chip g">연결 없음</span>')+(p?'<span class="chip o">'+esc(p.name)+'</span>':'')+(t.from==='duet'?'<span class="chip g">듀엣</span>':'')+(t.work?'<span class="chip go">'+esc((t.cat||catOfWork(t.work))+' · '+t.work)+'</span>':'')+(carry?'<span class="chip g">'+esc(t.date)+'</span>':'')+'</div>'+
+    '<div>'+(g?'<span class="chip">'+esc(g.name)+'</span>':'<span class="chip g">연결 없음</span>')+(p?'<span class="chip o">'+esc(p.name)+'</span>':'')+(t.from==='duet'?'<span class="chip g">듀엣</span>':'')+(t.from==='pharmbay'?'<span class="chip g">디자인실'+(t.pbProject?' · '+esc(t.pbProject):'')+'</span>':'')+(t.work?'<span class="chip go">'+esc((t.cat||catOfWork(t.work))+' · '+t.work)+'</span>':'')+(carry?'<span class="chip g">'+esc(t.date)+'</span>':'')+'</div>'+
     (g?'<div class="gives">→ '+esc(gives)+'</div>':'<div class="gives none">커리어 연결 없음. 해야 하는 일이면 그대로 두세요.</div>')+'</div>'+
     '<div class="row" style="flex-wrap:nowrap">'+(carry?'<button class="ghost act-today">오늘로</button>':'')+'<button class="ghost act-del" aria-label="지우기">×</button></div>'+
     (carry?'':'<textarea class="tnote" rows="1" placeholder="결과·숫자 메모 (예: 수정 2회, 3시간 걸림)">'+esc(t.note||'')+'</textarea>')+
@@ -444,7 +455,7 @@ function renderToday(){
   $('catBar').innerHTML=mine.length?['전체'].concat(cats.filter(c=>cnt(c))).map(c=>'<button class="ghost cat-f'+((c==='전체'&&!catFilter)||c===catFilter?' on':'')+'" data-cat="'+esc(c==='전체'?'':c)+'"'+((c==='전체'&&!catFilter)||c===catFilter?' style="background:var(--tealbg);color:var(--teal)"':'')+'>'+esc(c)+(c==='전체'?' '+mine.length:' '+cnt(c))+'</button>').join(''):'';
   const shown=catFilter?mine.filter(t=>(catOf(t)||'프로젝트 없음')===catFilter):mine;
   $('taskList').innerHTML=shown.length?shown.map(t=>taskLi(t)).join(''):'<li class="empty" style="display:block">아직 없어요. 위에 오늘 할 일을 적어 보세요.</li>';
-  const carry=S.tasks.filter(t=>!t.done&&t.date<T).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+  const carry=S.tasks.filter(t=>!t.done&&t.date<T&&t.from!=='pharmbay').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   $('carryBox').hidden=!carry.length;$('carryList').innerHTML=carry.map(t=>taskLi(t,true)).join('');
   const done=mine.filter(t=>t.done).length,linked=mine.filter(t=>goalOf(t.goal)).length;
   $('todayStats').innerHTML='<div><span>끝낸 일</span><b class="big">'+done+'</b> / '+mine.length+'</div><div><span>커리어에 연결된 일</span><b class="big">'+linked+'</b></div>';
@@ -695,6 +706,84 @@ async function pullClipboard(){
 }
 addEventListener('focus',pullClipboard);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullClipboard()});
+/* ---------- 디자인실 업무 가져오기 (즐겨찾기 버튼 → 붙여넣기) ---------- */
+/* pbGrab은 디자인실 페이지에서 혼자 실행된다. 이 앱의 함수나 변수를 쓰지 않는다. 읽기(GET)만 한다. */
+async function pbGrab(){
+  if(location.hostname!=='design.pharmbay.co.kr'){alert('디자인실(design.pharmbay.co.kr)에 로그인한 화면에서 눌러 주세요.');return}
+  const old=document.getElementById('pb-grab');if(old)old.remove();
+  const el=(t,css,txt)=>{const e=document.createElement(t);e.style.cssText=css||'';if(txt!=null)e.textContent=txt;return e};
+  const btn='padding:9px 14px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#222;cursor:pointer;font-size:14px;';
+  const box=el('div','position:fixed;top:16px;right:16px;width:min(380px,calc(100vw - 32px));max-height:80vh;overflow:auto;z-index:2147483647;background:#fff;color:#222;border:1px solid #ccc;border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);font:14px/1.5 sans-serif;box-sizing:border-box');box.id='pb-grab';
+  const msg=el('p','margin:8px 0'),list=el('div','margin:8px 0'),sel=el('select',btn);
+  [['1','이번 주'],['2','지난주부터'],['4','최근 4주']].forEach(o=>{const x=el('option','',o[1]);x.value=o[0];sel.appendChild(x)});sel.value='2';
+  const go=el('button',btn+'background:#222;color:#fff','복사'),x=el('button',btn,'닫기'),row=el('div','display:flex;gap:8px;flex-wrap:wrap');
+  row.append(sel,go,x);box.append(el('b','font-size:16px','내 업무 가져오기'),msg,row,list);document.body.appendChild(box);x.onclick=()=>box.remove();
+  const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  let run=0,items=[];
+  const load=async()=>{
+    const my=++run;items=[];go.disabled=true;list.textContent='';msg.textContent='불러오는 중…';
+    const mon=new Date();mon.setHours(12,0,0,0);mon.setDate(mon.getDate()-(mon.getDay()+6)%7-7*(Number(sel.value)-1));
+    const days=[];for(let w=0;w<Number(sel.value);w++)for(let i=0;i<5;i++){const d=new Date(mon);d.setDate(d.getDate()+w*7+i);days.push(ymd(d))}
+    const seen=new Set(),out=[];
+    try{
+      for(const day of days){
+        const r=await fetch('/api/plans/mine?date='+day,{credentials:'same-origin'});if(my!==run)return;
+        if(r.status===401)throw new Error('로그인이 풀렸어요. 로그인한 뒤 다시 눌러 주세요.');
+        if(!r.ok)throw new Error('불러오지 못했어요. ('+r.status+')');
+        const j=await r.json();if(my!==run)return;const plan=j&&j.plan;
+        ((plan&&plan.items)||[]).forEach(i=>{const text=String(i.content||'').trim();if(i.id==null||!text||seen.has(i.id))return;seen.add(i.id);
+          out.push({id:String(i.id),date:String(i.plan_date||plan.plan_date||day).slice(0,10),text:text.slice(0,200),project:String(i.project_name||'').slice(0,60),done:i.result==='done'})});
+      }
+    }catch(e){if(my===run)msg.textContent=e.message;return}
+    items=out;
+    msg.textContent=out.length?out.length+'건이에요. 빼고 싶은 건 체크를 끄세요.':'이 기간에는 업무가 없어요.';go.disabled=!out.length;
+    out.forEach(i=>{const l=el('label','display:flex;gap:8px;padding:5px 0;border-top:1px solid #eee'),c=el('input');c.type='checkbox';c.checked=true;c.onchange=()=>{i.off=!c.checked};
+      l.append(c,el('span','',i.date.slice(5).replace('-','/')+' '+i.text+(i.project?' · '+i.project:'')+(i.done?' (완료)':'')));list.appendChild(l)});
+  };
+  sel.onchange=load;
+  go.onclick=async()=>{
+    const pick=items.filter(i=>!i.off).map(({off,...i})=>i);if(!pick.length){msg.textContent='고른 업무가 없어요.';return}
+    const text='PBWORK1\n'+JSON.stringify(pick);let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){const a=el('textarea','position:fixed;opacity:0');a.value=text;box.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}
+    msg.textContent=ok?pick.length+'건을 복사했어요. 이제 오늘에서 커리어로에 붙여넣으세요.':'복사하지 못했어요. 다시 눌러 주세요.';
+  };
+  load();
+}
+const PB_CODE='javascript:'+encodeURIComponent('('+pbGrab.toString()+')()');
+$('pbLink').href=PB_CODE;$('pbCode').value=PB_CODE;
+$('pbLink').addEventListener('click',e=>{e.preventDefault();toast('여기서 누르지 말고 즐겨찾기 막대로 끌어다 놓으세요.')});
+$('pbCopy').addEventListener('click',async()=>{const c=$('pbCode');let ok=false;
+  try{await navigator.clipboard.writeText(PB_CODE);ok=true}catch(e){c.hidden=false;c.select();ok=document.execCommand('copy')}
+  toast(ok?'코드를 복사했어요. 새 즐겨찾기의 주소 칸에 붙여넣으세요.':'아래 코드를 직접 복사해 주세요.')});
+let pbSeen=[],pbBusy=false;
+async function importPb(items){
+  if(!db)return toast('로그인한 상태에서만 가져올 수 있어요.');
+  if(!loaded.has('tasks')||!loaded.has('works')||!loaded.has('pb'))return toast('아직 불러오는 중이에요. 잠시 뒤 다시 붙여넣어 주세요.');
+  if(pbBusy)return;pbBusy=true;
+  const seen=new Set(pbSeen),done=new Set();let add=0,upd=0;const base=(WORK.find(c=>c[0].includes('팜베이'))||[''])[0];
+  try{
+    for(const it of items.slice(0,300)){
+      const raw=String(it&&it.id||'').replace(/[^\w-]/g,'').slice(0,40),text=String(it&&it.text||'').trim().slice(0,200),date=String(it&&it.date||'');
+      if(!raw||!text||!/^\d{4}-\d{2}-\d{2}$/.test(date)||done.has(raw))continue;done.add(raw);
+      const id='pb-'+raw,cur=S.tasks.find(t=>t.id===id),proj=String(it.project||'').slice(0,60),fin=it.done===true;
+      if(cur){const ch={};if(cur.text!==text)ch.text=text;if(cur.date!==date)ch.date=date;if((cur.pbProject||'')!==proj)ch.pbProject=proj;if(fin&&!cur.done)ch.done=true;
+        if(Object.keys(ch).length){await db.collection('tasks').doc(id).update(ch);upd++}continue}
+      if(seen.has(raw))continue; /* 앱에서 지운 업무는 다시 넣지 않는다 */
+      const c=classify(proj+' '+text);
+      await db.collection('tasks').doc(id).set({date,text,goal:'',project:'',work:c.sure?c.work:'',cat:c.sure?c.cat:base,gives:'',done:fin,note:'',created:now(),from:'pharmbay',pbProject:proj});
+      seen.add(raw);add++;
+    }
+    toast(add||upd?'디자인실 업무 '+add+'건을 넣고 '+upd+'건을 고쳤어요.':'새로 가져올 업무가 없어요.');
+  }catch(e){fail(e)}
+  if(add){pbSeen=[...seen].slice(-2000);await put('profile','pharmbay',{ids:pbSeen,updated:now()})}
+  pbBusy=false;
+}
+document.addEventListener('paste',e=>{
+  const t=((e.clipboardData&&e.clipboardData.getData('text'))||'').trim();if(!t.startsWith('PBWORK1'))return;
+  e.preventDefault();e.stopPropagation();let arr=null;
+  try{arr=JSON.parse(t.slice(t.indexOf('\n')+1))}catch(err){}
+  if(Array.isArray(arr))importPb(arr);else toast('디자인실 데이터를 읽지 못했어요. 다시 복사해 주세요.');
+},true);
 function renderDuet(){
   const list=S.tasks.filter(t=>t.from==='duet'&&t.review).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
   $('duetBox').hidden=!list.length;
@@ -856,11 +945,12 @@ render();
   const timer=setTimeout(()=>banner('데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요.'),10000);
   db=await C.use('db').catch(()=>null);
   if(!db){clearTimeout(timer);banner('로그인한 상태에서만 저장돼요.');return}
-  const settle=()=>{if(loaded.size>=10){clearTimeout(timer);banner('')}};
+  const settle=()=>{if(['goals','tasks','works','inbox','projects','assets','holdings','treasure','archive','profile'].every(k=>loaded.has(k))){clearTimeout(timer);banner('')}};
   ['goals','tasks','works','inbox','projects','assets','holdings','treasure','archive'].forEach(c=>{
     db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(c==='works'&&!s.metadata.fromCache&&!s.docs.length)seedWorks();if(!s.metadata.fromCache){loaded.add(c);settle()}render()},e=>{clearTimeout(timer);banner('데이터 연결이 끊겼어요. 페이지를 다시 열어 주세요.');console.error(e)});
   });
   db.doc('profile/duet').onSnapshot(s=>{duetSeen=s.exists?(s.data().ids||[]):[]},e=>console.error(e));
+  db.doc('profile/pharmbay').onSnapshot(s=>{const d=s.exists?s.data():{};pbSeen=d.ids||[];if(!s.metadata.fromCache)loaded.add('pb');$('pbLast').textContent=d.updated?'마지막: '+String(d.updated).slice(0,10):''},e=>console.error(e));
   db.doc('profile/main').onSnapshot(s=>{S.profile=s.exists?s.data():null;if(!s.metadata.fromCache){loaded.add('profile');settle()}render()},e=>console.error(e));
   sample=await C.use('sample').catch(()=>null);processInbox();runDuetAi(true);
 })();
