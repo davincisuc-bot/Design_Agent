@@ -1,0 +1,151 @@
+{
+ "name_ko": "레프 (잡지)",
+ "name_en": "LEF (journal)",
+ "type": "주제",
+ "period": "1923–1929 (LEF 1923–1925, Novyi LEF 1927–1929)",
+ "start_year": 1923,
+ "end_year": 1929,
+ "origin": "소련 모스크바",
+ "region": "서양",
+ "fields": [
+  "출판·잡지",
+  "그래픽·타이포그래피",
+  "포토몽타주·사진",
+  "문학 비평",
+  "산업 디자인"
+ ],
+ "key_people": [
+  "블라디미르 마야콥스키",
+  "알렉산드르 로드첸코",
+  "오시프 브리크",
+  "릴리아 브리크",
+  "바르바라 스테파노바",
+  "빅토르 시클로프스키",
+  "보리스 에이헨바움",
+  "유리 티냐노프"
+ ],
+ "key_works": [
+  {
+   "title": "LEF 제1호 및 'Into Production!' (오시프 브리크 평론)",
+   "maker": "Vladimir Mayakovsky, Alexander Rodchenko, Osip Brik",
+   "year": "1923"
+  },
+  {
+   "title": "LEF 제4호 표지 디자인",
+   "maker": "Alexander Rodchenko",
+   "year": "1923"
+  },
+  {
+   "title": "LEF 레닌 추모호 (러시아 형식주의 분석 수록)",
+   "maker": "Viktor Shklovsky, Boris Eikhenbaum, Yuri Tynyanov",
+   "year": "1924"
+  },
+  {
+   "title": "Novyi LEF 제8호 표지 디자인",
+   "maker": "Alexander Rodchenko",
+   "year": "1928"
+  }
+ ],
+ "movement_40": [
+  "구성주의"
+ ],
+ "summary": "블라디미르 마야콥스키와 오시프 브리크 등이 1923년 모스크바에서 창간한 '예술 좌익 전선(Left Front of the Arts)'의 기관지로, 개인주의적 순수예술을 버리고 공산주의 건설에 기여하는 생산주의(Productivism)와 팩트그래피(Factography)를 주창했다. 알렉산드르 로드첸코는 'LEF'(1923–1925)와 후속지 'Novyi LEF'(1927–1929)의 표지를 맡아 색면·타이포그래피 구성에서 포토몽타주와 다큐멘터리 사진으로 진화하는 구성주의 그래픽 문법을 확립했다. 건축지 'SA', 사진지 'Proletarskoe Foto' 등 연관 매체와 더불어 소비에트 아방가르드 시각문화의 이론적 허브 역할을 했다.",
+ "visual_traits": {
+  "form": [
+   "굵은 기하학 색면 블록",
+   "절단된 사진 조각 결합",
+   "단순한 사각형 활자 틀"
+  ],
+  "line": [
+   "강렬한 대각선 구획",
+   "두꺼운 수평·수직 괘선",
+   "굵은 고딕체 직선 윤곽"
+  ],
+  "composition": [
+   "비대칭 역동적 편집",
+   "타이포와 이미지 중첩",
+   "고대비 정보 위계 배치"
+  ],
+  "texture": [
+   "인쇄 지면 망점 질감",
+   "콜라주 절단면 경계",
+   "거친 사진 입자감"
+  ],
+  "material_technique": [
+   "광기계식 복제 인쇄",
+   "포토몽타주 콜라주",
+   "초기 색면·타이포 표지",
+   "다큐멘터리 사진 편집"
+  ],
+  "light": [
+   "강한 명암의 사진 대비",
+   "적·흑 원색 시각 충돌",
+   "평면적 인쇄 명도차"
+  ]
+ },
+ "mood_words": [
+  "선동적인",
+  "혁명적인",
+  "역동적인",
+  "실험적인",
+  "직설적인",
+  "현대적인"
+ ],
+ "colors": [
+  {
+   "name": "레볼루션 레드",
+   "hex": "#C82D24",
+   "role": "강조색"
+  },
+  {
+   "name": "프린트 블랙",
+   "hex": "#1B1A19",
+   "role": "주조색"
+  },
+  {
+   "name": "뉴스프린트 아이보리",
+   "hex": "#EAE3D2",
+   "role": "배경색"
+  },
+  {
+   "name": "그래파이트 그레이",
+   "hex": "#6E6D6A",
+   "role": "보조색"
+  },
+  {
+   "name": "잉크 블루",
+   "hex": "#2A4B6E",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "러시아 혁명 이후 부르주아 예술과 결별하고 예술가의 사회적 효용을 재정의하려는 좌익 아방가르드 지식인들이 결집했으며, 소련 국립출판사(Gosizdat) 등의 지원 아래 발간되어 트로츠키의 비평서 '문학과 혁명'(1924)에서도 주목받았다.",
+ "tech_context": "9½×6½인치 규격의 광기계식 복제 인쇄(photomechanical reproduction)를 활용해 초기 색채·활자 중심 표지에서 포토몽타주와 사실적 사진 표지로 빠르게 전환하며 대중 선전·편집 디자인의 제작 기술을 확장했다.",
+ "preceded_by": [
+  "러시아 미래주의",
+  "구성주의",
+  "러시아 형식주의"
+ ],
+ "followed_by": [
+  "현대 포토몽타주·편집 디자인",
+  "스위스 국제 타이포 양식",
+  "사회주의 리얼리즘"
+ ],
+ "design_lessons": [
+  "예술가를 순수 창작자가 아닌 구체적 과제와 일상 사물을 설계하는 생산자로 재정의하는 태도",
+  "색면 타이포그래피에서 포토몽타주·사진으로 매체 언어를 시대의 소통 목표에 맞게 진화시키기",
+  "강렬한 제한 색상(적·흑·지류색)과 과감한 크기 대비로 메시지를 즉각 각인시키는 편집법"
+ ],
+ "confidence": "high",
+ "_id": "s451",
+ "_query": "LEF (journal)",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/LEF_(journal)",
+  "https://transversal.at/transversal/0910/kiaer/en",
+  "https://zimmerli.rutgers.edu/node/229"
+ ],
+ "_author": "gemini-web"
+}

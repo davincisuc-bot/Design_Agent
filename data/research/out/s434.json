@@ -1,0 +1,174 @@
+{
+ "name_ko": "기능주의 (디자인·건축)",
+ "name_en": "Functionalism (design and architecture)",
+ "type": "사조",
+ "period": "1920–1960",
+ "start_year": 1920,
+ "end_year": 1960,
+ "origin": "유럽·미국",
+ "region": "서양",
+ "fields": [
+  "건축",
+  "산업디자인",
+  "가구",
+  "도시계획",
+  "인테리어"
+ ],
+ "key_people": [
+  "루이스 설리번",
+  "아돌프 로스",
+  "르 코르뷔지에",
+  "루트비히 미스 반 데어 로에",
+  "알바르 알토",
+  "프란티셰크 리디에 가후라"
+ ],
+ "key_works": [
+  {
+   "title": "Vers une architecture (건축을 향하여)",
+   "maker": "Le Corbusier",
+   "year": "1923"
+  },
+  {
+   "title": "Villa Tugendhat (투겐트하트 저택)",
+   "maker": "Ludwig Mies van der Rohe",
+   "year": "1928"
+  },
+  {
+   "title": "Villa Savoye (빌라 사부아)",
+   "maker": "Le Corbusier",
+   "year": "1928–1931"
+  },
+  {
+   "title": "Villa Müller (뮐러 저택)",
+   "maker": "Adolf Loos",
+   "year": "1930"
+  },
+  {
+   "title": "Paimio Sanatorium (파이미오 요양원)",
+   "maker": "Alvar Aalto",
+   "year": "1931"
+  },
+  {
+   "title": "Tomas Bata Memorial (토마시 바타 기념관)",
+   "maker": "František Lydie Gahura",
+   "year": "1933"
+  },
+  {
+   "title": "Helsinki Olympic Stadium (헬싱키 올림픽 스타디움)",
+   "maker": "Y. Lindegren & T. Jäntti",
+   "year": "1934–1938"
+  }
+ ],
+ "movement_40": [
+  "국제주의 양식(모던 무브먼트)",
+  "바우하우스",
+  "스칸디나비아 디자인",
+  "울름 조형대학·굿 디자인"
+ ],
+ "summary": "건축과 디자인의 형태는 오직 그 건물의 목적과 쓰임에서 비롯되어야 한다는 원칙을 내세운 20세기 핵심 모더니즘 사조다. 19세기 말 루이스 설리번의 '형태는 기능을 따른다'에서 사상적 계기를 얻고 1920년대 독일의 신객관주의(Neue Sachlichkeit)·신건축(Neues Bauen), 1930~1940년대 북유럽의 푼키스(Funkis), 체코슬로바키아·폴란드 등지로 폭넓게 확산되었다. 불필요한 역사 양식과 부착 장식을 걷어내고 위생·채광·구조적 합리성을 중시하며 현대 사회주의·휴머니즘 주거 문화와도 깊이 결합했다.",
+ "visual_traits": {
+  "form": [
+   "군더더기 없는 백색 박스",
+   "규격화된 모듈 구조 베이",
+   "수평으로 열린 테라스 지붕",
+   "용도가 드러나는 명확 볼륨"
+  ],
+  "line": [
+   "명쾌한 수평 띠창 윤곽",
+   "직교하는 기둥·보 골격선",
+   "장식 없는 매끈한 외곽",
+   "동선을 반영한 단순 축선"
+  ],
+  "composition": [
+   "동선과 기능 위계 배치",
+   "균일한 모듈 반복 격자",
+   "내부 공간의 자유로운 분할",
+   "정돈된 비대칭 평면 균형"
+  ],
+  "texture": [
+   "매끈한 백색·파스텔 스터코",
+   "투명한 대형 유리 커튼월",
+   "노출 콘크리트·강철 표면",
+   "합판·원목의 정직한 질감"
+  ],
+  "material_technique": [
+   "철근콘크리트 골조 구조",
+   "표준화 부품 연속 생산",
+   "적층 곡목 가구 성형 기술",
+   "대형 산업 유리 시공"
+  ],
+  "light": [
+   "수평 창호의 풍부한 자연광",
+   "밝은 벽면의 확산 반사광",
+   "옥상 테라스의 개방된 햇빛",
+   "명쾌한 직각 구조 음영"
+  ]
+ },
+ "mood_words": [
+  "합리적인",
+  "간결한",
+  "위생적인",
+  "명쾌한",
+  "민주적인",
+  "실용적인"
+ ],
+ "colors": [
+  {
+   "name": "펑키스 스터코 화이트",
+   "hex": "#F3F2ED",
+   "role": "배경색"
+  },
+  {
+   "name": "노르딕 파스텔 옐로우",
+   "hex": "#E8DCAC",
+   "role": "보조색"
+  },
+  {
+   "name": "스카이 글래스 블루",
+   "hex": "#7EA3B8",
+   "role": "보조색"
+  },
+  {
+   "name": "콘크리트 그레이",
+   "hex": "#8B8F91",
+   "role": "주조색"
+  },
+  {
+   "name": "바우하우스 레드",
+   "hex": "#C83E33",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "제1차 세계대전 이후 급속한 도시화와 노동자 주거 부족, 공공 보건 요구 속에서 르 코르뷔지에의 '집은 살기 위한 기계'라는 선언과 맞물려 사회 개혁적 건축 운동으로 퍼졌다. 체코의 계획 공장 도시 즐린(20×20피트 표준 모듈)이나 2026년 유네스코 세계유산으로 등재된 폴란드 항구도시 그디니아 등 도시 단위의 실험으로까지 확장되었다.",
+ "tech_context": "철골·철근콘크리트 기둥-슬래브 구조와 표준화·규격화 생산이 결합하며 실내의 자유로운 평면 분할과 옥상 정원, 대형 창호가 실현되었다. 북유럽에서는 알바르 알토의 적층 목재 성형 및 목조 주택 연속 생산처럼 차가운 기계적 합리성에 따뜻한 인간적 촉감을 보완하는 방향으로 진화했다.",
+ "preceded_by": [
+  "호레이쇼 그리노·루이스 설리번 기능론",
+  "독일공작연맹",
+  "표현주의"
+ ],
+ "followed_by": [
+  "국제주의 양식(모던 무브먼트)",
+  "스칸디나비아 디자인",
+  "브루탈리즘",
+  "울름 조형대학·굿 디자인",
+  "포스트모더니즘(비판·반작용)"
+ ],
+ "design_lessons": [
+  "쓰임새가 바뀌면 형태도 달라져야 하지만, 기능 자체가 하나의 유일한 답을 자동 결정하지 않으므로 해석과 감각의 설계가 필수적이다",
+  "채광, 동선, 수납, 위생처럼 매일 체감하는 본질적 삶의 질 문제를 디자인의 출발점으로 삼을 것",
+  "합리적 모듈 반복(즐린의 20×20피트 베이 등)은 균일한 통일성과 효율을 주되, 인간적 재료·색채로 냉정함을 중화할 것"
+ ],
+ "confidence": "high",
+ "_id": "s434",
+ "_query": "Functionalism (design and architecture)",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Functionalism_(architecture)",
+  "https://www.britannica.com/art/Functionalism-architecture",
+  "https://www.britannica.com/topic/Why-did-modern-architects-reject-many-historical-styles-and-applied-ornament"
+ ],
+ "_author": "gemini-web"
+}

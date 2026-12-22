@@ -1,0 +1,148 @@
+{
+ "name_ko": "델라워 파빌리온",
+ "name_en": "De La Warr Pavilion",
+ "type": "주제",
+ "period": "1935 (2005년 복원 재개관)",
+ "start_year": 1935,
+ "end_year": 1935,
+ "origin": "영국 이스트서식스주 벡스힐온시",
+ "region": "서양",
+ "fields": [
+  "공공 건축",
+  "건축",
+  "문화 공간",
+  "실내 디자인",
+  "구조공학"
+ ],
+ "key_people": [
+  "에리히 멘델존",
+  "세르지 체르마예프",
+  "펠릭스 사뮤엘리",
+  "허브랜드 색빌(제9대 델라워 백작)",
+  "존 맥애슬런 앤드 파트너스"
+ ],
+ "key_works": [
+  {
+   "title": "De La Warr Pavilion (델라워 파빌리온)",
+   "maker": "Erich Mendelsohn, Serge Chermayeff",
+   "year": "1935"
+  },
+  {
+   "title": "South Seafront Spiral Staircase (해변측 원통형 유리 계단실)",
+   "maker": "Erich Mendelsohn, Serge Chermayeff",
+   "year": "1935"
+  },
+  {
+   "title": "Welded Steel Frame Structure (용접 철골 구조)",
+   "maker": "Felix Samuely",
+   "year": "1935"
+  },
+  {
+   "title": "2005 Restoration & Arts Centre (현대미술관 복원 사업)",
+   "maker": "John McAslan and Partners",
+   "year": "2005"
+  }
+ ],
+ "movement_40": [
+  "국제주의 양식(모던 무브먼트)",
+  "유선형"
+ ],
+ "summary": "영국 해안 휴양지 벡스힐온시에 세워진 초기 주요 모더니즘 공공 건축물로, 국제주의 양식의 명쾌함과 유선형(스트림라인 모던)의 역동성을 결합한 여객선 같은 외관이 특징이다. 나치 독일을 탈출한 에리히 멘델존과 세르지 체르마예프가 200건이 넘는 RIBA 공모전을 뚫고 당선되어 1,500석 공연장, 레스토랑, 독서실, 라운지를 통합했다. 구조공학자 펠릭스 사뮤엘리의 용접 철골 기술로 1년 미만 만에 완공되었으며, 해변을 향한 크롬 난간 원형 계단과 투명한 유리 원통 타워, 백색 발코니 데크가 시선을 사로잡는다.",
+ "visual_traits": {
+  "form": [
+   "유선형 곡면 발코니",
+   "여객선 연상 수평 매스",
+   "원통형 유리 계단 타워"
+  ],
+  "line": [
+   "길게 뻗은 수평 난간선",
+   "유려한 나선형 계단 곡선",
+   "높고 정밀한 창틀 격자"
+  ],
+  "composition": [
+   "해안선에 열린 수평 배치",
+   "공연홀·휴게실 기능 연결",
+   "옥상 테라스 전망 구성"
+  ],
+  "texture": [
+   "순백의 매끈한 외장",
+   "반사성 광택 바닥 마감",
+   "광택 크롬 금속 난간"
+  ],
+  "material_technique": [
+   "용접 철골 프레임 공법",
+   "격자형 강철 지붕 트러스",
+   "대형 금속 틀 통유리창",
+   "콘크리트·철골 복합 구조"
+  ],
+  "light": [
+   "계단 코어 수직 중앙 조명",
+   "해안 자연광 최대 유입",
+   "백색 벽면·바닥 반사광"
+  ]
+ },
+ "mood_words": [
+  "역동적인",
+  "개방적인",
+  "유선형의",
+  "산뜻한",
+  "낙관적인",
+  "공공적인"
+ ],
+ "colors": [
+  {
+   "name": "라이너 화이트",
+   "hex": "#F3F4F8",
+   "role": "주조색"
+  },
+  {
+   "name": "시사이드 블루",
+   "hex": "#5E8EA8",
+   "role": "배경색"
+  },
+  {
+   "name": "크롬 실버",
+   "hex": "#B7BCC0",
+   "role": "보조색"
+  },
+  {
+   "name": "스틸 블랙",
+   "hex": "#22252A",
+   "role": "보조색"
+  },
+  {
+   "name": "시그널 레드",
+   "hex": "#B63C44",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "사회주의 성향의 제9대 델라워 백작(벡스힐 시장)이 지역 주민의 삶을 개선할 열린 대중 문화·오락 공간으로 발의해 건립했으며, 전후 쇠퇴와 개조를 거쳤으나 1986년 영국 Grade I 등록 후 2005년 현대미술관으로 복원 재개관했다.",
+ "tech_context": "구조공학자 펠릭스 사뮤엘리가 도입한 혁신적 용접 철골 프레임 덕분에 1935년 1월 착공해 같은 해 12월 12일 개관할 만큼 단기간 시공이 가능했고, 격자형 강철 트러스 보로 넓은 공연홀 지붕을 해결했다.",
+ "preceded_by": [
+  "표현주의",
+  "독일 초기 모더니즘",
+  "국제주의 양식(모던 무브먼트)"
+ ],
+ "followed_by": [
+  "유선형",
+  "영국 전후 공공 모더니즘"
+ ],
+ "design_lessons": [
+  "엄격한 기능주의에 유선형 곡선과 해안 풍경을 끌어들여 대중 친화적인 공공성을 확보하기",
+  "용접 철골 같은 신구조 기술을 공기 단축과 대공간·대형 개구부 구현에 적극 활용하기",
+  "유리 원통 속 나선 계단과 수직 조명을 결합해 동선 자체를 건물의 시각적 아이콘으로 삼기"
+ ],
+ "confidence": "high",
+ "_id": "s447",
+ "_query": "De La Warr Pavilion",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/De_La_Warr_Pavilion",
+  "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/de-la-warr-pavilion",
+  "https://90years.buildingcentre.co.uk/building/de-la-warr-pavilion/"
+ ],
+ "_author": "gemini-web"
+}

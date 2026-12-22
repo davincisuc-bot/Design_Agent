@@ -1,0 +1,146 @@
+{
+ "name_ko": "설리번 센터 (카슨 피리 스콧 백화점)",
+ "name_en": "Sullivan Center (Carson Pirie Scott)",
+ "type": "주제",
+ "period": "1899–1904 (1906–1907년 번햄 증축)",
+ "start_year": 1899,
+ "end_year": 1904,
+ "origin": "미국 일리노이주 시카고 루프",
+ "region": "서양",
+ "fields": [
+  "상업 건축",
+  "건축",
+  "금속 공예",
+  "테라코타 장식",
+  "소매 공간 디자인"
+ ],
+ "key_people": [
+  "루이스 설리번",
+  "조지 그랜트 엘름슬리",
+  "크리스티안 슈나이더",
+  "대니얼 번햄",
+  "윈슬로 브라더스",
+  "홀라버드 앤드 루트"
+ ],
+ "key_works": [
+  {
+   "title": "Schlesinger & Mayer Building 1차동 (매디슨가)",
+   "maker": "Louis Sullivan",
+   "year": "1899"
+  },
+  {
+   "title": "Corner Rotunda & Main Section (모서리 원형 입구·본관)",
+   "maker": "Louis Sullivan",
+   "year": "1903"
+  },
+  {
+   "title": "Botanical Cast-Iron Base Ornament (주철 식물 장식 저층부)",
+   "maker": "George Grant Elmslie, Kristian Schneider, Winslow Brothers",
+   "year": "1899–1904"
+  },
+  {
+   "title": "Burnham Annex (증축동)",
+   "maker": "D. H. Burnham & Company",
+   "year": "1906–1907"
+  }
+ ],
+ "movement_40": [],
+ "summary": "루이스 설리번의 마지막 대규모 상업 건축 걸작으로, 슐레징거 앤드 마이어 백화점으로 출발해 100년 이상 카슨 피리 스콧 플래그십 매장으로 쓰인 시카고 학파 대표작이다. 3~12층 상층부는 철골 격자와 넓은 '시카고 윈도우', 매트한 백색 테라코타로 현대 커튼월 같은 명쾌한 수평성을 구현한 반면, 1~2층 보행자 눈높이는 짙은 녹색 주철 위에 폭발적인 식물 문양 장식으로 감쌌다. 교차로 모서리를 곡선형 원통 로툰다로 처리해 거리에서 방문객을 끌어들이는 상업 공간의 정교한 대비 미학이 돋보인다.",
+ "visual_traits": {
+  "form": [
+   "곡선 모서리 원형 로툰다",
+   "수평 강조 12층 직육면체",
+   "돌출 코니스 상부 마감"
+  ],
+  "line": [
+   "상층부 균일한 수평 띠선",
+   "얽히고설킨 유기적 곡선",
+   "3분할 시카고 창호 격자"
+  ],
+  "composition": [
+   "화려한 저층·간결한 상층 대비",
+   "6.7m 넓은 기둥 간 모듈",
+   "교차로 양면 시선 집중"
+  ],
+  "texture": [
+   "섬세한 투각 주철 부조",
+   "돌처럼 무광인 테라코타",
+   "매끈한 대형 진열 판유리"
+  ],
+  "material_technique": [
+   "철골 골조와 무지주 평면",
+   "약 13mm 주철 장식 외피",
+   "상부 프리즘 채광 유리",
+   "매트 테라코타 타일 마감"
+  ],
+  "light": [
+   "대형 창을 통한 자연광 극대화",
+   "프리즘 유리의 상품 반사 채광",
+   "짙은 주철 위 명암 입체감"
+  ]
+ },
+ "mood_words": [
+  "화려한",
+  "명쾌한",
+  "정교한",
+  "상업적인",
+  "대비적인",
+  "현대적인"
+ ],
+ "colors": [
+  {
+   "name": "매트 화이트 테라코타",
+   "hex": "#EAE6DC",
+   "role": "주조색"
+  },
+  {
+   "name": "다크 그린 캐스트 아이언",
+   "hex": "#1E3830",
+   "role": "강조색"
+  },
+  {
+   "name": "브론즈 브라운",
+   "hex": "#5A4632",
+   "role": "보조색"
+  },
+  {
+   "name": "글래스 블루그레이",
+   "hex": "#7D939E",
+   "role": "배경색"
+  },
+  {
+   "name": "시카고 차콜",
+   "hex": "#2A2C2E",
+   "role": "보조색"
+  }
+ ],
+ "social_context": "시카고 가장 번화한 스테이트·매디슨 교차로에 지어진 지상 12층·지하 3층의 현대적 백화점으로, 2006년 카슨 피리 스콧 퇴점 이후 '설리번 센터'로 개명되어 오피스·시카고 예술대학 공간·소매점으로 재활용되고 있다.",
+ "tech_context": "원래 청동과 백대리석을 구상했으나 비용 절감을 위해 약 13mm 두께의 정밀 주철(엘름슬리 도안·슈나이더 석고 원형·윈슬로 브라더스 주조)과 무광 테라코타를 채택했으며, 상단 프리즘 유리로 자연광을 매장 깊숙이 반사시켰다.",
+ "preceded_by": [
+  "시카고 학파",
+  "웨인라이트 빌딩"
+ ],
+ "followed_by": [
+  "국제주의 양식(모던 무브먼트)",
+  "현대 유리 커튼월 건축",
+  "프레리 학파"
+ ],
+ "design_lessons": [
+  "시선이 머무는 눈높이(저층)에 밀도 높은 디테일을 집중하고 상층부는 간결하게 비우는 강약 조절",
+  "'형태는 기능을 따른다'가 무장식이 아닌 목적과 장소에 어울리는 유기적 표현임을 이해하기",
+  "자연 채광(프리즘 유리·시카고 윈도우)과 넓은 모듈 그리드로 상업 공간의 효용을 극대화하기"
+ ],
+ "confidence": "high",
+ "_id": "s464",
+ "_query": "Sullivan Center (Carson Pirie Scott)",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Sullivan_Center",
+  "https://www.architecture.org/online-resources/buildings-of-chicago/sullivan-center",
+  "https://smarthistory.org/sullivan-carson-pirie-scott-building/"
+ ],
+ "_author": "gemini-web"
+}

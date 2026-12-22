@@ -1,0 +1,151 @@
+{
+ "name_ko": "바우하우스 데사우 건물",
+ "name_en": "Bauhaus Building Dessau",
+ "type": "주제",
+ "period": "1925–1926",
+ "start_year": 1925,
+ "end_year": 1926,
+ "origin": "독일 작센안할트주 데사우",
+ "region": "서양",
+ "fields": [
+  "건축",
+  "교육 공간",
+  "산업 디자인",
+  "가구",
+  "그래픽·타이포그래피",
+  "조명"
+ ],
+ "key_people": [
+  "발터 그로피우스",
+  "아돌프 마이어",
+  "힌네르크 셰퍼",
+  "헤르베르트 바이어",
+  "루치아 모홀리",
+  "하네스 마이어"
+ ],
+ "key_works": [
+  {
+   "title": "Bauhaus Building Dessau (바우하우스 교사)",
+   "maker": "Walter Gropius",
+   "year": "1925–1926"
+  },
+  {
+   "title": "Masters' Houses (마이스터 하우스)",
+   "maker": "Walter Gropius",
+   "year": "1926"
+  },
+  {
+   "title": "Exterior Color Plan (외부 색채 계획)",
+   "maker": "Hinnerk Scheper",
+   "year": "1926"
+  },
+  {
+   "title": "Workshop Block Signage (BAUHAUS 타이포그래피)",
+   "maker": "Herbert Bayer",
+   "year": "1925–1926"
+  }
+ ],
+ "movement_40": [
+  "바우하우스",
+  "국제주의 양식(모던 무브먼트)"
+ ],
+ "summary": "1925년 바이마르에서 데사우로 이전한 바우하우스의 본교 건물로, 1926년 12월 완공되었으며 1996년 유네스코 세계유산에 등재되었다. 중심축이나 단일 정면이 없는 비대칭 바람개비형 평면에 기능동을 분리 배치하고, 3층 높이의 공방동을 지지 기둥 없는 유리 커튼월로 감싸 내부 구조와 제작 활동을 드러냈다. 가구·조명·문손잡이·사이니지·외벽 색채 계획까지 교내 공방이 직접 통합 설계한 총체적 모더니즘 선언이다.",
+ "visual_traits": {
+  "form": [
+   "비대칭 바람개비형 평면",
+   "맞물리는 직육면체 볼륨",
+   "평지붕의 수평 매스"
+  ],
+  "line": [
+   "수직 BAUHAUS 레터링",
+   "정밀한 격자형 창살",
+   "예리한 직각 모서리"
+  ],
+  "composition": [
+   "기능별 윙 분리 배치",
+   "정면이 없는 다중 시점",
+   "공방·스튜디오·교사동 연계"
+  ],
+  "texture": [
+   "매끈한 백색 외벽",
+   "반사성 크리스탈 판유리",
+   "실험적 바닥 마감재"
+  ],
+  "material_technique": [
+   "철근콘크리트 버섯 슬래브",
+   "현수형 유리·철 커튼월",
+   "벽돌 충진재와 강관 가구",
+   "템페라 기반 색채 설계"
+  ],
+  "light": [
+   "낮의 하늘 반사 외피",
+   "밤의 등불 같은 투명함",
+   "콘크리트 골조 투과 시선"
+  ]
+ },
+ "mood_words": [
+  "투명한",
+  "기능적인",
+  "기하학적인",
+  "역동적인",
+  "실험적인",
+  "명쾌한"
+ ],
+ "colors": [
+  {
+   "name": "모던 화이트",
+   "hex": "#F0EFEA",
+   "role": "주조색"
+  },
+  {
+   "name": "크리스탈 글래스",
+   "hex": "#9BB1BC",
+   "role": "보조색"
+  },
+  {
+   "name": "콘크리트 그레이",
+   "hex": "#7D8082",
+   "role": "배경색"
+  },
+  {
+   "name": "차콜 블랙",
+   "hex": "#222325",
+   "role": "보조색"
+  },
+  {
+   "name": "셰퍼 오렌지",
+   "hex": "#D96B27",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "데사우 시장 프리츠 헤세와 문화 고문 루트비히 그로테의 지원으로 건립되어 1932년까지 예술·공예·산업 통합 교육의 중심지로 기능했으나, 나치 등 우익 세력의 '문화 볼셰비즘' 공격과 폐교 압박을 겪었다.",
+ "tech_context": "후퇴한 기둥과 철근콘크리트 버섯 슬래브, 3층 전면 유리 커튼월을 결합하고 강관 가구·산업형 조명·표준 부품을 적극 도입했으며, 당시 공방동 유리 외피는 현재보다 반사성이 강한 크리스탈 유리를 사용했다.",
+ "preceded_by": [
+  "파구스 공장",
+  "독일공작연맹",
+  "바이마르 바우하우스"
+ ],
+ "followed_by": [
+  "국제주의 양식(모던 무브먼트)",
+  "울름 조형대학·굿 디자인",
+  "미니멀리즘"
+ ],
+ "design_lessons": [
+  "고정된 정면·대칭 대신 내부 기능의 흐름에 따라 평면과 볼륨 배치를 도출하기",
+  "건축부터 가구·조명·사이니지·색채까지 하나의 일관된 시스템으로 통합 설계하기",
+  "투명한 외피와 노출된 구조로 '만드는 과정' 자체를 시각적 정체성으로 전환하기"
+ ],
+ "confidence": "high",
+ "_id": "s441",
+ "_query": "Bauhaus Building Dessau",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+  "https://archeyes.com/bauhaus-building-in-dessau-by-walter-gropius/",
+  "https://www.researchgate.net/figure/Hinnerk-Scheper-Exterior-Color-Plan-Elevations-for-the-Bauhaus-Building-Dessau-1926_fig6_360531975"
+ ],
+ "_author": "gemini-web"
+}

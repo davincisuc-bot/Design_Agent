@@ -1,0 +1,160 @@
+{
+ "name_ko": "1893 시카고 콜럼버스 세계박람회",
+ "name_en": "World's Columbian Exposition (1893)",
+ "type": "주제",
+ "period": "1893년 5월 1일–10월 30일",
+ "start_year": 1893,
+ "end_year": 1893,
+ "origin": "미국 일리노이주 시카고 잭슨 파크·미드웨이 플레장스",
+ "region": "서양",
+ "fields": [
+  "전시 디자인",
+  "도시계획",
+  "건축",
+  "조경",
+  "전기·조명",
+  "산업 디자인"
+ ],
+ "key_people": [
+  "대니얼 번햄",
+  "프레더릭 로 옴스테드",
+  "존 웰본 루트",
+  "루이스 설리번",
+  "조지 워싱턴 게일 페리스 주니어",
+  "소피아 헤이든",
+  "찰스 B. 애트우드",
+  "니콜라 테슬라"
+ ],
+ "key_works": [
+  {
+   "title": "Court of Honor & White City (영예의 광장·백색 도시)",
+   "maker": "Daniel Burnham, John Wellborn Root, Frederick Law Olmsted",
+   "year": "1893"
+  },
+  {
+   "title": "Manufactures and Liberal Arts Building (제조·자유예술관)",
+   "maker": "George B. Post",
+   "year": "1893"
+  },
+  {
+   "title": "Transportation Building & Golden Doorway (교통관·황금 문)",
+   "maker": "Adler & Sullivan",
+   "year": "1893"
+  },
+  {
+   "title": "The Original Ferris Wheel (최초의 대관람차)",
+   "maker": "George Washington Gale Ferris Jr.",
+   "year": "1893"
+  },
+  {
+   "title": "Woman's Building (여성관)",
+   "maker": "Sophia Hayden",
+   "year": "1893"
+  },
+  {
+   "title": "Tiffany Chapel (티파니 예배당)",
+   "maker": "Louis Comfort Tiffany",
+   "year": "1893"
+  }
+ ],
+ "movement_40": [],
+ "summary": "콜럼버스의 신대륙 항해 400주년을 기념해 시카고에서 열린 만국박람회로, 46개국이 참여하고 2,730만 명이 방문했다. 그랜드 베이슨을 중심으로 보자르·신고전주의 백색 건축군 '화이트 시티'가 질서 정연한 도시계획의 이상을 과시하며 훗날 '아름다운 도시(City Beautiful)' 운동을 촉발했다. 반면 루이스 설리번의 강렬한 '황금 문' 교통관, 웨스팅하우스·테슬라의 교류 전기 조명, 페리스의 대관람차가 공존하며 고전적 복고미와 최첨단 근대 기술의 극적인 교차점을 보여주었다.",
+ "visual_traits": {
+  "form": [
+   "고전주의 돔과 열주 파사드",
+   "거대한 원형 대관람차",
+   "연속 아치형 황금 입구"
+  ],
+  "line": [
+   "엄격한 대칭 도시 축선",
+   "균일한 처마 높이의 수평선",
+   "강철 바퀴의 방사형 살"
+  ],
+  "composition": [
+   "수변 광장 중심 구도",
+   "전시관과 유흥 구역 분리",
+   "기념비 조각·분수 배치"
+  ],
+  "texture": [
+   "하얗게 칠한 스태프 석고",
+   "반짝이는 금도금 입구 아치",
+   "강철 트러스와 유리 격자"
+  ],
+  "material_technique": [
+   "석고·시멘트·황마 스태프재",
+   "교류(AC) 다상 전력·조명",
+   "264피트 철골 대관람차",
+   "최초 상업 영화 상영관"
+  ],
+  "light": [
+   "백색 외벽의 강렬한 반사광",
+   "그랜드 베이슨 수면 투영",
+   "야간 교류 전기 백열등 연출"
+  ]
+ },
+ "mood_words": [
+  "웅장한",
+  "찬란한",
+  "고전적인",
+  "낙관적인",
+  "질서정연한",
+  "극적인"
+ ],
+ "colors": [
+  {
+   "name": "화이트 시티 아이보리",
+   "hex": "#F3F0E6",
+   "role": "주조색"
+  },
+  {
+   "name": "골든 도어웨이 골드",
+   "hex": "#C89B3C",
+   "role": "강조색"
+  },
+  {
+   "name": "그랜드 베이슨 블루",
+   "hex": "#5B829E",
+   "role": "배경색"
+  },
+  {
+   "name": "스태프 스톤 그레이",
+   "hex": "#BFB9AC",
+   "role": "보조색"
+  },
+  {
+   "name": "일렉트릭 옐로우",
+   "hex": "#EED484",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "1871년 대화재 이후 재건된 시카고의 저력을 세계에 과시하고 국가관 및 독립 유흥 구역(미드웨이)이라는 현대 박람회·테마파크 모델을 정립했으나, 설리번은 백색 신고전주의 유행이 미국 고유 현대 건축을 반세기 후퇴시켰다고 1924년 자서전에서 강하게 비판했다.",
+ "tech_context": "석조처럼 보이는 임시 외장재 스태프(석고·시멘트·황마 섬유 혼합)로 초대형 건축군을 단기간에 세웠으며, 테슬라·웨스팅하우스의 교류(AC) 전력 시연과 약 80m(264피트) 높이 대관람차, 머이브리지의 영상 상영관이 미래 기술의 승리를 입증했다.",
+ "preceded_by": [
+  "1876 필라델피아 독립 100주년 박람회",
+  "1889 파리 만국박람회",
+  "보자르 신고전주의"
+ ],
+ "followed_by": [
+  "시티 뷰티풀 운동",
+  "1909 시카고 도시계획",
+  "미술공예운동(아이다호관 영향)"
+ ],
+ "design_lessons": [
+  "조경·수변·처마 높이·축선을 통합한 마스터플랜이 혼잡한 대도시에 강렬한 질서감을 부여함",
+  "임시 재료(스태프)로 거대한 비전을 실증하고 신기술(교류 전기)을 스펙터클로 각인시키는 기획력",
+  "과거 양식의 압도적 대중 인기가 진보적 디자인 혁신을 지연시킬 수 있는 양면성을 인식하기"
+ ],
+ "confidence": "high",
+ "_id": "s466",
+ "_query": "World's Columbian Exposition (1893)",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition",
+  "https://www.britannica.com/biography/Daniel-Burnham/The-Worlds-Columbian-Exposition-of-1893",
+  "https://ferriswheelheritage.org/story/the-original-1893-ferris-wheel"
+ ],
+ "_author": "gemini-web"
+}

@@ -124,3 +124,21 @@ python3 scripts/study/recalc.py exports/design_agent_study.xlsx   # 수식 값 �
 - 같은 날 아르누보 장(38~67쪽) 사진 16장도 `data/books/20c_design_02_art_nouveau.json`에 요약(절 13개, 도판 46점). 인물 44명·주제 17건을 s293~s353으로 추가하고 Gemini 웹으로 리서치(모두 출처 URL 있음).
 - 아르누보 장 이미지: 클리블랜드 미술관 CC0(공개 API) 26점을 드라이브 images 폴더(`an-<번호>.jpg`)와 DB 시트 161~186행에 추가. 메트 API는 `isPublicDomain` 검색 필터가 믿을 수 없고 요청 제한(403)이 잦아서 이번엔 클리블랜드를 썼다.
 - 주의: 엑셀 `작품` 탭의 원본은 `exports/design_agent_artists.xlsx`다. `make_study.py`가 이걸 읽어 study 엑셀을 새로 만들므로, 작품 행은 artists.xlsx에 추가해야 남는다. (미술공예운동 장 메트 작품 20점도 이번에 artists.xlsx에 다시 넣음. 파이프라인은 build_network → export_for_gemini → make_study → recalc 순서로 두 번 돌려야 연결망에 반영된다.)
+
+## 2026-12-23 기계미학 장 (+아르누보 68~69쪽)
+- 기계미학 장(70~97쪽) 사진 14장을 `data/books/20c_design_03_machine_aesthetic.json`에 요약(절 18개, 도판 87점). 책의 이름·연도 오류로 보이는 곳은 `book_errata`에 적음.
+- 아르누보 장은 68~69쪽(가우디)까지 이어져서 기존 `20c_design_02_art_nouveau.json`에 덧붙임(38~69쪽, 도판 55점).
+- 인물 73명·주제 43건을 s354~s469로 추가하고 Gemini 웹으로 리서치.
+- 클리블랜드 CC0 작품 19점: 드라이브 `ma-<번호>.jpg`, DB 시트 187~205행, artists.xlsx `작품` 187~205행. 피카소(1973 사망)·실러(1965 사망)는 미국 밖에서 저작권이 남아 있을 수 있어 뺌.
+- 기계미학은 40 사조에 없어서 책 파일에 `movements`(목록)를 쓰고 `build_network.py`가 이를 읽게 함.
+- 엑셀 `요약`·`서양 디자인사 40`의 개수 수식이 140행까지만 세던 것을 2000행까지로 고침.
+
+## 책 장 추가 순서 (매번 같은 방식)
+1. 사진을 읽고 `data/books/20c_design_NN_<영문>.json` 작성. 책 문장은 옮기지 않고 요약. 앞 장이 이어지면 기존 파일에 덧붙임.
+2. 새 인물·주제만 `subjects.json`에 추가(마지막 id 다음부터, 이름은 영문).
+3. `scripts/research/gemini_web.py js`가 출력한 JS를 로그인된 Gemini 웹 탭에서 실행(6건씩 자동 전송, 한 묶음 2~4분, 탭 2~3개로 나눠도 됨) → 결과를 `gemini_web.py save`로 저장 → `_web` 링크 확인.
+4. 클리블랜드 API(`openaccess-api.clevelandart.org/api/artworks/?q=&cc0=1&has_image=1`)에서 작품을 골라 드라이브 images 폴더에 올림. `create_file`에 `disableConversionToGoogleType: true`가 없으면 구글 문서로 바뀜. 시카고 미술관 API는 403으로 막힘.
+5. DB 시트 images 탭 끝에 행 추가, `exports/design_agent_artists.xlsx` `작품` 탭에도 추가(study 엑셀에 직접 넣으면 사라짐).
+6. `make_study.py` 작업 일지 한 줄 → build_network → export_for_gemini → make_study → recalc를 두 번.
+7. 화이트보드 `elements`의 사조 막대 글자(`<사조>  N장`)를 `작품` 탭의 사조별 개수로 갱신(회색 막대가 처음 채워지면 초록으로, 설명 글의 개수도).
+8. 이 파일과 CLAUDE.md의 건수를 고치고 `claude/design-agent-plan`에 커밋·푸시. PR은 만들지 않음.

@@ -211,7 +211,8 @@ def main(rdir, lex_path, words_path, study_xlsx, out):
         ch = N.node("book_chapter", f"{b['book']} · {b['chapter']}", pages=b.get("pages"),
                     sections=[s["title"] for s in b.get("sections", [])])
         N.link(ch, "part_of", bk, "book")
-        N.link(ch, "covers", N.find(b.get("movement", "")), "book")
+        for mv in b.get("movements") or [b.get("movement", "")]:
+            N.link(ch, "covers", N.find(mv), "book")
         for f in b.get("figures", []):
             wk = N.node("work", f["title"], year=f.get("year") or None, page=f.get("p"))
             mk = N.find(f["maker"])

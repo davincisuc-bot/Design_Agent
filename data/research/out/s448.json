@@ -1,0 +1,145 @@
+{
+ "name_ko": "현대 건축: 국제 전시회 (MoMA 1932)",
+ "name_en": "Modern Architecture: International Exhibition (MoMA 1932)",
+ "type": "주제",
+ "period": "1932년 2월 10일–3월 23일",
+ "start_year": 1932,
+ "end_year": 1932,
+ "origin": "미국 뉴욕 현대미술관(MoMA)",
+ "region": "서양",
+ "fields": [
+  "전시 기획",
+  "건축 비평",
+  "건축",
+  "주거 계획",
+  "출판·타이포그래피"
+ ],
+ "key_people": [
+  "필립 존슨",
+  "헨리-러셀 히치콕",
+  "알프레드 H. 바 주니어",
+  "루이스 멈퍼드",
+  "르 코르뷔지에",
+  "루트비히 미스 반 데어 로에",
+  "발터 그로피우스",
+  "프랭크 로이드 라이트"
+ ],
+ "key_works": [
+  {
+   "title": "Modern Architecture: International Exhibition (전시 도록)",
+   "maker": "Philip Johnson, Henry-Russell Hitchcock",
+   "year": "1932"
+  },
+  {
+   "title": "The International Style: Architecture Since 1922 (단행본)",
+   "maker": "Henry-Russell Hitchcock, Philip Johnson",
+   "year": "1932"
+  },
+  {
+   "title": "Barcelona Pavilion (도록 표지 수록작)",
+   "maker": "Ludwig Mies van der Rohe",
+   "year": "1929"
+  },
+  {
+   "title": "Housing Section (주거 섹션 기획)",
+   "maker": "Lewis Mumford, Henry Wright",
+   "year": "1932"
+  }
+ ],
+ "movement_40": [
+  "국제주의 양식(모던 무브먼트)"
+ ],
+ "summary": "뉴욕 현대미술관(MoMA)에서 알프레드 H. 바 주니어의 지휘 아래 헨리-러셀 히치콕과 필립 존슨이 공동 기획한 역사적 전시로, '국제주의 양식(International Style)'이라는 용어를 정립하고 미국에 유럽 모던 건축을 보급했다. 전시는 동시대의 새 건축 양식을 3대 원칙—덩어리(mass)가 아닌 볼륨(volume), 축 대칭이 아닌 규칙성(regularity), 임의적 부가 장식의 금지—으로 체계화했다. 전시 도록과 동시 출간된 단행본은 20세기 건축의 표준 정전(canon)을 구축하고 MoMA 건축부 설립의 직접적 계기가 되었다.",
+ "visual_traits": {
+  "form": [
+   "매스 대신 경량 볼륨",
+   "평지붕과 캔틸레버",
+   "반복되는 모듈형 직육면체"
+  ],
+  "line": [
+   "비대칭 균형의 규칙선",
+   "수평 띠창의 직선 리듬",
+   "장식 배제 윤곽선"
+  ],
+  "composition": [
+   "고전적 축 대칭 탈피",
+   "평면·사진·모형 비교 전시",
+   "표준화된 3섹션 6실 구성"
+  ],
+  "texture": [
+   "매끈한 평면 벽체",
+   "가벼운 산업 재료 표면",
+   "인쇄물 망점·무채색 사진"
+  ],
+  "material_technique": [
+   "유리·철골·콘크리트 골조",
+   "비내력 경량 커튼월",
+   "흑백 건축 사진 출판",
+   "단순화된 산세리프 도록"
+  ],
+  "light": [
+   "투명 외피의 투과광",
+   "고대비 흑백 건축 사진",
+   "단정한 전시실 균일광"
+  ]
+ },
+ "mood_words": [
+  "규범적인",
+  "명료한",
+  "보편적인",
+  "지적인",
+  "절제된",
+  "형식적인"
+ ],
+ "colors": [
+  {
+   "name": "모마 화이트",
+   "hex": "#F5F5F2",
+   "role": "배경색"
+  },
+  {
+   "name": "모노크롬 블랙",
+   "hex": "#1B1B1D",
+   "role": "주조색"
+  },
+  {
+   "name": "실버 그레이",
+   "hex": "#A6A8AA",
+   "role": "보조색"
+  },
+  {
+   "name": "재킷 레드",
+   "hex": "#B8332A",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "대공황기 미국에서 유럽 아방가르드 건축의 사회적·주거 개혁 맥락은 다소 축소되고 미학적 형식미 중심으로 재편되어 수용되었으며, 이후 전후 미국 기업 빌딩과 글로벌 모던 건축 확산에 막대한 영향을 미쳤다.",
+ "tech_context": "철골·철근콘크리트 골조와 비내력 외피, 대량생산 산업 재료로 가능해진 형태를 흑백 사진·평면도·모형·단행본 출판 매체를 통해 표준화된 시각 코드로 세계에 전파했다.",
+ "preceded_by": [
+  "바우하우스",
+  "데 스테일",
+  "유럽 초기 모더니즘"
+ ],
+ "followed_by": [
+  "국제주의 양식(모던 무브먼트)",
+  "미드센추리 모던(컨템퍼러리 스타일)",
+  "포스트모더니즘"
+ ],
+ "design_lessons": [
+  "산발적인 시대적 흐름을 3가지 핵심 원칙과 이름으로 명명해 강력한 담론으로 정착시키기",
+  "전시·도록·이론서라는 다층 매체 전략으로 디자인 철학의 영향력을 장기화하기",
+  "지역·문화적 맥락을 걸러낸 형식주의가 보편성을 얻는 동시에 획일화의 한계도 낳음을 경계하기"
+ ],
+ "confidence": "high",
+ "_id": "s448",
+ "_query": "Modern Architecture: International Exhibition (MoMA 1932)",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://assets.moma.org/documents/moma_catalogue_2044_300061855.pdf",
+  "https://www.oxfordreference.com/display/10.1093/acref/9780198605683.001.0001/acref-9780198605683-e-0665"
+ ],
+ "_author": "gemini-web"
+}

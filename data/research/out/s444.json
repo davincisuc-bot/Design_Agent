@@ -1,0 +1,151 @@
+{
+ "name_ko": "파비용 드 레스프리 누보",
+ "name_en": "Pavillon de l'Esprit Nouveau",
+ "type": "주제",
+ "period": "1925년 (1926년 철거, 1977년 볼로냐 복원)",
+ "start_year": 1925,
+ "end_year": 1925,
+ "origin": "프랑스 파리 그랑 팔레 뒤편",
+ "region": "서양",
+ "fields": [
+  "주거 건축",
+  "전시 디자인",
+  "가구",
+  "도시계획",
+  "산업 디자인"
+ ],
+ "key_people": [
+  "르 코르뷔지에",
+  "피에르 잔느레",
+  "아메데 오장팡",
+  "폴 데르메",
+  "페르낭 레제",
+  "줄리아노 그레슬레리",
+  "글라우코 그레슬레리",
+  "호세 우브레리"
+ ],
+ "key_works": [
+  {
+   "title": "Pavillon de l'Esprit Nouveau (에스프리 누보 파빌리온)",
+   "maker": "Le Corbusier, Pierre Jeanneret",
+   "year": "1925"
+  },
+  {
+   "title": "Casier Standard (카지에 스탕다르 모듈 수납장)",
+   "maker": "Le Corbusier, Pierre Jeanneret",
+   "year": "1925"
+  },
+  {
+   "title": "Plan Voisin de Paris (파리 부아쟁 계획)",
+   "maker": "Le Corbusier",
+   "year": "1925"
+  },
+  {
+   "title": "Pavillon de l'Esprit Nouveau Replica (볼로냐 복원관)",
+   "maker": "Giuliano Gresleri, Glauco Gresleri, José Oubrerie",
+   "year": "1977"
+  }
+ ],
+ "movement_40": [
+  "국제주의 양식(모던 무브먼트)"
+ ],
+ "summary": "1925년 파리 국제 장식·산업미술 박람회에서 르 코르뷔지에와 피에르 잔느레가 '장식예술의 부정'을 선언하며 선보인 모듈형 주택 모델이다. 장식적 공예품을 내세운 박람회 주류에 맞서 백색 스투코 입방체 안에 대량생산 가구(토네트 209 의자)와 벽면·칸막이 겸용 수납 시스템 '카지에 스탕다르'를 배치하고, 기존 나무가 지붕을 뚫고 자라나는 공중 정원을 구현했다. 함께 전시된 '300만 명을 위한 도시'와 '파리 부아쟁 계획'은 건축에서 가구, 도시로 이어지는 통합 모더니즘의 선언이 되었다.",
+ "visual_traits": {
+  "form": [
+   "단순한 백색 입방체",
+   "이중 높이 개방 거실",
+   "나무가 관통하는 테라스"
+  ],
+  "line": [
+   "명료한 직각 모서리",
+   "수평 띠형 개구부",
+   "모듈 수납 격자선"
+  ],
+  "composition": [
+   "공중 정원 결합 평면",
+   "고정 수납과 가변 공간",
+   "비장식적 기하학 비례"
+  ],
+  "texture": [
+   "매끈한 백색 스투코",
+   "반무광 도장 목재",
+   "크롬 강관 금속 표면"
+  ],
+  "material_technique": [
+   "철근콘크리트 골조·슬래브",
+   "모듈식 카지에 수납장",
+   "산업 규격 대량생산 가구",
+   "실내 폴리크로미 도장"
+  ],
+  "light": [
+   "대형 창을 통한 자연광",
+   "이중 층고의 깊은 채광",
+   "백색 외벽 반사광"
+  ]
+ },
+ "mood_words": [
+  "급진적인",
+  "절제된",
+  "명쾌한",
+  "합리적인",
+  "기하학적인",
+  "선언적인"
+ ],
+ "colors": [
+  {
+   "name": "스투코 화이트",
+   "hex": "#F2F1EC",
+   "role": "주조색"
+  },
+  {
+   "name": "오커 옐로우",
+   "hex": "#C69C4E",
+   "role": "보조색"
+  },
+  {
+   "name": "슬레이트 블루",
+   "hex": "#5B7A94",
+   "role": "강조색"
+  },
+  {
+   "name": "버건디 브라운",
+   "hex": "#7B3F3B",
+   "role": "강조색"
+  },
+  {
+   "name": "내추럴 그레이",
+   "hex": "#8C9092",
+   "role": "배경색"
+  }
+ ],
+ "social_context": "고급 수공예와 장식주의가 지배하던 1925년 박람회에서 르 코르뷔지에는 값비싼 장식을 배제하고 산업 기술로 주거 환경을 혁신하려는 문제의식을 드러냈으며, 그랑 팔레 뒤편 구석 부지에 배정되어 가림막으로 시야가 차단되기도 했으나 미술부 장관의 개입으로 철거 후 7월 18일 정식 개관했다.",
+ "tech_context": "철근콘크리트 슬래브와 기둥의 모듈 구조를 적용하고 75×75×37.5cm 규격의 '카지에 스탕다르'와 기성 산업 가구를 배치해 주거 공간의 표준화·대량생산 가능성을 실증했으며, 1926년 철거된 원작은 1977년 이탈리아 볼로냐에 정밀 복원되었다.",
+ "preceded_by": [
+  "순수주의(퓌리즘)",
+  "잡지 레스프리 누보(1920)",
+  "입체주의"
+ ],
+ "followed_by": [
+  "국제주의 양식(모던 무브먼트)",
+  "빌라 사부아",
+  "유니테 다비타시옹"
+ ],
+ "design_lessons": [
+  "주류 양식과 정반대의 미니멀 프로토타입으로 시대의 논쟁과 담론을 선도하기",
+  "가구·벽·칸막이를 단일 모듈(카지에 스탕다르)로 통합해 공간 활용도를 극대화하기",
+  "기존 자연물(나무)을 없애지 않고 건축 구조 안에 포용해 내외부 경계를 허물기"
+ ],
+ "confidence": "high",
+ "_id": "s444",
+ "_query": "Pavillon de l'Esprit Nouveau",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://www.fondationlecorbusier.fr/oeuvre-architecture/realisations-pavillon-de-lesprit-nouveau-paris-france-1924/",
+  "https://divisare.com/projects/411274-fabio-bascetta-the-replica-of-the-pavillon-de-l-esprit-nouveau",
+  "https://archiveofobjects.net/en/objects/lc20-casier-standard/"
+ ],
+ "_author": "gemini-web"
+}

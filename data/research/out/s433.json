@@ -1,0 +1,168 @@
+{
+ "name_ko": "기계미학",
+ "name_en": "Machine aesthetic",
+ "type": "주제",
+ "period": "1900–1930",
+ "start_year": 1900,
+ "end_year": 1930,
+ "origin": "유럽·미국",
+ "region": "서양",
+ "fields": [
+  "산업디자인",
+  "건축",
+  "회화",
+  "조각",
+  "사진",
+  "무대·퍼포먼스"
+ ],
+ "key_people": [
+  "페르낭 레제",
+  "르 코르뷔지에",
+  "테오 반 되스부르흐",
+  "J. J. P. 아우트",
+  "프란시스 피카비아",
+  "찰스 실러",
+  "오스카어 슐레머",
+  "블라디미르 타틀린"
+ ],
+ "key_works": [
+  {
+   "title": "Machine Turns Quickly",
+   "maker": "Francis Picabia",
+   "year": "1916"
+  },
+  {
+   "title": "Schröder House",
+   "maker": "Gerrit Rietveld",
+   "year": "1924"
+  },
+  {
+   "title": "The Machine Aesthetic (선언문)",
+   "maker": "Fernand Léger",
+   "year": "1924"
+  },
+  {
+   "title": "Villa Savoye",
+   "maker": "Le Corbusier",
+   "year": "1928–1931"
+  },
+  {
+   "title": "Machine Art (MoMA 전시)",
+   "maker": "Philip Johnson (큐레이션)",
+   "year": "1934"
+  }
+ ],
+ "movement_40": [
+  "미래주의",
+  "다다",
+  "구성주의",
+  "데 스테일",
+  "바우하우스",
+  "국제주의 양식(모던 무브먼트)"
+ ],
+ "summary": "20세기 전반 산업화와 대량생산의 물결 속에서 기계의 기하학적 질서, 정밀성, 매끈한 표면, 익명적 아름다움을 시대정신(Zeitgeist)으로 끌어올린 조형 태도다. 페르낭 레제, J. J. P. 아우트, 테오 반 되스부르흐 등은 감상적 표현주의와 과거 장식을 거부하고 자동차·공장·기계 부품 같은 비예술적 사물에서 새로운 미적 원리를 찾았다. 구성주의의 '재료 문화', 데 스테일·바우하우스의 평면·입방체 결합, 1934년 뉴욕 현대미술관(MoMA)의 〈머신 아트〉 전시에 이르기까지 20세기 모던 디자인 전반에 깊은 흔적을 남겼다.",
+ "visual_traits": {
+  "form": [
+   "순수 기하학 도형 결합",
+   "반복되는 원통·톱니 형상",
+   "매끈한 공업 부품 실루엣",
+   "캔틸레버로 열린 평면"
+  ],
+  "line": [
+   "자로 그은 듯 예리한 직선",
+   "정교한 원호와 기어 윤곽",
+   "수평·수직 직교 축선",
+   "규칙적인 리듬 반복선"
+  ],
+  "composition": [
+   "부품 조립식 모듈 구성",
+   "내외부가 열린 투명 공간",
+   "단일 덩어리 해체 배치",
+   "객관적 격자·질서 배열"
+  ],
+  "texture": [
+   "광택 나는 금속·크롬 마감",
+   "이음매 없는 매끈한 표면",
+   "유리·강판의 차가운 질감",
+   "기계 인쇄 같은 균일 도포"
+  ],
+  "material_technique": [
+   "강철 프레임·철근콘크리트",
+   "공장형 판금·유리 조립",
+   "정밀 공작·표준화 생산",
+   "포토·기계적 표면 모사"
+  ],
+  "light": [
+   "매끈한 곡면의 날카로운 반사",
+   "균일하고 객관적인 조도",
+   "투명 유리의 내외부 투과",
+   "크롬·유리의 차가운 광채"
+  ]
+ },
+ "mood_words": [
+  "정밀한",
+  "객관적인",
+  "기하학적인",
+  "현대적인",
+  "차가운",
+  "역동적인"
+ ],
+ "colors": [
+  {
+   "name": "머신 크롬 실버",
+   "hex": "#C4CBD0",
+   "role": "주조색"
+  },
+  {
+   "name": "팩토리 스틸 그레이",
+   "hex": "#5C6670",
+   "role": "보조색"
+  },
+  {
+   "name": "랩 화이트",
+   "hex": "#F2F4F5",
+   "role": "배경색"
+  },
+  {
+   "name": "카본 오일 블랙",
+   "hex": "#1F2326",
+   "role": "보조색"
+  },
+  {
+   "name": "시그널 레드",
+   "hex": "#D1382C",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "자동차·비행기·대형 공장이 일상을 지배하던 전간기(1919–1930년대)에 예술가들은 기계를 찬미(미래주의·구성주의·정밀주의)하거나 냉소·경고(다다·제이컵 엡스타인의 〈암석 드릴〉)하는 양가적 태도로 응답했다. 1930년대 대공황기에는 MoMA의 〈머신 아트〉가 기계 제작물의 통일성·명료함을 찬미한 반면, 루이스 하인 같은 사진가는 기계 뒤의 인간 노동을 환기하며 균형을 찾으려 했다.",
+ "tech_context": "철골 구조가 하중을 감당하면서 벽이 비내력 막으로 해방되었고, 이는 건축의 내외부 경계를 허물며 개방형 공간과 대형 유리를 가능케 했다. 예술과 공연에서도 타틀린의 판금 조립 실험이나 오스카어 슐레머의 기계적 발레처럼 공장 공정과 피스톤 리듬이 직접 창작 방법론으로 흡수되었다.",
+ "preceded_by": [
+  "산업혁명과 대량생산",
+  "독일공작연맹",
+  "입체주의"
+ ],
+ "followed_by": [
+  "국제주의 양식(모던 무브먼트)",
+  "유선형",
+  "하이테크",
+  "미니멀리즘"
+ ],
+ "design_lessons": [
+  "기계 부품이나 공산품의 정교한 비례와 이음매 없는 마감을 관찰하면 장식 없는 상태에서도 강한 조형력을 얻을 수 있다",
+  "기계미학을 표면적 스타일로만 복제(공장·기구 외관 흉내)하지 말고 실제 구조와 작동 논리에서 출발해야 설득력이 유지된다",
+  "효율과 차가운 명료함을 추구할수록 그 시스템을 만들고 사용하는 인간의 감각·노동과의 균형을 잊지 말 것"
+ ],
+ "confidence": "high",
+ "_id": "s433",
+ "_query": "Machine aesthetic",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Machine_aesthetic",
+  "https://journals.openedition.org/etudesphotographiques/3428?lang=en",
+  "https://human.libretexts.org/Bookshelves/Art/Art_Introduction_and_Fundamentals/American_Encounters%3A_Art_History_and_Cultural_Identity_(Miller_Berlo_Wolf_and_Roberts)/04%3A_Late_Colonial_Encounters-_The_New_World_Africa_Asia_and_Europe_1735-1797/16%3A_Social_Visions-_The_Arts_in_the_Depression_years_1929-1941/16.04%3A_Design_and_Architecture_in_the_1930s-_Corporate_Patronage_and_Individual_Genius"
+ ],
+ "_author": "gemini-web"
+}

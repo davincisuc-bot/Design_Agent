@@ -1,0 +1,163 @@
+{
+ "name_ko": "1902 토리노 국제 현대 장식미술 박람회",
+ "name_en": "Turin Exposition 1902",
+ "type": "주제",
+ "period": "1902년 5월 10일–11월 10일",
+ "start_year": 1902,
+ "end_year": 1902,
+ "origin": "이탈리아 토리노 발렌티노 공원",
+ "region": "서양",
+ "fields": [
+  "장식미술",
+  "전시 디자인",
+  "건축",
+  "가구",
+  "공예",
+  "그래픽·포스터",
+  "사진"
+ ],
+ "key_people": [
+  "라이몬도 다론코",
+  "찰스 레니 매킨토시",
+  "마거릿 맥도널드 매킨토시",
+  "카를로 부가티",
+  "페터 베렌스",
+  "월터 크레인",
+  "레오나르도 비스톨피",
+  "프란시스 H. 뉴베리"
+ ],
+ "key_works": [
+  {
+   "title": "박람회 중앙 입구 및 로툰다 파빌리온",
+   "maker": "Raimondo D'Aronco",
+   "year": "1902"
+  },
+  {
+   "title": "Rose Boudoir (장미의 부두아르·스코틀랜드관)",
+   "maker": "Charles Rennie Mackintosh, Margaret Macdonald",
+   "year": "1902"
+  },
+  {
+   "title": "양피지 마감 가구 및 달팽이 방 (Snail Room)",
+   "maker": "Carlo Bugatti",
+   "year": "1902"
+  },
+  {
+   "title": "박람회 공식 포스터",
+   "maker": "Leonardo Bistolfi",
+   "year": "1902"
+  },
+  {
+   "title": "Maison de puissance et de beauté 전실",
+   "maker": "Peter Behrens",
+   "year": "1902"
+  }
+ ],
+ "movement_40": [
+  "아르누보",
+  "글래스고 파",
+  "유겐트슈틸",
+  "빈 분리파·빈 공방"
+ ],
+ "summary": "1902년 5월 10일부터 11월 10일까지 이탈리아 토리노 발렌티노 공원에서 열린 제1회 국제 현대 장식미술 박람회로, 유럽 전역의 아르누보·리버티·유겐트슈틸·글래스고 파의 절정을 한자리에 집결시켰다. '과거 양식의 단순 모방이나 예술성 없는 공산품 배제'라는 엄격한 심사 기준을 내걸어 1925년 파리 박람회의 직접적 선례가 되었다. 라이몬도 다론코의 파빌리온을 배경으로 매킨토시·맥도널드 부부의 '장미의 부두아르', 카를로 부가티의 파격적인 양피지 가구와 '달팽이 방', 페터 베렌스의 전실 등이 국제적 명성을 확립했다.",
+ "visual_traits": {
+  "form": [
+   "곡선·기하학 파빌리온",
+   "원형 로툰다 중앙관",
+   "유기적 달팽이형 방"
+  ],
+  "line": [
+   "우아한 리버티 곡선",
+   "절제된 글래스고 수직선",
+   "기하학적 장식 프리즈"
+  ],
+  "composition": [
+   "중앙관 방사형 국가관",
+   "현대적 방 전체 전시",
+   "가구·벽화 통합 연출"
+  ],
+  "texture": [
+   "매끈한 양피지 가구면",
+   "채색 석고 부조 패널",
+   "광택 황동·구리 장식"
+  ],
+  "material_technique": [
+   "양피지·목재·황동 가구",
+   "석고 장식 벽면 패널",
+   "자수·직물 실내 연출",
+   "임시 가설 파빌리온"
+  ],
+  "light": [
+   "화사한 파빌리온 자연광",
+   "밝은 실내 반사톤",
+   "부드러운 장미빛 색조"
+  ]
+ },
+ "mood_words": [
+  "화려한",
+  "독창적인",
+  "이국적인",
+  "우아한",
+  "실험적인",
+  "시적인"
+ ],
+ "colors": [
+  {
+   "name": "파치먼트 아이보리",
+   "hex": "#EAE0CC",
+   "role": "주조색"
+  },
+  {
+   "name": "로즈 핑크",
+   "hex": "#C98D91",
+   "role": "강조색"
+  },
+  {
+   "name": "리버티 세이지",
+   "hex": "#7E9480",
+   "role": "보조색"
+  },
+  {
+   "name": "브라스 골드",
+   "hex": "#B8934A",
+   "role": "강조색"
+  },
+  {
+   "name": "플래스터 화이트",
+   "hex": "#F1EFEA",
+   "role": "배경색"
+  }
+ ],
+ "social_context": "토리노 예술가 협회와 지역 공공 인사들이 이탈리아 건축과 장식미술의 혁신을 촉진하고자 개최했으며, 동반 잡지 'L'Arte decorativa moderna'가 함께 창간되고 사진·영화·자동차관까지 아우르며 새로운 세기의 국제 디자인 무대를 열었다.",
+ "tech_context": "중앙 건물에서 국가·주제별 파빌리온이 방사형으로 뻗어 나가는 배치 개념은 1907년 베니스 비엔날레 최초의 파빌리온에 앞선 것이었으며, 양피지·황동·석고·직물 등 다채로운 공예 기술과 초기 예술 사진·자동차가 함께 전시되었다.",
+ "preceded_by": [
+  "미술공예운동",
+  "아르누보",
+  "글래스고 파",
+  "다름슈타트 예술가촌"
+ ],
+ "followed_by": [
+  "빈 공방",
+  "독일공작연맹",
+  "1925 파리 국제 현대 장식·산업미술 박람회",
+  "아르데코"
+ ],
+ "design_lessons": [
+  "'과거 모방 금지' 같은 단호한 전시 기준이 새로운 현대 조형 언어의 탄생과 확산을 앞당김",
+  "개별 오브제 진열을 넘어 '현대적 방 전체'를 통합 전시해 공간 디자인의 설득력을 높이기",
+  "유기적 장식(부가티·리버티)과 절제된 기하학(매킨토시·베렌스)이 교차하며 다음 세대 모더니즘을 촉발함"
+ ],
+ "confidence": "high",
+ "_id": "s455",
+ "_query": "Turin Exposition 1902",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Prima_Esposizione_Internazionale_d%27Arte_Decorativa_Moderna",
+  "https://www.mackintosh-architecture.gla.ac.uk/catalogue/freetext/display/?rs=2&xml=des&q=jessie%20king",
+  "https://www.sothebys.com/en/buy/auction/2023/important-design-2/an-important-dressing-table-and-chair"
+ ],
+ "_author": "gemini-web"
+}

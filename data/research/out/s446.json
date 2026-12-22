@@ -1,0 +1,150 @@
+{
+ "name_ko": "메종 드 베르 (유리의 집)",
+ "name_en": "Maison de Verre",
+ "type": "주제",
+ "period": "1928–1932",
+ "start_year": 1928,
+ "end_year": 1932,
+ "origin": "프랑스 파리 7구 생기욤가 31번지",
+ "region": "서양",
+ "fields": [
+  "건축",
+  "실내 디자인",
+  "금속 공예",
+  "산업 디자인",
+  "조명"
+ ],
+ "key_people": [
+  "피에르 샤로",
+  "베르나르 베이버트",
+  "루이 달베",
+  "장 달사스",
+  "돌리 샤로",
+  "로버트 루빈"
+ ],
+ "key_works": [
+  {
+   "title": "Maison de Verre (유리의 집)",
+   "maker": "Pierre Chareau, Bernard Bijvoet, Louis Dalbet",
+   "year": "1928–1932"
+  },
+  {
+   "title": "Nevada Glass Lens-Block Wall (네바다 유리 블록 외벽)",
+   "maker": "Pierre Chareau, Bernard Bijvoet",
+   "year": "1928–1932"
+  },
+  {
+   "title": "Rotating Perforated Metal Screen (회전식 타공 금속 스크린)",
+   "maker": "Pierre Chareau, Louis Dalbet",
+   "year": "1928–1932"
+  },
+  {
+   "title": "Maison de Verre Model (유리의 집 모형)",
+   "maker": "Pierre Chareau",
+   "year": "1927–1931"
+  }
+ ],
+ "movement_40": [
+  "국제주의 양식(모던 무브먼트)",
+  "하이테크"
+ ],
+ "summary": "산부인과 의사 장 달사스의 진료소와 자택을 결합해 파리에 지은 건축물로, 상층부 노령 세입자의 이주 거부를 계기로 아래 3개 층만 철거하고 기존 최상층을 철골로 떠받친 채 반투명 유리 블록 주택을 끼워 넣은 수작이다. 피에르 샤로와 네덜란드 건축가 베르나르 베이버트가 설계하고 금속공예가 루이 달베가 정교한 가동 설비를 현장에서 제작했다. 노출된 리벳 철골, 타공 금속판, 고무 타일 바닥, 회전 스크린과 접이식 계단 등 '수공예로 만든 기계' 미학은 훗날 하이테크 건축의 직계 선구가 되었다.",
+ "visual_traits": {
+  "form": [
+   "기존 상층부 아래 삽입",
+   "이중 높이 중앙 살롱",
+   "거대한 반투명 빛의 막"
+  ],
+  "line": [
+   "격자형 유리 블록 배열",
+   "노출 철골 H빔 선",
+   "기계식 힌지·레일 선"
+  ],
+  "composition": [
+   "진료소·주거 가변 동선",
+   "회전 스크린 공간 분할",
+   "좌우 양면 채광 대칭"
+  ],
+  "texture": [
+   "돌기형 고무 바닥 타일",
+   "올록볼록 반투명 유리",
+   "타공 철판과 리벳 질감"
+  ],
+  "material_technique": [
+   "네바다 유리 렌즈 블록",
+   "노출 리벳·도장 철골",
+   "맞춤형 가동 금속 설비",
+   "산업용 중량 조명 기구"
+  ],
+  "light": [
+   "낮의 은은한 실내 확산광",
+   "밤의 등불 같은 발광 외벽",
+   "프라이버시 유지 채광"
+  ]
+ },
+ "mood_words": [
+  "투명한",
+  "기계적인",
+  "정교한",
+  "실험적인",
+  "발광하는",
+  "독창적인"
+ ],
+ "colors": [
+  {
+   "name": "반투명 글래스",
+   "hex": "#C8D6D4",
+   "role": "주조색"
+  },
+  {
+   "name": "광명단 오렌지",
+   "hex": "#C65132",
+   "role": "강조색"
+  },
+  {
+   "name": "블랙 슬레이트",
+   "hex": "#2B2D30",
+   "role": "보조색"
+  },
+  {
+   "name": "러버 그레이",
+   "hex": "#7E8182",
+   "role": "배경색"
+  },
+  {
+   "name": "살롱 블루",
+   "hex": "#355C8C",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "기존 건물 최상층 세입자가 퇴거를 거부하는 극한의 도심 조건에서 탄생했으며, 제2차 세계대전 당시에는 벽면의 투명성 덕분에 독일군 징발을 피해 원형을 유지했고 2022년 달사스 가문 아카이브가 퐁피두 센터에 기증되었다.",
+ "tech_context": "네바다 유리 블록과 철골 골조, 광명단 도장 기둥(외측 플랜지는 검은 슬레이트 마감), 고무 바닥재 등 산업 자재에 장인 루이 달베의 맞춤형 회전 스크린·수납 계단 공예 기술이 결합되었다.",
+ "preceded_by": [
+  "아르데코",
+  "프랑스 현대예술가연합(UAM) 형성기",
+  "국제주의 양식(모던 무브먼트)"
+ ],
+ "followed_by": [
+  "하이테크",
+  "브루탈리즘",
+  "현대 가변형 인테리어"
+ ],
+ "design_lessons": [
+  "주어진 공간적 제약(상층부 보존)을 창의적 구조 해법과 강렬한 정체성으로 반전시키기",
+  "고정된 벽 대신 회전·슬라이딩 설비로 공적(진료소)과 사적(주거) 기능을 시간대별로 전환하기",
+  "산업 재료의 솔직한 노출과 장인의 정밀한 디테일이 서로 배타적이지 않음을 증명하기"
+ ],
+ "confidence": "high",
+ "_id": "s446",
+ "_query": "Maison de Verre",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Maison_de_Verre",
+  "https://www.centrepompidou.fr/en/pompidou-plus/plus/magazine/article/the-secret-history-of-the-maison-de-verre-a-masterpiece-of-modern-architecture",
+  "https://www.studiomatrx.org/architecture-canon/maison-de-verre"
+ ],
+ "_author": "gemini-web"
+}

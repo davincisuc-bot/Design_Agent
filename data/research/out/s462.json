@@ -1,0 +1,172 @@
+{
+ "name_ko": "프레리 학파",
+ "name_en": "Prairie School",
+ "type": "사조",
+ "period": "1890년대 후반–1920년대 후반",
+ "start_year": 1896,
+ "end_year": 1929,
+ "origin": "미국 일리노이주 시카고 및 중서부",
+ "region": "서양",
+ "fields": [
+  "주거 건축",
+  "건축",
+  "실내 디자인",
+  "스테인드글라스",
+  "가구"
+ ],
+ "key_people": [
+  "프랭크 로이드 라이트",
+  "조지 그랜트 엘름슬리",
+  "월터 벌리 그리핀",
+  "매리언 머호니 그리핀",
+  "조지 W. 마허",
+  "드와이트 힐드 퍼킨스",
+  "로버트 C. 스펜서 주니어",
+  "배리 번"
+ ],
+ "key_works": [
+  {
+   "title": "Ward Willits House (워드 윌리츠 하우스)",
+   "maker": "Frank Lloyd Wright",
+   "year": "1901"
+  },
+  {
+   "title": "Darwin Martin House (다윈 마틴 하우스)",
+   "maker": "Frank Lloyd Wright",
+   "year": "1903–1905"
+  },
+  {
+   "title": "Unity Temple (유니티 템플)",
+   "maker": "Frank Lloyd Wright",
+   "year": "1905–1908"
+  },
+  {
+   "title": "Frederick C. Robie House (로비 하우스)",
+   "maker": "Frank Lloyd Wright",
+   "year": "1906–1910"
+  },
+  {
+   "title": "Merchants National Bank (머천츠 내셔널 은행)",
+   "maker": "Purcell and Elmslie",
+   "year": "1912"
+  },
+  {
+   "title": "Purcell House (퍼셀 하우스)",
+   "maker": "Purcell and Elmslie",
+   "year": "1913"
+  },
+  {
+   "title": "Stinson Memorial Library (스틴슨 기념 도서관)",
+   "maker": "Walter Burley Griffin",
+   "year": "1913–1914"
+  }
+ ],
+ "movement_40": [
+  "미술공예운동",
+  "유기적 디자인"
+ ],
+ "summary": "1890년대 후반 시카고에서 프랭크 로이드 라이트와 동료 건축가들이 주도한 미국 중서부 특유의 근대 건축 사조로, 광활한 대초원 지평선에 호응하는 낮고 수평적인 비례가 핵심이다. 깊은 처마와 캔틸레버 지붕, 연속된 기하학적 스테인드글라스 창, 가공을 절제한 자연 소재와 따뜻한 어스 톤으로 건물을 대지 위에 자연스럽게 안착시켰다. 주거뿐만 아니라 은행·도서관·교회 등으로 확장되며 이후 미국 랜치 하우스와 현대 유기적 건축의 뿌리가 되었다.",
+ "visual_traits": {
+  "form": [
+   "낮고 긴 수평 매스",
+   "깊이 돌출된 캔틸레버 지붕",
+   "수직 벽돌 굴뚝의 중심축"
+  ],
+  "line": [
+   "강조된 수평 지붕선",
+   "기하학적 납선 창호 패턴",
+   "직선 위주의 절제 윤곽"
+  ],
+  "composition": [
+   "개방형 실내외 연계 평면",
+   "중심 난로 방사 배치",
+   "외부 풍경으로 여는 시선"
+  ],
+  "texture": [
+   "가공을 줄인 천연 목재",
+   "거친 벽돌과 석재 질감",
+   "반투명 색유리 표면"
+  ],
+  "material_technique": [
+   "오팔·성당 유리 납선 세공",
+   "자연색 마감 벽돌 조적",
+   "목재·구리 포일 창호 공예",
+   "철근콘크리트 구조 실험"
+  ],
+  "light": [
+   "깊은 처마 아래 은은한 음영",
+   "색유리로 걸러진 따뜻한 채광",
+   "긴 띠창의 외부 시선 유도"
+  ]
+ },
+ "mood_words": [
+  "수평적인",
+  "안온한",
+  "자연스러운",
+  "기하학적인",
+  "토속적인",
+  "조화로운"
+ ],
+ "colors": [
+  {
+   "name": "어스 브라운",
+   "hex": "#7A5538",
+   "role": "주조색"
+  },
+  {
+   "name": "프레리 앰버",
+   "hex": "#C88A32",
+   "role": "강조색"
+  },
+  {
+   "name": "프레리 그린",
+   "hex": "#5C6F47",
+   "role": "보조색"
+  },
+  {
+   "name": "오크 우드",
+   "hex": "#A98153",
+   "role": "보조색"
+  },
+  {
+   "name": "웜 샌드",
+   "hex": "#E2D6BE",
+   "role": "배경색"
+  },
+  {
+   "name": "뮤티드 블루",
+   "hex": "#6D899B",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "1896년 시카고 스타인웨이 홀의 공유 작업실에 모인 젊은 건축가들의 활발한 교류에서 본격화되었으며, 유럽 양식 모방을 넘어 초월주의 철학과 미술공예운동에 바탕을 둔 미국 고유 미학을 추구했다.",
+ "tech_context": "일본 건축과 우키요에 판화의 공간감에서 영감을 받아 낮은 천장과 띠형 창호로 외부 조망을 유도했고, 납선(lead came)과 구리 포일 기법의 프레리 스타일 스테인드글라스('빛의 스크린')로 자연광을 정교하게 조절했다.",
+ "preceded_by": [
+  "미술공예운동",
+  "시카고 학파",
+  "일본 건축·우키요에 판화"
+ ],
+ "followed_by": [
+  "유기적 디자인",
+  "우소니안 주택",
+  "미국 랜치 하우스"
+ ],
+ "design_lessons": [
+  "지역의 지형·수평선·기후를 조형의 출발점으로 삼아 장소에 소속되는 디자인 구현하기",
+  "가공을 덜어낸 재료 본연의 질감과 따뜻한 자연색 팔레트로 시간의 깊이를 확보하기",
+  "낮은 천장과 긴 띠창의 대비처럼 실내 공간의 비례 자체로 사용자의 시선과 동선 유도하기"
+ ],
+ "confidence": "high",
+ "_id": "s462",
+ "_query": "Prairie School",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Prairie_School",
+  "https://www.artsy.net/article/artsy-editorial-understanding-frank-lloyd-wright-5-key-works",
+  "https://www.prairieschoolarchitecture.com/"
+ ],
+ "_author": "gemini-web"
+}

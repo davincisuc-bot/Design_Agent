@@ -1,0 +1,156 @@
+{
+ "name_ko": "1876 필라델피아 독립 100주년 박람회",
+ "name_en": "Centennial Exposition (1876)",
+ "type": "주제",
+ "period": "1876년 5월 10일–11월 10일",
+ "start_year": 1876,
+ "end_year": 1876,
+ "origin": "미국 펜실베이니아주 필라델피아 페어마운트 공원",
+ "region": "서양",
+ "fields": [
+  "전시 디자인",
+  "산업 기계·공학",
+  "건축",
+  "공예·장식미술",
+  "가구"
+ ],
+ "key_people": [
+  "조지 헨리 코를리스",
+  "헤르만 J. 슈바르츠만",
+  "헨리 페티트",
+  "조셉 M. 윌슨",
+  "제임스 H. 윈드림",
+  "알렉산더 그레이엄 벨"
+ ],
+ "key_works": [
+  {
+   "title": "Corliss Centennial Steam Engine (코를리스 증기기관)",
+   "maker": "George Henry Corliss",
+   "year": "1876"
+  },
+  {
+   "title": "Main Exhibition Building (중앙 전시관)",
+   "maker": "Henry Pettit, Joseph M. Wilson",
+   "year": "1876"
+  },
+  {
+   "title": "Machinery Hall (기계관)",
+   "maker": "Henry Pettit, Joseph M. Wilson",
+   "year": "1876"
+  },
+  {
+   "title": "Memorial Hall (기념관·미술관)",
+   "maker": "Herman J. Schwarzmann",
+   "year": "1876"
+  },
+  {
+   "title": "Agricultural Hall (농업관)",
+   "maker": "James H. Windrim",
+   "year": "1876"
+  },
+  {
+   "title": "Horticultural Hall (원예관)",
+   "maker": "Herman J. Schwarzmann",
+   "year": "1876"
+  }
+ ],
+ "movement_40": [],
+ "summary": "미국 독립선언 100주년을 기념해 필라델피아 페어마운트 공원에서 열린 미국 최초의 공식 만국박람회로, 약 1,000만 명이 방문하고 200여 개 건물이 세워졌다. 박람회의 심장이던 기계관 중앙에는 높이 약 14m(45피트), 무게 650톤, 1,400마력의 거대한 코를리스 증기기관이 위용을 뽐내며 지하 축을 통해 약 800대의 기계를 동시 가동했다. 동시에 일본 디자인과 영국 개혁(이스트레이크) 가구가 미국 대중에 처음 폭넓게 소개되며 산업 강국의 부상과 빅토리아 후기 장식 개혁을 동시에 이끌었다.",
+ "visual_traits": {
+  "form": [
+   "거대한 이중 증기기관 골조",
+   "직경 9m 회전 플라이휠",
+   "보자르 돔형 석조 미술관"
+  ],
+  "line": [
+   "정밀한 기어와 크랭크 직선",
+   "장대한 철골 지붕 트러스선",
+   "모듈식 전시홀 반복 격자"
+  ],
+  "composition": [
+   "기계관 중앙 동력원 집중",
+   "200여 개 분산 파빌리온",
+   "대칭 아케이드와 코너 정자"
+  ],
+  "texture": [
+   "어두운 주철·강철 금속면",
+   "연마된 황동 부품 광택",
+   "석조·목재·유리 복합 마감"
+  ],
+  "material_technique": [
+   "1,400마력 대형 회전 증기기관",
+   "지하 동력 샤프트 배분망",
+   "초대형 철골·유리 조립 홀",
+   "정밀 자동 나사 가공 기계"
+  ],
+  "light": [
+   "유리·철골 천창 자연 채광",
+   "기계관 내부 수평 광선",
+   "금속 기계 표면의 은은한 반사"
+  ]
+ },
+ "mood_words": [
+  "웅장한",
+  "기계적인",
+  "경이로운",
+  "산업적인",
+  "진보적인",
+  "절충적인"
+ ],
+ "colors": [
+  {
+   "name": "아이언 블랙",
+   "hex": "#26282B",
+   "role": "주조색"
+  },
+  {
+   "name": "메모리얼 스톤 그레이",
+   "hex": "#ABA69B",
+   "role": "배경색"
+  },
+  {
+   "name": "머시너리 브론즈",
+   "hex": "#7B5C3E",
+   "role": "보조색"
+  },
+  {
+   "name": "브라스 골드",
+   "hex": "#C49B47",
+   "role": "강조색"
+  },
+  {
+   "name": "빅토리안 레드",
+   "hex": "#8E362F",
+   "role": "강조색"
+  }
+ ],
+ "social_context": "남북전쟁 이후 급성장한 미국이 유럽에 버금가는 산업·무역 강국임을 국제 사회에 입증한 계기가 되었으며, 알렉산더 그레이엄 벨의 전화기 첫 공개 시연과 자유의 여신상 오른팔·횃불 전시 등으로 대중적 열광을 모았다.",
+ "tech_context": "당대 세계 최대 규모였던 메인 홀과 높이 45피트·플라이휠 직경 30피트의 코를리스 증기기관, 자동 나사 제조기 등 제2차 산업혁명 기술이 집결했으며, 폐막 후 코를리스 기관은 풀먼사 공장으로 옮겨졌고 현존 주요 건물은 메모리얼 홀뿐이다.",
+ "preceded_by": [
+  "1851 런던 수정궁 박람회",
+  "제2차 산업혁명"
+ ],
+ "followed_by": [
+  "미국 탐미주의·이스트레이크 양식",
+  "1893 시카고 콜럼버스 세계박람회",
+  "시카고 학파"
+ ],
+ "design_lessons": [
+  "거대한 산업 기계(코를리스 엔진) 자체를 전시의 핵심 조형물이자 시대의 상징으로 격상시키기",
+  "국제 박람회가 이질적 미학(일본 공예·영국 개혁 가구)을 대중에게 이식하는 문화 교류의 촉매가 됨",
+  "박람회용 대규모 임시 시설과 영구 유산(메모리얼 홀)의 역할과 예산 구조를 초기에 분리 설계하기"
+ ],
+ "confidence": "high",
+ "_id": "s467",
+ "_query": "Centennial Exposition (1876)",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://en.wikipedia.org/wiki/Centennial_Exposition",
+  "https://collaborativehistory.gse.upenn.edu/stories/history-making-event-west-philadelphia",
+  "https://energyhistory.yale.edu/william-dean-howells-describes-the-corliss-steam-engine-american-centennial-exhibition-1876/"
+ ],
+ "_author": "gemini-web"
+}

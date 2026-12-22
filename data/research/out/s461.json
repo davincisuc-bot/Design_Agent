@@ -1,0 +1,169 @@
+{
+ "name_ko": "런던 지하철 디자인 시스템",
+ "name_en": "London Underground design",
+ "type": "주제",
+ "period": "1908–1940 (현재까지 계승)",
+ "start_year": 1908,
+ "end_year": 1940,
+ "origin": "영국 런던",
+ "region": "서양",
+ "fields": [
+  "기업 아이덴티티(CI)",
+  "타이포그래피",
+  "정보 디자인·지도",
+  "포스터·그래픽",
+  "건축",
+  "직물·실내 디자인"
+ ],
+ "key_people": [
+  "프랭크 픽",
+  "에드워드 존스턴",
+  "해리 벡",
+  "찰스 홀든",
+  "에드워드 맥나이트 카우퍼",
+  "이니드 마르크스",
+  "매리언 돈",
+  "폴 내시"
+ ],
+ "key_works": [
+  {
+   "title": "Underground Roundel (라운델 심벌)",
+   "maker": "UERL / Edward Johnston",
+   "year": "1908 / 1919 개선"
+  },
+  {
+   "title": "Johnston Sans (존스턴 산스 서체)",
+   "maker": "Edward Johnston",
+   "year": "1916"
+  },
+  {
+   "title": "Diagrammatic Tube Map (위상학 노선도)",
+   "maker": "Harry Beck",
+   "year": "1931 설계 / 1933 발행"
+  },
+  {
+   "title": "55 Broadway Headquarters (본사 건물)",
+   "maker": "Charles Holden",
+   "year": "1927–1929"
+  },
+  {
+   "title": "Piccadilly Line Extension Stations (아노스 그로브 등)",
+   "maker": "Charles Holden",
+   "year": "1931–1933"
+  },
+  {
+   "title": "Underground Poster Campaign (포스터 시리즈)",
+   "maker": "Edward McKnight Kauffer",
+   "year": "1915–1937"
+  },
+  {
+   "title": "Shield Moquette Pattern (좌석 모케트 직물)",
+   "maker": "Enid Marx",
+   "year": "1949"
+  }
+ ],
+ "movement_40": [
+  "국제주의 양식(모던 무브먼트)",
+  "아르데코",
+  "미술공예운동"
+ ],
+ "summary": "홍보 담당관이자 훗날 런던 트랜스포트 최고경영자가 된 프랭크 픽의 아트 디렉션 아래 약 20여 년간 구축된 세계 최초의 통합 기업 아이덴티티(CI) 및 공공 교통 디자인 시스템이다. 에드워드 존스턴의 휴머니스트 산세리프 서체(1916)와 정제된 라운델 심벌(1919), 해리 벡의 전기 회로도식 노선도(1933), 찰스 홀든의 모더니즘 역사 건축과 설비, 아방가르드 포스터와 좌석 모케트 직물까지 모든 접점을 하나의 규칙으로 통합했다. '사물의 선함을 판가름하는 기준은 쓰임에 대한 적합성'이라는 픽의 철학은 현대 웨이파인딩과 공공 브랜딩의 교과서가 되었다.",
+ "visual_traits": {
+  "form": [
+   "붉은 원과 파란 막대 심벌",
+   "기하학적 역사 매스·드럼홀",
+   "마름모꼴 점의 활자 형태"
+  ],
+  "line": [
+   "수평·수직·45도 노선 선",
+   "고정 비례의 단단한 윤곽선",
+   "명쾌한 휴머니스트 획 비례"
+  ],
+  "composition": [
+   "지리 대신 연결성 위상 배치",
+   "건축·간판·인쇄 통일 그리드",
+   "포스터와 표준 틀의 조화"
+  ],
+  "texture": [
+   "에나멜 표지판 광택 마감",
+   "내구성 강한 모케트 직물",
+   "벽돌·트래버틴·청동 마감"
+  ],
+  "material_technique": [
+   "전용 활자체 개발·규격화",
+   "위상학 다이어그램 지도 제작",
+   "역사 조명·휴지통 일괄 설계",
+   "기하학 패턴 직조 모케트"
+  ],
+  "light": [
+   "승강장 간접 조명 연출",
+   "밝은 매표홀 자연 채광",
+   "고대비 적·청 시인성 강조"
+  ]
+ },
+ "mood_words": [
+  "체계적인",
+  "명쾌한",
+  "아이코닉한",
+  "신뢰감있는",
+  "현대적인",
+  "공공적인"
+ ],
+ "colors": [
+  {
+   "name": "라운델 레드",
+   "hex": "#C82B24",
+   "role": "강조색"
+  },
+  {
+   "name": "라운델 블루",
+   "hex": "#1B3B7B",
+   "role": "주조색"
+  },
+  {
+   "name": "스테이션 브릭",
+   "hex": "#8A4535",
+   "role": "보조색"
+  },
+  {
+   "name": "트래버틴 베이지",
+   "hex": "#D8CCB6",
+   "role": "배경색"
+  },
+  {
+   "name": "브론즈 브라운",
+   "hex": "#584634",
+   "role": "보조색"
+  }
+ ],
+ "social_context": "서로 다른 회사들이 난립하던 런던 지하철을 통합한 뒤 승객의 이용 편의를 높이고 비혼잡 시간대 탑승을 장려하며, 지하철역을 시민 누구나 유럽 모더니즘 포스터를 감상하는 열린 갤러리로 변모시켰다.",
+ "tech_context": "전용 서체(존스턴 산스→뉴 존스턴→존스턴100), 모든 크기에 대응하는 정밀 비례 라운델, 실제 지리를 과감히 생략하고 환승·정거장 관계만 남긴 해리 벡의 다이어그램 지도, 건축 설비와 휴지통까지 표준화한 총체적 시스템 설계가 결합되었다.",
+ "preceded_by": [
+  "미술공예운동",
+  "영국 초기 철도 타이포그래피·포스터",
+  "레슬리 그린의 붉은 타일 역사"
+ ],
+ "followed_by": [
+  "현대 기업 아이덴티티(CI)",
+  "국제 교통 웨이파인딩 시스템",
+  "스위스 국제 타이포 양식"
+ ],
+ "design_lessons": [
+  "서체·심벌·지도·건축·쓰레기통까지 모든 사용자 접점을 단일 규칙과 철학으로 묶는 CI 사고",
+  "지리적 사실보다 사용자가 실제로 필요한 정보(노선 연결·환승)를 우선시하는 정보 디자인 원칙",
+  "엄격한 시스템의 틀을 지키면서도 다양한 포스터·패턴 작가의 개성을 포용하는 균형감"
+ ],
+ "confidence": "high",
+ "_id": "s461",
+ "_query": "London Underground design",
+ "_kind": "topic",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 기계미학(70-97쪽)"
+ ],
+ "_web": [
+  "https://www.thegraphicdesignschool.com/design-history/london-underground-typography/",
+  "https://www.ltmuseum.co.uk/collections/stories/people/charles-holden-london-transports-architect",
+  "https://www.artic.edu/articles/755/birth-of-the-london-underground-posters"
+ ],
+ "_author": "gemini-web"
+}

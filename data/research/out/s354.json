@@ -1,0 +1,138 @@
+{
+ "name_ko": "폴 리에나르",
+ "name_en": "Paul Liénard",
+ "role": "디자이너",
+ "years": "1849–미상",
+ "start_year": 1849,
+ "end_year": null,
+ "nationality": "프랑스",
+ "region": "서양",
+ "fields": [
+  "주얼리",
+  "금속공예",
+  "에나멜 공예"
+ ],
+ "movements": [
+  "아르누보"
+ ],
+ "movement_40": [
+  "아르누보"
+ ],
+ "summary": "프랑스의 아르누보 보석 디자이너로, 1905년경부터 자연에서 영감을 받은 생동감 있는 장신구로 비평가들의 주목을 받았다. 해초, 날개 달린 딱정벌레, 사과꽃, 여성 얼굴 등 유기적 모티프를 금과 뿔, 문스톤, 마베 진주, 투광 에나멜로 정교하게 결합했다. 전면뿐 아니라 브로치 뒷면까지 숨은 각인 장식을 새기는 등 공예적 완성도가 높은 것이 특징이다.",
+ "visual_traits": {
+  "form": [
+   "유기적 곤충 형태",
+   "휘어진 해초 실루엣",
+   "조각적 꽃잎 볼륨",
+   "부드러운 타원 프레임"
+  ],
+  "line": [
+   "유려한 타원 줄기선",
+   "세밀한 잎맥 각인선",
+   "대칭을 비튼 곡선"
+  ],
+  "composition": [
+   "중심 진주 강조",
+   "좌우 겹침 배치",
+   "대칭적 날개 전개"
+  ],
+  "texture": [
+   "질감 준 금 표면",
+   "부드러운 진주 광택",
+   "조각된 뿔 결"
+  ],
+  "material_technique": [
+   "플리카주르 에나멜",
+   "뿔 조각 기법",
+   "금 주조 및 각인",
+   "시드펄·시트린 세팅"
+  ],
+  "light": [
+   "투명 에나멜 투광",
+   "은은한 유백색 반사",
+   "잔잔한 로즈컷 광채"
+  ]
+ },
+ "mood_words": [
+  "유기적인",
+  "신비로운",
+  "섬세한",
+  "몽환적인",
+  "우아한",
+  "생동감 있는"
+ ],
+ "colors": [
+  {
+   "name": "앤티크 골드",
+   "hex": "#C8A45D",
+   "role": "주조색"
+  },
+  {
+   "name": "시트린 호박색",
+   "hex": "#D99B26",
+   "role": "강조색"
+  },
+  {
+   "name": "오팔빛 문스톤",
+   "hex": "#D6DFE6",
+   "role": "보조색"
+  },
+  {
+   "name": "마베 진주 크림",
+   "hex": "#F1EAE0",
+   "role": "배경색"
+  },
+  {
+   "name": "에나멜 딥 틸",
+   "hex": "#3D736B",
+   "role": "강조색"
+  }
+ ],
+ "key_works": [
+  {
+   "title": "Winged Beetle Pendent Necklace/Brooch (날개 달린 딱정벌레 펜던트 목걸이 겸 브로치)",
+   "year": "약 1905",
+   "note": "시트린, 플리카주르 에나멜, 시드펄, 다이아몬드와 금을 조합한 곤충 모티프 장신구"
+  },
+  {
+   "title": "Seaweed Brooch (해초 브로치)",
+   "year": "약 1908",
+   "note": "중앙 마베 진주를 두 다발의 금 주조 해초 잎이 감싸며 뒷면에도 각인 장식을 새긴 작품(보스턴 미술관 소장)"
+  },
+  {
+   "title": "Horn and Gold Tiara with Apple Blossoms (뿔과 금의 사과꽃 티아라)",
+   "year": "미상",
+   "note": "조각한 뿔 잎과 사과꽃, 다이아몬드 수술, 질감을 살린 금을 결합한 아르누보 티아라"
+  },
+  {
+   "title": "Moonstone, Diamond, Pearl and Enamel Brooch (문스톤 여인 얼굴 브로치)",
+   "year": "미상",
+   "note": "조각된 문스톤 여성 얼굴을 유백색 에나멜, 다이아몬드, 진주로 감싼 브로치"
+  }
+ ],
+ "social_context": "19세기 말~20세기 초 파리의 아르누보 전성기 속에서 귀금속을 부의 과시 수단이 아닌 예술 작품으로 바라보는 흐름이 확산되었다. 폴 리에나르는 당시 주목받은 프랑스 아르누보 주얼러 중 한 명으로 자연주의 미학을 장신구에 구현했다.",
+ "tech_context": "금속 틀 사이에 배경 없는 투명 에나멜을 채워 스테인드글라스처럼 빛을 통과시키는 플리카주르(plique-à-jour) 기법과 뿔 조각, 정밀 금 주조·각인 기술이 활발히 쓰였다. 다이아몬드나 최고급 유색석 대신 시트린, 문스톤, 마베 진주, 뿔 같은 재료를 색채와 질감 중심으로 조합하는 실험이 가능해졌다.",
+ "influenced_by": [
+  "아르누보",
+  "자연주의 장식"
+ ],
+ "influenced": [],
+ "design_lessons": [
+  "보석의 환금성보다 뿔·문스톤·시트린처럼 색감과 질감이 맞물리는 소재 조합으로 디자인 개성을 높인다.",
+  "브로치 뒷면의 각인 장식처럼 보이지 않는 면까지 완성도를 챙겨 사용자 경험을 깊게 만든다.",
+  "딱정벌레나 해초 같은 비주류 자연 소재도 타원형 구도와 투광 기법을 거치면 우아한 장식으로 승화된다."
+ ],
+ "confidence": "medium",
+ "_id": "s354",
+ "_query": "Paul Liénard",
+ "_kind": "person",
+ "_sources": [
+  "책: 한 권으로 읽는 20세기 디자인 · 아르누보(38-69쪽)"
+ ],
+ "_web": [
+  "https://onlineonly.christies.com/s/jewels-online-london-edit/paul-lienard-art-nouveau-citrine-enamel-pearl-diamond-pendent-necklace-58/239473",
+  "https://www.themagazineantiques.com/article/art-nouveau-jewelry/",
+  "https://www.gazette-drouot.com/article/le-chant-de-la-cigale/23500"
+ ],
+ "_author": "gemini-web"
+}
