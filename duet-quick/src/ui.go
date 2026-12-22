@@ -459,7 +459,22 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 		sw := int(u.btnRect.Right - u.btnRect.Left)
 		sh := int(u.btnRect.Bottom - u.btnRect.Top)
 		sr := sh / 2
-		if u.hasText {
+		if !u.pal.Dark {
+			// 흰 테마: 흰 버튼 + 옅은 회색 테두리
+			fill := uint32(0xFFFFFFFF)
+			if u.hasText && u.pressSend {
+				fill = 0xFFEDEDED
+			} else if u.hasText && u.hoverSend {
+				fill = 0xFFF6F6F6
+			}
+			edge := uint32(0xFFE2E2E2)
+			if u.hasText {
+				edge = 0xFFCFCFCF
+			}
+			b := u.scale(1)
+			gdipFillRoundRectSolid(g, edge, sx, sy, sw, sh, sr)
+			gdipFillRoundRectSolid(g, fill, sx+b, sy+b, sw-2*b, sh-2*b, sr-b)
+		} else if u.hasText {
 			c1, c2 := u.pal.AccentTopARGB, u.pal.AccentBotARGB
 			if u.pressSend {
 				c1, c2 = u.pal.AccentPressTop, u.pal.AccentPressBot
@@ -511,6 +526,9 @@ func (u *PopupUI) paint(hdcDest uintptr) {
 	}
 	if !u.hasText {
 		btnTextBGR = u.pal.AccentMutedText
+		if !u.pal.Dark {
+			btnTextBGR = 0x00A0A0A0 // 글이 없을 때: 옅은 회색 글자
+		}
 	}
 	btnRc := u.btnRect
 	drawCompositedText(memDC, theme, u.fontBtn, "보내기", &btnRc, DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX, btnTextBGR)
