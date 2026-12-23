@@ -142,3 +142,10 @@ python3 scripts/study/recalc.py exports/design_agent_study.xlsx   # 수식 값 �
 6. `make_study.py` 작업 일지 한 줄 → build_network → export_for_gemini → make_study → recalc를 두 번.
 7. 화이트보드 `elements`의 사조 막대 글자(`<사조>  N장`)를 `작품` 탭의 사조별 개수로 갱신(회색 막대가 처음 채워지면 초록으로, 설명 글의 개수도).
 8. 이 파일과 CLAUDE.md의 건수를 고치고 `claude/design-agent-plan`에 커밋·푸시. PR은 만들지 않음.
+
+## 이미지 언어 번역기 (2026-12-23, 1차)
+- 페이지: https://claude.ai/artifact/69d1rc9T6MPp2r1e51pK3H (slug 29b1d69d-2d80-4a3b-b597-30553abfef24, `sample` images:true). 원본은 `app/translator/`.
+- 단어 분류: 첫인상 / 색 / 형태 / 구도 / 표면 / 시대·문화 (사전 층위 23개를 6묶음으로). 묶음은 `scripts/build_translator.py`의 GROUPS에서 바꾼다.
+- AI는 DB 단어를 고르기만 하고, 사조·작가는 `match.js`가 AI 없이 DB에서 찾는다.
+- DB를 고친 뒤: `python3 -X utf8 scripts/build_translator.py` → `node scripts/eval_translator.js` → `lexicon.json`·`docs.json`을 다시 올림.
+- 첫 측정: 1위 적중 74%, 5위 안 94%, 사조별 평균(5위 안) 52%. 자료가 적은 사조(옵아트, 사이키델리아, 해체주의, 유선형, 뉴웨이브 타이포그래피)는 못 찾음.
