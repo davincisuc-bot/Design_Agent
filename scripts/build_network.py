@@ -237,6 +237,18 @@ def main(rdir, lex_path, words_path, study_xlsx, out):
         for w in (r[9] or "").split(", "):
             if w:
                 N.link(ik, "candidate_word", N.node("word", w, layer="카드 후보", source="card"), "card (Gemini)")
+    # 번역기에서 사용자가 추가한 단어·이미지 (scripts/import_feedback.py가 만든다)
+    fp = os.path.join(bdir, "..", "feedback", "feedback.json")
+    for f in json.load(open(fp)) if os.path.exists(fp) else []:
+        ik = N.node("image", f"피드백 {f['id']}", group="사용자 피드백", asset=f.get("asset"), added=f.get("at"))
+        N.link(ik, "belongs_to", N.find(f.get("lineage") or ""), "user")
+        for w in f["words"]:
+            wk = N.node("word", w["word"], layer=w["layer"], note=w.get("note"), source="user feedback")
+            N.link(ik, "evokes", wk, "user")
+            if w.get("opposite"):
+                N.link(wk, "opposite_of", N.node("word", w["opposite"], layer=w["layer"], source="user feedback"), "user")
+        for w in f.get("ok", []):
+            N.link(ik, "evokes", N.node("word", w), "user")
     write(N, out)
 
 

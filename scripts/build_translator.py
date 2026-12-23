@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """이미지 언어 번역기(app/translator)용 데이터를 DB에서 뽑는다.  python3 -X utf8 scripts/build_translator.py"""
-import json, glob, os, re, collections
+import json, glob, os, re, collections, unicodedata
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")) + "/"
 L = json.load(open(R + "data/research/lex_out.json"))
 GROUPS = [
@@ -47,3 +47,36 @@ with open(O + "docs.json", "w") as f:
     f.write("[\n" + ",\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + "\n]")
 print("단어", len(words), collections.Counter(GROUPS[w[0]][0] for w in words), "문서", len(docs), collections.Counter(d["k"] for d in docs))
 print({f: os.path.getsize(O + f) // 1024 for f in ("lexicon.json", "docs.json")}, "KB")
+
+# 계보 보드 40개
+imgs = json.load(open(O + "lineage/images.json")) if os.path.exists(O + "lineage/images.json") else {}
+raw = {json.load(open(f))["name_ko"]: json.load(open(f)) for f in glob.glob(R + "data/research/out/*.json")}
+key = lambda s: re.sub(r"\(.*?\)|[\s·.,'’\-]", "", s).lower()
+idx = {}
+for n, d in raw.items():
+    if d["_kind"] == "person":
+        idx.setdefault(key(n), d)
+
+
+ALIAS = {"라슬로 모호이너지": "라슬로 모홀리나지", "테오 반 두스뷔르흐": "테오 판 되스뷔르흐", "안토니오 산텔리아": "안토니오 산텔리아"}
+
+
+def person(n, mv):
+    d = idx.get(key(ALIAS.get(n, n)))
+    if not d:  # 표기가 조금 달라도 성이 같고 같은 사조에 속하면 같은 사람으로 본다
+        c = [v for v in raw.values() if v["_kind"] == "person" and mv in v.get("movement_40", []) and re.sub(r"\(.*", "", v["name_ko"]).split()[-1:] == re.sub(r"\(.*", "", n).split()[-1:]]
+        d = c[0] if len(c) == 1 else None
+    return dict(n=n, y=d.get("years"), r=d.get("role"), s=d["summary"][:130], u=(d.get("_web") or [""])[0]) if d else dict(n=n)
+
+
+L40 = []
+for i in range(153, 193):
+    d = json.load(open(R + f"data/research/out/s{i}.json"))
+    n = d["movement_40"][0]
+    slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"\(.*?\)", "", unicodedata.normalize("NFKD", d["name_en"].lower()).encode("ascii", "ignore").decode())).strip("-")
+    L40.append(dict(id=d["_id"], n=n, en=d["name_en"], slug=slug, y=d["period"], o=d["origin"], f=d.get("fields", []), s=d["summary"], t=d["visual_traits"], m=d["mood_words"],
+                    c=d["colors"], p=[person(x, n) for x in d["key_people"]], w=d["key_works"], so=d["social_context"], te=d["tech_context"], a=d["preceded_by"], b=d["followed_by"],
+                    l=d["design_lessons"], more=[x["n"] for x in docs if x["k"] != "movement" and n in x["mv"] and x["n"] not in d["key_people"]][:14], img=imgs.get(d["_id"], [])))
+assert len({x["slug"] for x in L40}) == 40
+json.dump(L40, open(O + "lineage.json", "w"), ensure_ascii=False, indent=0)
+print("보드", len(L40), "이미지 있는 보드", sum(bool(x["img"]) for x in L40), "연결된 작가", sum("s" in p for x in L40 for p in x["p"]), "/", sum(len(x["p"]) for x in L40))

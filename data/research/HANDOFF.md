@@ -149,3 +149,11 @@ python3 scripts/study/recalc.py exports/design_agent_study.xlsx   # 수식 값 �
 - AI는 DB 단어를 고르기만 하고, 사조·작가는 `match.js`가 AI 없이 DB에서 찾는다.
 - DB를 고친 뒤: `python3 -X utf8 scripts/build_translator.py` → `node scripts/eval_translator.js` → `lexicon.json`·`docs.json`을 다시 올림.
 - 첫 측정: 1위 적중 74%, 5위 안 94%, 사조별 평균(5위 안) 52%. 자료가 적은 사조(옵아트, 사이키델리아, 해체주의, 유선형, 뉴웨이브 타이포그래피)는 못 찾음.
+
+### 번역기 2차 (2026-12-24)
+- 결과 화면: 여섯 묶음 단어 → 유사 계보(썸네일·일치도·작가·작품·자세히 보기) → 피드백(단어 골라 이미지와 함께 추가).
+- 일치도 = 점수 ÷ 0.5(아주 잘 맞을 때의 점수). 확률이 아니라 DB 자료와 닮은 정도.
+- 계보 보드 40개: `app/translator/lineage.json`(s153~s192 원고에서 자동 생성), 이미지와 저작자·라이선스는 `app/translator/lineage/images.json`. 팝·뉴웨이브 타이포그래피는 쓸 수 있는 공개 이미지가 없어 대표 색으로 표시.
+- 피드백 저장: 페이지 db `feedback/{id}` + assets(이미지). 단어마다 층위·뜻·반대말, 이미지마다 색·묘사·고른 계보·맞음/틀림 표시를 남김. 추가한 단어는 다음 번역의 사전에, 계보를 고른 이미지는 그 계보의 비교 자료에 바로 들어감.
+- "피드백 DB에 반영해줘"라고 하면: `db_list`(slug 위와 같음, collection `feedback`, as_file) → `python3 -X utf8 scripts/import_feedback.py <파일>` → 빌드 순서 두 번 → 커밋. 저장소가 공개라 올린 이미지는 옮기지 않음.
+- 1950년대 이후 주요 작가 대부분이 리서치에 없음(보드 주요 작가 198명 중 64명만 자료 있음). 다음 리서치 1순위.

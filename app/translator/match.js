@@ -32,10 +32,7 @@
     const movements = [...O].map(([n, o]) => { const a = M.get(n) || [], s = i => (a[i] || a[i - 1] || a[0] || { s: 0 }).s; return { n, o, by: a, s: s(0) * .5 + s(1) * .3 + s(2) * .2 + o.s * .5 }; }).sort((a, b) => b.s - a.s);
     return { docs: R, movements };
   }
-  // 묘사 하나와 가장 닮은 DB 묘사
-  function near(d, traits) {
-    const o = []; for (const x of d.t) { const a = grams([x]); for (const y of traits) { const b = grams([y]); let n = 0; for (const k of a.keys()) if (b.has(k)) n++; const s = 2 * n / ((a.size + b.size) || 1); if (s >= .4) o.push([x, s]); } }
-    return [...new Map(o.sort((a, b) => b[1] - a[1])).keys()].slice(0, 3);
-  }
-  g.Match = { build, search, near, lab, dist };
+  // 두 단어의 글자 겹침 정도 (0~1)
+  function same(x, y) { const a = grams([x]), b = grams([y]); let n = 0; for (const k of a.keys()) if (b.has(k)) n++; return 2 * n / ((a.size + b.size) || 1); }
+  g.Match = { build, search, same, lab, dist };
 })(typeof window === 'undefined' ? globalThis : window);
